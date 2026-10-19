@@ -323,6 +323,41 @@
         "value": false
       },
       {
+        "id": "sat_control",
+        "type": "checkbox",
+        "label": {
+          "en": "Use SAT",
+          "nl": "SAT gebruiken",
+          "da": "Brug SAT",
+          "de": "SAT verwenden",
+          "es": "Usar SAT",
+          "fr": "Utiliser SAT",
+          "it": "Usa SAT",
+          "no": "Bruk SAT",
+          "sv": "Använd SAT",
+          "pl": "Używaj SAT",
+          "ru": "Использовать SAT",
+          "ko": "SAT 사용",
+          "ar": "استخدام SAT"
+        },
+        "hint": {
+          "en": "Enable when SAT is on in the OTGW. The target temperature then sets the SAT target.",
+          "nl": "Aanzetten als SAT in de OTGW aan staat. De doeltemperatuur stelt dan het SAT-doel in.",
+          "da": "Slå til, når SAT er slået til i OTGW. Måltemperaturen indstiller så SAT-målet.",
+          "de": "Aktivieren, wenn SAT im OTGW eingeschaltet ist. Die Zieltemperatur stellt dann das SAT-Ziel ein.",
+          "es": "Activar cuando SAT está activo en el OTGW. La temperatura objetivo ajusta entonces el objetivo de SAT.",
+          "fr": "Activer lorsque SAT est activé dans l'OTGW. La température cible règle alors la consigne SAT.",
+          "it": "Attivare quando SAT è attivo nell'OTGW. La temperatura obiettivo imposta allora l'obiettivo SAT.",
+          "no": "Slå på når SAT er på i OTGW. Måltemperaturen stiller da inn SAT-målet.",
+          "sv": "Aktivera när SAT är på i OTGW. Måltemperaturen ställer då in SAT-målet.",
+          "pl": "Włącz, gdy SAT jest włączony w OTGW. Temperatura docelowa ustawia wtedy cel SAT.",
+          "ru": "Включите, если SAT включён в OTGW. Целевая температура тогда задаёт цель SAT.",
+          "ko": "OTGW에서 SAT가 켜져 있을 때 활성화하세요. 그러면 목표 온도가 SAT 목표를 설정합니다.",
+          "ar": "فعّل عندما يكون SAT مشغلاً في OTGW. عندها تضبط درجة الحرارة المستهدفة هدف SAT."
+        },
+        "value": false
+      },
+      {
         "id": "room_target_temp_min",
         "type": "number",
         "label": {

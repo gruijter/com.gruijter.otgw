@@ -28,7 +28,8 @@
     "outOfRange": "Значение выходит за пределы настроек мин./макс.",
     "notConnected": "MQTT не подключён",
     "gatewayOffline": "OTGW не в сети",
-    "boilerSetpoint": "Невозможно задать уставку управления котлом"
+    "boilerSetpoint": "Невозможно задать уставку управления котлом",
+    "satDisabled": "SAT не включён в настройках устройства"
   },
   "status": {
     "brokerOffline": "MQTT-брокер не в сети",

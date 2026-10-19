@@ -1,0 +1,77 @@
+{
+  "id": "set_sat_room_temp",
+  "title": {
+    "en": "Send room temperature to SAT",
+    "nl": "Stuur kamertemperatuur naar SAT",
+    "da": "Send rumtemperatur til SAT",
+    "de": "Raumtemperatur an SAT senden",
+    "es": "Enviar temperatura ambiente a SAT",
+    "fr": "Envoyer la température ambiante à SAT",
+    "it": "Invia temperatura ambiente a SAT",
+    "no": "Send romtemperatur til SAT",
+    "sv": "Skicka rumstemperatur till SAT",
+    "pl": "Wyślij temperaturę pokoju do SAT",
+    "ru": "Отправить комнатную температуру в SAT",
+    "ko": "SAT로 실내 온도 전송",
+    "ar": "إرسال درجة حرارة الغرفة إلى SAT"
+  },
+  "titleFormatted": {
+    "en": "Send room temperature [[temp]] to SAT",
+    "nl": "Stuur kamertemperatuur [[temp]] naar SAT",
+    "da": "Send rumtemperatur [[temp]] til SAT",
+    "de": "Raumtemperatur [[temp]] an SAT senden",
+    "es": "Enviar temperatura ambiente [[temp]] a SAT",
+    "fr": "Envoyer la température ambiante [[temp]] à SAT",
+    "it": "Invia temperatura ambiente [[temp]] a SAT",
+    "no": "Send romtemperatur [[temp]] til SAT",
+    "sv": "Skicka rumstemperatur [[temp]] till SAT",
+    "pl": "Wyślij temperaturę pokoju [[temp]] do SAT",
+    "ru": "Отправить комнатную температуру [[temp]] в SAT",
+    "ko": "SAT로 실내 온도 [[temp]] 전송",
+    "ar": "إرسال درجة حرارة الغرفة [[temp]] إلى SAT"
+  },
+  "hint": {
+    "en": "Requires external room temperature enabled in the SAT settings of the OTGW.",
+    "nl": "Vereist dat externe kamertemperatuur aan staat in de SAT-instellingen van de OTGW.",
+    "da": "Kræver, at ekstern rumtemperatur er slået til i OTGW's SAT-indstillinger.",
+    "de": "Erfordert, dass die externe Raumtemperatur in den SAT-Einstellungen des OTGW aktiviert ist.",
+    "es": "Requiere activar la temperatura ambiente externa en los ajustes SAT del OTGW.",
+    "fr": "Nécessite d'activer la température ambiante externe dans les réglages SAT de l'OTGW.",
+    "it": "Richiede la temperatura ambiente esterna attivata nelle impostazioni SAT dell'OTGW.",
+    "no": "Krever at ekstern romtemperatur er slått på i SAT-innstillingene til OTGW.",
+    "sv": "Kräver att extern rumstemperatur är på i OTGW:s SAT-inställningar.",
+    "pl": "Wymaga włączenia zewnętrznej temperatury pokoju w ustawieniach SAT w OTGW.",
+    "ru": "Требуется включить внешнюю комнатную температуру в настройках SAT в OTGW.",
+    "ko": "OTGW의 SAT 설정에서 외부 실내 온도를 켜야 합니다.",
+    "ar": "يتطلب تفعيل درجة حرارة الغرفة الخارجية في إعدادات SAT في OTGW."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw"
+    },
+    {
+      "type": "number",
+      "name": "temp",
+      "min": -20,
+      "max": 50,
+      "step": 0.01,
+      "placeholder": {
+        "en": "°C",
+        "nl": "°C",
+        "da": "°C",
+        "de": "°C",
+        "es": "°C",
+        "fr": "°C",
+        "it": "°C",
+        "no": "°C",
+        "sv": "°C",
+        "pl": "°C",
+        "ru": "°C",
+        "ko": "°C",
+        "ar": "°C"
+      }
+    }
+  ]
+}

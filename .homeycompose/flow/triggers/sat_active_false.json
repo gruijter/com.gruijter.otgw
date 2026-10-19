@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "SAT became inactive",
+    "nl": "SAT werd inactief",
+    "da": "SAT blev inaktiv",
+    "de": "SAT wurde inaktiv",
+    "es": "SAT se desactivó",
+    "fr": "SAT est devenu inactif",
+    "it": "SAT è diventato inattivo",
+    "no": "SAT ble inaktiv",
+    "sv": "SAT blev inaktiv",
+    "pl": "SAT stał się nieaktywny",
+    "ru": "SAT стал неактивен",
+    "ko": "SAT 비활성화됨",
+    "ar": "أصبح SAT غير نشط"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw"
+    }
+  ]
+}

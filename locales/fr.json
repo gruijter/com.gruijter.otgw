@@ -28,7 +28,8 @@
     "outOfRange": "La valeur est en dehors des paramètres min/max",
     "notConnected": "MQTT n'est pas connecté",
     "gatewayOffline": "OTGW est hors ligne",
-    "boilerSetpoint": "La consigne de régulation de la chaudière ne peut pas être réglée"
+    "boilerSetpoint": "La consigne de régulation de la chaudière ne peut pas être réglée",
+    "satDisabled": "SAT n'est pas activé dans les réglages de l'appareil"
   },
   "status": {
     "brokerOffline": "Le broker MQTT est hors ligne",

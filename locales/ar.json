@@ -28,7 +28,8 @@
     "outOfRange": "القيمة خارج إعدادات الحد الأدنى/الأقصى",
     "notConnected": "MQTT غير متصل",
     "gatewayOffline": "OTGW غير متصل",
-    "boilerSetpoint": "لا يمكن ضبط نقطة التحكم في الغلاية"
+    "boilerSetpoint": "لا يمكن ضبط نقطة التحكم في الغلاية",
+    "satDisabled": "SAT غير مفعّل في إعدادات الجهاز"
   },
   "status": {
     "brokerOffline": "وسيط MQTT غير متصل",

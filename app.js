@@ -38,6 +38,9 @@ class MyApp extends Homey.App {
     const setDhwBlock = this.homey.flow.getActionCard('set_dhw_block');
     setDhwBlock.registerRunListener((args) => args.device.setDhwBlock(args.block, 'flow'));
 
+    const setSatRoomTemp = this.homey.flow.getActionCard('set_sat_room_temp');
+    setSatRoomTemp.registerRunListener((args) => args.device.setSatRoomTemp(args.temp, 'flow'));
+
     const sendCommand = this.homey.flow.getActionCard('send_command');
     sendCommand.registerRunListener((args) => args.device.sendCommand(args.command, 'flow'));
   }

@@ -243,6 +243,25 @@
       },
       "uiComponent": "sensor",
       "insights": true
+    },
+    "measure_temperature.sat_setpoint": {
+      "title": {
+        "en": "SAT flow setpoint",
+        "nl": "SAT aanvoer setpoint",
+        "da": "SAT fremløbssetpunkt",
+        "de": "SAT Vorlauf-Sollwert",
+        "es": "Consigna de impulsión SAT",
+        "fr": "Consigne départ SAT",
+        "it": "Setpoint mandata SAT",
+        "no": "SAT turvann settpunkt",
+        "sv": "SAT framledningsbörvärde",
+        "pl": "Nastawa zasilania SAT",
+        "ru": "Уставка подачи SAT",
+        "ko": "SAT 공급 설정값",
+        "ar": "نقطة ضبط تدفق SAT"
+      },
+      "uiComponent": "sensor",
+      "insights": true
     }
   },
   "platforms": [

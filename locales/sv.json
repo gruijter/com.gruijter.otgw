@@ -28,7 +28,8 @@
     "outOfRange": "Värdet ligger utanför min/max-inställningarna",
     "notConnected": "MQTT är inte ansluten",
     "gatewayOffline": "OTGW är offline",
-    "boilerSetpoint": "Pannans styrbörvärde kan inte ställas in"
+    "boilerSetpoint": "Pannans styrbörvärde kan inte ställas in",
+    "satDisabled": "SAT är inte aktiverat i enhetsinställningarna"
   },
   "status": {
     "brokerOffline": "MQTT-broker är offline",

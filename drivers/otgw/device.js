@@ -54,6 +54,9 @@ const map = {
 
   '/fault': (val) => ['alarm_fault', val !== 'OFF'], // OFF
   '/fault_indication': (val) => ['alarm_fault', val !== 'OFF'], // fw 2.x with legacy OT topics off
+  '/sat/active': (val) => ['sat_active', val === 'true'], // true / false
+  '/sat/setpoint': (val) => ['measure_temperature.sat_setpoint', Number(val)], // 43.0
+  '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
   // device settings
@@ -90,6 +93,7 @@ class MyDevice extends Device {
       this.log(`checking device migration for ${this.getName()}`);
       const correctCaps = [...this.driver.ds.deviceCapabilities];
       if (this.settings.dhw_block_control) correctCaps.push('dhw_block_onoff');
+      if (this.settings.sat_control) correctCaps.push('sat_active', 'measure_temperature.sat_setpoint');
       const rebuilt = await DeviceMigrator.migrateCapabilities(this, correctCaps);
 
       const deviceClass = this.settings.class_thermostat ? 'thermostat' : 'other';
@@ -190,10 +194,15 @@ class MyDevice extends Device {
     }
   }
 
-  async publishCommand(command) {
+  // publishes to <top topic>/set/<uid>/<subTopic>
+  async publishSet(subTopic, payload) {
     if (!this.client || !this.client.connected) throw Error(this.homey.__('errors.notConnected'));
     if (this.getCapabilityValue('alarm_offline')) throw Error(this.homey.__('errors.gatewayOffline'));
-    await this.client.publishAsync(`${this.gwSetTopic}/command`, command);
+    await this.client.publishAsync(`${this.gwSetTopic}/${subTopic}`, payload);
+  }
+
+  async publishCommand(command) {
+    await this.publishSet('command', command);
   }
 
   async sendCommand(command, source) {
@@ -206,8 +215,23 @@ class MyDevice extends Device {
     if (!this.settings.room_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
     if (temp > this.settings.room_target_temp_max
       || temp < this.settings.room_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
+    if (this.settings.sat_control) {
+      // SAT accepts 5-30 °C and ignores the thermostat setpoint (fw 2.0.0 satHandleTargetTemp)
+      if (temp > 30 || temp < 5) throw Error(this.homey.__('errors.outOfRange'));
+      await this.publishSet('sat/target', String(temp));
+      this.log(`SAT Target Temperature set by ${source} to ${temp}`);
+      return true;
+    }
     await this.publishCommand(`TT=${temp}`);
     this.log(`Room Target Temperature set by ${source} to ${temp}`);
+    return true;
+  }
+
+  // used by SAT instead of the thermostat room temp when external temp is enabled in the OTGW
+  async setSatRoomTemp(temp, source) {
+    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    await this.publishSet('sat/indoor_temp', String(temp));
+    this.log(`SAT Room Temperature sent by ${source}: ${temp}`);
     return true;
   }
 
@@ -254,6 +278,8 @@ class MyDevice extends Device {
         if (short === '') short = '/'; // OTGW online/offline
         const mapFunc = map[short];
         if (!mapFunc) return;
+        // target_temperature follows SAT or the thermostat, never both
+        if (short === (this.settings.sat_control ? '/TrSet' : '/sat/target')) return;
         const capVal = mapFunc(message.toString());
 
         if (topic.includes('version')) {

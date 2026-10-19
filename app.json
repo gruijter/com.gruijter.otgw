@@ -697,6 +697,56 @@
       },
       {
         "title": {
+          "en": "SAT became inactive",
+          "nl": "SAT werd inactief",
+          "da": "SAT blev inaktiv",
+          "de": "SAT wurde inaktiv",
+          "es": "SAT se desactivó",
+          "fr": "SAT est devenu inactif",
+          "it": "SAT è diventato inattivo",
+          "no": "SAT ble inaktiv",
+          "sv": "SAT blev inaktiv",
+          "pl": "SAT stał się nieaktywny",
+          "ru": "SAT стал неактивен",
+          "ko": "SAT 비활성화됨",
+          "ar": "أصبح SAT غير نشط"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "id": "sat_active_false"
+      },
+      {
+        "title": {
+          "en": "SAT became active",
+          "nl": "SAT werd actief",
+          "da": "SAT blev aktiv",
+          "de": "SAT wurde aktiv",
+          "es": "SAT se activó",
+          "fr": "SAT est devenu actif",
+          "it": "SAT è diventato attivo",
+          "no": "SAT ble aktiv",
+          "sv": "SAT blev aktiv",
+          "pl": "SAT stał się aktywny",
+          "ru": "SAT стал активен",
+          "ko": "SAT 활성화됨",
+          "ar": "أصبح SAT نشطاً"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "id": "sat_active_true"
+      },
+      {
+        "title": {
           "en": "Boiler target temp changed",
           "nl": "Ketel doel temp veranderd",
           "da": "Kedlens måltemperatur ændret",
@@ -947,6 +997,83 @@
           }
         ],
         "id": "set_max_target_temp_boiler"
+      },
+      {
+        "id": "set_sat_room_temp",
+        "title": {
+          "en": "Send room temperature to SAT",
+          "nl": "Stuur kamertemperatuur naar SAT",
+          "da": "Send rumtemperatur til SAT",
+          "de": "Raumtemperatur an SAT senden",
+          "es": "Enviar temperatura ambiente a SAT",
+          "fr": "Envoyer la température ambiante à SAT",
+          "it": "Invia temperatura ambiente a SAT",
+          "no": "Send romtemperatur til SAT",
+          "sv": "Skicka rumstemperatur till SAT",
+          "pl": "Wyślij temperaturę pokoju do SAT",
+          "ru": "Отправить комнатную температуру в SAT",
+          "ko": "SAT로 실내 온도 전송",
+          "ar": "إرسال درجة حرارة الغرفة إلى SAT"
+        },
+        "titleFormatted": {
+          "en": "Send room temperature [[temp]] to SAT",
+          "nl": "Stuur kamertemperatuur [[temp]] naar SAT",
+          "da": "Send rumtemperatur [[temp]] til SAT",
+          "de": "Raumtemperatur [[temp]] an SAT senden",
+          "es": "Enviar temperatura ambiente [[temp]] a SAT",
+          "fr": "Envoyer la température ambiante [[temp]] à SAT",
+          "it": "Invia temperatura ambiente [[temp]] a SAT",
+          "no": "Send romtemperatur [[temp]] til SAT",
+          "sv": "Skicka rumstemperatur [[temp]] till SAT",
+          "pl": "Wyślij temperaturę pokoju [[temp]] do SAT",
+          "ru": "Отправить комнатную температуру [[temp]] в SAT",
+          "ko": "SAT로 실내 온도 [[temp]] 전송",
+          "ar": "إرسال درجة حرارة الغرفة [[temp]] إلى SAT"
+        },
+        "hint": {
+          "en": "Requires external room temperature enabled in the SAT settings of the OTGW.",
+          "nl": "Vereist dat externe kamertemperatuur aan staat in de SAT-instellingen van de OTGW.",
+          "da": "Kræver, at ekstern rumtemperatur er slået til i OTGW's SAT-indstillinger.",
+          "de": "Erfordert, dass die externe Raumtemperatur in den SAT-Einstellungen des OTGW aktiviert ist.",
+          "es": "Requiere activar la temperatura ambiente externa en los ajustes SAT del OTGW.",
+          "fr": "Nécessite d'activer la température ambiante externe dans les réglages SAT de l'OTGW.",
+          "it": "Richiede la temperatura ambiente esterna attivata nelle impostazioni SAT dell'OTGW.",
+          "no": "Krever at ekstern romtemperatur er slått på i SAT-innstillingene til OTGW.",
+          "sv": "Kräver att extern rumstemperatur är på i OTGW:s SAT-inställningar.",
+          "pl": "Wymaga włączenia zewnętrznej temperatury pokoju w ustawieniach SAT w OTGW.",
+          "ru": "Требуется включить внешнюю комнатную температуру в настройках SAT в OTGW.",
+          "ko": "OTGW의 SAT 설정에서 외부 실내 온도를 켜야 합니다.",
+          "ar": "يتطلب تفعيل درجة حرارة الغرفة الخارجية في إعدادات SAT في OTGW."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          },
+          {
+            "type": "number",
+            "name": "temp",
+            "min": -20,
+            "max": 50,
+            "step": 0.01,
+            "placeholder": {
+              "en": "°C",
+              "nl": "°C",
+              "da": "°C",
+              "de": "°C",
+              "es": "°C",
+              "fr": "°C",
+              "it": "°C",
+              "no": "°C",
+              "sv": "°C",
+              "pl": "°C",
+              "ru": "°C",
+              "ko": "°C",
+              "ar": "°C"
+            }
+          }
+        ]
       },
       {
         "id": "set_target_temp_dhw",
@@ -1243,6 +1370,25 @@
             "ru": "Температура возврата",
             "ko": "리턴 온도",
             "ar": "درجة حرارة الماء الراجع"
+          },
+          "uiComponent": "sensor",
+          "insights": true
+        },
+        "measure_temperature.sat_setpoint": {
+          "title": {
+            "en": "SAT flow setpoint",
+            "nl": "SAT aanvoer setpoint",
+            "da": "SAT fremløbssetpunkt",
+            "de": "SAT Vorlauf-Sollwert",
+            "es": "Consigna de impulsión SAT",
+            "fr": "Consigne départ SAT",
+            "it": "Setpoint mandata SAT",
+            "no": "SAT turvann settpunkt",
+            "sv": "SAT framledningsbörvärde",
+            "pl": "Nastawa zasilania SAT",
+            "ru": "Уставка подачи SAT",
+            "ko": "SAT 공급 설정값",
+            "ar": "نقطة ضبط تدفق SAT"
           },
           "uiComponent": "sensor",
           "insights": true
@@ -1609,6 +1755,41 @@
                 "ru": "После включения вы сможете управлять целевой температурой помещения с помощью Homey, но только если ваш термостат поддерживает переопределение.",
                 "ko": "활성화하면 Thermostat이 재정의를 지원하는 경우에만 Homey에서 방 목표 온도를 제어할 수 있습니다.",
                 "ar": "عند التفعيل يمكنك ضبط درجة حرارة الغرفة المستهدفة من Homey، ولكن فقط إذا كان الترموستات يدعم التجاوز."
+              },
+              "value": false
+            },
+            {
+              "id": "sat_control",
+              "type": "checkbox",
+              "label": {
+                "en": "Use SAT",
+                "nl": "SAT gebruiken",
+                "da": "Brug SAT",
+                "de": "SAT verwenden",
+                "es": "Usar SAT",
+                "fr": "Utiliser SAT",
+                "it": "Usa SAT",
+                "no": "Bruk SAT",
+                "sv": "Använd SAT",
+                "pl": "Używaj SAT",
+                "ru": "Использовать SAT",
+                "ko": "SAT 사용",
+                "ar": "استخدام SAT"
+              },
+              "hint": {
+                "en": "Enable when SAT is on in the OTGW. The target temperature then sets the SAT target.",
+                "nl": "Aanzetten als SAT in de OTGW aan staat. De doeltemperatuur stelt dan het SAT-doel in.",
+                "da": "Slå til, når SAT er slået til i OTGW. Måltemperaturen indstiller så SAT-målet.",
+                "de": "Aktivieren, wenn SAT im OTGW eingeschaltet ist. Die Zieltemperatur stellt dann das SAT-Ziel ein.",
+                "es": "Activar cuando SAT está activo en el OTGW. La temperatura objetivo ajusta entonces el objetivo de SAT.",
+                "fr": "Activer lorsque SAT est activé dans l'OTGW. La température cible règle alors la consigne SAT.",
+                "it": "Attivare quando SAT è attivo nell'OTGW. La temperatura obiettivo imposta allora l'obiettivo SAT.",
+                "no": "Slå på når SAT er på i OTGW. Måltemperaturen stiller da inn SAT-målet.",
+                "sv": "Aktivera när SAT är på i OTGW. Måltemperaturen ställer då in SAT-målet.",
+                "pl": "Włącz, gdy SAT jest włączony w OTGW. Temperatura docelowa ustawia wtedy cel SAT.",
+                "ru": "Включите, если SAT включён в OTGW. Целевая температура тогда задаёт цель SAT.",
+                "ko": "OTGW에서 SAT가 켜져 있을 때 활성화하세요. 그러면 목표 온도가 SAT 목표를 설정합니다.",
+                "ar": "فعّل عندما يكون SAT مشغلاً في OTGW. عندها تضبط درجة الحرارة المستهدفة هدف SAT."
               },
               "value": false
             },
@@ -2587,6 +2768,74 @@
       },
       "decimals": 0,
       "icon": "./assets/burner_start.svg"
+    },
+    "sat_active": {
+      "type": "boolean",
+      "title": {
+        "en": "SAT active",
+        "nl": "SAT actief",
+        "da": "SAT aktiv",
+        "de": "SAT aktiv",
+        "es": "SAT activo",
+        "fr": "SAT actif",
+        "it": "SAT attivo",
+        "no": "SAT aktiv",
+        "sv": "SAT aktiv",
+        "pl": "SAT aktywny",
+        "ru": "SAT активен",
+        "ko": "SAT 활성",
+        "ar": "SAT نشط"
+      },
+      "desc": {
+        "en": "True when SAT controls the boiler",
+        "nl": "Waar als SAT de ketel regelt",
+        "da": "Sand, når SAT styrer kedlen",
+        "de": "Wahr, wenn SAT den Kessel regelt",
+        "es": "Verdadero cuando SAT controla la caldera",
+        "fr": "Vrai quand SAT pilote la chaudière",
+        "it": "Vero quando SAT controlla la caldaia",
+        "no": "Sann når SAT styrer kjelen",
+        "sv": "Sant när SAT styr pannan",
+        "pl": "Prawda, gdy SAT steruje kotłem",
+        "ru": "Истина, когда SAT управляет котлом",
+        "ko": "SAT가 보일러를 제어할 때 참",
+        "ar": "صحيح عندما يتحكم SAT في الغلاية"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "SAT active",
+        "nl": "SAT actief",
+        "da": "SAT aktiv",
+        "de": "SAT aktiv",
+        "es": "SAT activo",
+        "fr": "SAT actif",
+        "it": "SAT attivo",
+        "no": "SAT aktiv",
+        "sv": "SAT aktiv",
+        "pl": "SAT aktywny",
+        "ru": "SAT активен",
+        "ko": "SAT 활성",
+        "ar": "SAT نشط"
+      },
+      "insightsTitleFalse": {
+        "en": "SAT inactive",
+        "nl": "SAT inactief",
+        "da": "SAT inaktiv",
+        "de": "SAT inaktiv",
+        "es": "SAT inactivo",
+        "fr": "SAT inactif",
+        "it": "SAT inattivo",
+        "no": "SAT inaktiv",
+        "sv": "SAT inaktiv",
+        "pl": "SAT nieaktywny",
+        "ru": "SAT неактивен",
+        "ko": "SAT 비활성",
+        "ar": "SAT غير نشط"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "./assets/sat.svg"
     }
   }
 }

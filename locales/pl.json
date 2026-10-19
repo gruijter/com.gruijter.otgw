@@ -28,7 +28,8 @@
     "outOfRange": "Wartość jest poza ustawieniami min/maks",
     "notConnected": "MQTT nie jest połączony",
     "gatewayOffline": "OTGW jest offline",
-    "boilerSetpoint": "Nie można ustawić wartości zadanej sterowania kotła"
+    "boilerSetpoint": "Nie można ustawić wartości zadanej sterowania kotła",
+    "satDisabled": "SAT nie jest włączony w ustawieniach urządzenia"
   },
   "status": {
     "brokerOffline": "Broker MQTT jest offline",

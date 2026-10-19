@@ -28,7 +28,8 @@
     "outOfRange": "Verdien er utenfor min/maks-innstillingene",
     "notConnected": "MQTT er ikke tilkoblet",
     "gatewayOffline": "OTGW er frakoblet",
-    "boilerSetpoint": "Kjelens styringssettpunkt kan ikke stilles inn"
+    "boilerSetpoint": "Kjelens styringssettpunkt kan ikke stilles inn",
+    "satDisabled": "SAT er ikke slått på i enhetsinnstillingene"
   },
   "status": {
     "brokerOffline": "MQTT-broker er frakoblet",
