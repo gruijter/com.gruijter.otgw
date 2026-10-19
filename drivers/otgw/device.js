@@ -42,7 +42,9 @@ const map = {
   '/RelModLevel': (val) => ['meter_burner_modulation', Number(val)], // 19
 
   '/centralheating': (val) => ['ch_onoff', val === 'ON'], // OFF
+  '/central_heating': (val) => ['ch_onoff', val === 'ON'], // fw 2.x with legacy OT topics off
   '/domestichotwater': (val) => ['dhw_onoff', val === 'ON'], // OFF
+  '/hot_water': (val) => ['dhw_onoff', val === 'ON'], // fw 2.x with legacy OT topics off
   '/dhw_blocking': (val) => ['dhw_block_onoff', val !== 'OFF'], // OFF
   '/flame': (val) => ['flame_onoff', val === 'ON'], // OFF
 
@@ -51,6 +53,7 @@ const map = {
   '/DHWBurnerOperationHours': (val) => ['meter_burner_dhwhours', Number(val)], // 347
 
   '/fault': (val) => ['alarm_fault', val !== 'OFF'], // OFF
+  '/fault_indication': (val) => ['alarm_fault', val !== 'OFF'], // fw 2.x with legacy OT topics off
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
   // device settings
