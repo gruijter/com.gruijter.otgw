@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "SAT turned off",
+    "nl": "SAT werd uitgezet",
+    "da": "SAT blev slukket",
+    "de": "SAT wurde ausgeschaltet",
+    "es": "SAT se apagó",
+    "fr": "SAT a été désactivé",
+    "it": "SAT è stato spento",
+    "no": "SAT ble slått av",
+    "sv": "SAT stängdes av",
+    "pl": "SAT został wyłączony",
+    "ru": "SAT выключен",
+    "ko": "SAT 꺼짐",
+    "ar": "تم إيقاف SAT"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw"
+    }
+  ]
+}

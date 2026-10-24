@@ -31,19 +31,19 @@
     "ar": "إرسال درجة حرارة الغرفة [[temp]] إلى SAT"
   },
   "hint": {
-    "en": "Requires external room temperature enabled in the SAT settings of the OTGW.",
-    "nl": "Vereist dat externe kamertemperatuur aan staat in de SAT-instellingen van de OTGW.",
-    "da": "Kræver, at ekstern rumtemperatur er slået til i OTGW's SAT-indstillinger.",
-    "de": "Erfordert, dass die externe Raumtemperatur in den SAT-Einstellungen des OTGW aktiviert ist.",
-    "es": "Requiere activar la temperatura ambiente externa en los ajustes SAT del OTGW.",
-    "fr": "Nécessite d'activer la température ambiante externe dans les réglages SAT de l'OTGW.",
-    "it": "Richiede la temperatura ambiente esterna attivata nelle impostazioni SAT dell'OTGW.",
-    "no": "Krever at ekstern romtemperatur er slått på i SAT-innstillingene til OTGW.",
-    "sv": "Kräver att extern rumstemperatur är på i OTGW:s SAT-inställningar.",
-    "pl": "Wymaga włączenia zewnętrznej temperatury pokoju w ustawieniach SAT w OTGW.",
-    "ru": "Требуется включить внешнюю комнатную температуру в настройках SAT в OTGW.",
-    "ko": "OTGW의 SAT 설정에서 외부 실내 온도를 켜야 합니다.",
-    "ar": "يتطلب تفعيل درجة حرارة الغرفة الخارجية في إعدادات SAT في OTGW."
+    "en": "SAT then uses this temperature instead of the thermostat's.",
+    "nl": "SAT gebruikt dan deze temperatuur in plaats van die van de thermostaat.",
+    "da": "SAT bruger så denne temperatur i stedet for termostatens.",
+    "de": "SAT verwendet dann diese Temperatur statt der des Thermostats.",
+    "es": "SAT usará esta temperatura en lugar de la del termostato.",
+    "fr": "SAT utilise alors cette température au lieu de celle du thermostat.",
+    "it": "SAT userà questa temperatura invece di quella del termostato.",
+    "no": "SAT bruker da denne temperaturen i stedet for termostatens.",
+    "sv": "SAT använder då denna temperatur i stället för termostatens.",
+    "pl": "SAT użyje wtedy tej temperatury zamiast temperatury z termostatu.",
+    "ru": "SAT будет использовать эту температуру вместо температуры термостата.",
+    "ko": "SAT는 온도조절기 대신 이 온도를 사용합니다.",
+    "ar": "يستخدم SAT عندها هذه الحرارة بدلاً من حرارة منظم الحرارة."
   },
   "args": [
     {

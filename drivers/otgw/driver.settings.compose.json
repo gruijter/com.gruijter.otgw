@@ -341,19 +341,19 @@
           "ar": "استخدام SAT"
         },
         "hint": {
-          "en": "Enable when SAT is on in the OTGW. The target temperature then sets the SAT target.",
-          "nl": "Aanzetten als SAT in de OTGW aan staat. De doeltemperatuur stelt dan het SAT-doel in.",
-          "da": "Slå til, når SAT er slået til i OTGW. Måltemperaturen indstiller så SAT-målet.",
-          "de": "Aktivieren, wenn SAT im OTGW eingeschaltet ist. Die Zieltemperatur stellt dann das SAT-Ziel ein.",
-          "es": "Activar cuando SAT está activo en el OTGW. La temperatura objetivo ajusta entonces el objetivo de SAT.",
-          "fr": "Activer lorsque SAT est activé dans l'OTGW. La température cible règle alors la consigne SAT.",
-          "it": "Attivare quando SAT è attivo nell'OTGW. La temperatura obiettivo imposta allora l'obiettivo SAT.",
-          "no": "Slå på når SAT er på i OTGW. Måltemperaturen stiller da inn SAT-målet.",
-          "sv": "Aktivera när SAT är på i OTGW. Måltemperaturen ställer då in SAT-målet.",
-          "pl": "Włącz, gdy SAT jest włączony w OTGW. Temperatura docelowa ustawia wtedy cel SAT.",
-          "ru": "Включите, если SAT включён в OTGW. Целевая температура тогда задаёт цель SAT.",
-          "ko": "OTGW에서 SAT가 켜져 있을 때 활성화하세요. 그러면 목표 온도가 SAT 목표를 설정합니다.",
-          "ar": "فعّل عندما يكون SAT مشغلاً في OTGW. عندها تضبط درجة الحرارة المستهدفة هدف SAT."
+          "en": "Shows and controls SAT of the OTGW (firmware 2.x). The target temperature then sets the SAT target.",
+          "nl": "Toont en bedient SAT van de OTGW (firmware 2.x). De doeltemperatuur stelt dan het SAT-doel in.",
+          "da": "Viser og styrer SAT i OTGW (firmware 2.x). Måltemperaturen indstiller så SAT-målet.",
+          "de": "Zeigt und steuert SAT des OTGW (Firmware 2.x). Die Zieltemperatur stellt dann das SAT-Ziel ein.",
+          "es": "Muestra y controla SAT del OTGW (firmware 2.x). La temperatura objetivo ajusta entonces el objetivo de SAT.",
+          "fr": "Affiche et pilote SAT de l'OTGW (firmware 2.x). La température cible règle alors la consigne SAT.",
+          "it": "Mostra e controlla SAT dell'OTGW (firmware 2.x). La temperatura obiettivo imposta allora l'obiettivo SAT.",
+          "no": "Viser og styrer SAT i OTGW (fastvare 2.x). Måltemperaturen stiller da inn SAT-målet.",
+          "sv": "Visar och styr SAT i OTGW (firmware 2.x). Måltemperaturen ställer då in SAT-målet.",
+          "pl": "Pokazuje i steruje SAT w OTGW (firmware 2.x). Temperatura docelowa ustawia wtedy cel SAT.",
+          "ru": "Показывает SAT в OTGW и управляет им (прошивка 2.x). Целевая температура тогда задаёт цель SAT.",
+          "ko": "OTGW의 SAT를 표시하고 제어합니다(펌웨어 2.x). 그러면 목표 온도가 SAT 목표를 설정합니다.",
+          "ar": "يعرض SAT في OTGW ويتحكم فيه (البرنامج الثابت 2.x). عندها تضبط درجة الحرارة المستهدفة هدف SAT."
         },
         "value": false
       },

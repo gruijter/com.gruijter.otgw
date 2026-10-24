@@ -1,0 +1,78 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "SAT control mode",
+    "nl": "SAT regelmodus",
+    "da": "SAT reguleringstilstand",
+    "de": "SAT-Regelmodus",
+    "es": "Modo de control SAT",
+    "fr": "Mode de régulation SAT",
+    "it": "Modalità di controllo SAT",
+    "no": "SAT reguleringsmodus",
+    "sv": "SAT reglerläge",
+    "pl": "Tryb sterowania SAT",
+    "ru": "Режим управления SAT",
+    "ko": "SAT 제어 모드",
+    "ar": "وضع تحكم SAT"
+  },
+  "values": [
+    {
+      "id": "auto",
+      "title": {
+        "en": "Auto",
+        "nl": "Automatisch",
+        "da": "Auto",
+        "de": "Automatisch",
+        "es": "Automático",
+        "fr": "Automatique",
+        "it": "Automatico",
+        "no": "Auto",
+        "sv": "Auto",
+        "pl": "Automatyczny",
+        "ru": "Авто",
+        "ko": "자동",
+        "ar": "تلقائي"
+      }
+    },
+    {
+      "id": "continuous",
+      "title": {
+        "en": "Continuous",
+        "nl": "Continu",
+        "da": "Kontinuerlig",
+        "de": "Kontinuierlich",
+        "es": "Continuo",
+        "fr": "Continu",
+        "it": "Continuo",
+        "no": "Kontinuerlig",
+        "sv": "Kontinuerlig",
+        "pl": "Ciągły",
+        "ru": "Непрерывный",
+        "ko": "연속",
+        "ar": "مستمر"
+      }
+    },
+    {
+      "id": "pwm",
+      "title": {
+        "en": "PWM",
+        "nl": "PWM",
+        "da": "PWM",
+        "de": "PWM",
+        "es": "PWM",
+        "fr": "PWM",
+        "it": "PWM",
+        "no": "PWM",
+        "sv": "PWM",
+        "pl": "PWM",
+        "ru": "PWM",
+        "ko": "PWM",
+        "ar": "PWM"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "./assets/sat_mode.svg"
+}

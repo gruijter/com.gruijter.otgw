@@ -1,0 +1,172 @@
+{
+  "id": "set_sat_preset",
+  "title": {
+    "en": "Set SAT preset",
+    "nl": "SAT-voorinstelling instellen",
+    "da": "Indstil SAT-forudindstilling",
+    "de": "SAT-Voreinstellung setzen",
+    "es": "Establecer preajuste SAT",
+    "fr": "Définir le préréglage SAT",
+    "it": "Imposta preimpostazione SAT",
+    "no": "Angi SAT-forhåndsinnstilling",
+    "sv": "Ställ in SAT-förinställning",
+    "pl": "Ustaw ustawienie wstępne SAT",
+    "ru": "Установить пресет SAT",
+    "ko": "SAT 프리셋 설정",
+    "ar": "ضبط إعداد SAT المسبق"
+  },
+  "titleFormatted": {
+    "en": "Set SAT preset to [[preset]]",
+    "nl": "Zet SAT-voorinstelling op [[preset]]",
+    "da": "Indstil SAT-forudindstilling til [[preset]]",
+    "de": "SAT-Voreinstellung auf [[preset]] setzen",
+    "es": "Establecer preajuste SAT en [[preset]]",
+    "fr": "Définir le préréglage SAT sur [[preset]]",
+    "it": "Imposta preimpostazione SAT su [[preset]]",
+    "no": "Sett SAT-forhåndsinnstilling til [[preset]]",
+    "sv": "Ställ in SAT-förinställning på [[preset]]",
+    "pl": "Ustaw ustawienie wstępne SAT na [[preset]]",
+    "ru": "Установить пресет SAT [[preset]]",
+    "ko": "SAT 프리셋을 [[preset]](으)로 설정",
+    "ar": "ضبط إعداد SAT المسبق على [[preset]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw"
+    },
+    {
+      "type": "dropdown",
+      "name": "preset",
+      "values": [
+        {
+          "id": "comfort",
+          "label": {
+            "en": "Comfort",
+            "nl": "Comfort",
+            "da": "Komfort",
+            "de": "Komfort",
+            "es": "Confort",
+            "fr": "Confort",
+            "it": "Comfort",
+            "no": "Komfort",
+            "sv": "Komfort",
+            "pl": "Komfort",
+            "ru": "Комфорт",
+            "ko": "쾌적",
+            "ar": "راحة"
+          }
+        },
+        {
+          "id": "eco",
+          "label": {
+            "en": "Eco",
+            "nl": "Eco",
+            "da": "Eco",
+            "de": "Eco",
+            "es": "Eco",
+            "fr": "Éco",
+            "it": "Eco",
+            "no": "Eco",
+            "sv": "Eco",
+            "pl": "Eko",
+            "ru": "Эко",
+            "ko": "절약",
+            "ar": "اقتصادي"
+          }
+        },
+        {
+          "id": "away",
+          "label": {
+            "en": "Away",
+            "nl": "Afwezig",
+            "da": "Ude",
+            "de": "Abwesend",
+            "es": "Ausente",
+            "fr": "Absent",
+            "it": "Assente",
+            "no": "Borte",
+            "sv": "Borta",
+            "pl": "Poza domem",
+            "ru": "Нет дома",
+            "ko": "외출",
+            "ar": "خارج المنزل"
+          }
+        },
+        {
+          "id": "sleep",
+          "label": {
+            "en": "Sleep",
+            "nl": "Slapen",
+            "da": "Sove",
+            "de": "Schlafen",
+            "es": "Dormir",
+            "fr": "Sommeil",
+            "it": "Notte",
+            "no": "Sove",
+            "sv": "Sova",
+            "pl": "Sen",
+            "ru": "Сон",
+            "ko": "취침",
+            "ar": "نوم"
+          }
+        },
+        {
+          "id": "activity",
+          "label": {
+            "en": "Activity",
+            "nl": "Activiteit",
+            "da": "Aktivitet",
+            "de": "Aktivität",
+            "es": "Actividad",
+            "fr": "Activité",
+            "it": "Attività",
+            "no": "Aktivitet",
+            "sv": "Aktivitet",
+            "pl": "Aktywność",
+            "ru": "Активность",
+            "ko": "활동",
+            "ar": "نشاط"
+          }
+        },
+        {
+          "id": "home",
+          "label": {
+            "en": "Home",
+            "nl": "Thuis",
+            "da": "Hjemme",
+            "de": "Zuhause",
+            "es": "En casa",
+            "fr": "Maison",
+            "it": "Casa",
+            "no": "Hjemme",
+            "sv": "Hemma",
+            "pl": "W domu",
+            "ru": "Дома",
+            "ko": "재실",
+            "ar": "في المنزل"
+          }
+        },
+        {
+          "id": "none",
+          "label": {
+            "en": "None",
+            "nl": "Geen",
+            "da": "Ingen",
+            "de": "Keine",
+            "es": "Ninguno",
+            "fr": "Aucun",
+            "it": "Nessuno",
+            "no": "Ingen",
+            "sv": "Ingen",
+            "pl": "Brak",
+            "ru": "Нет",
+            "ko": "없음",
+            "ar": "لا شيء"
+          }
+        }
+      ]
+    }
+  ]
+}

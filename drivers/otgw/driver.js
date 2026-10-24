@@ -56,7 +56,7 @@ const capabilities = [
   'alarm_fault',
   'alarm_offline',
 
-  // dhw_block_onoff, sat_active and measure_temperature.sat_setpoint are added on demand from device settings
+  // dhw_block_onoff and the SAT capabilities are added on demand from device settings
 ];
 
 class MyDriver extends Driver {

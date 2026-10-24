@@ -54,7 +54,11 @@ const map = {
 
   '/fault': (val) => ['alarm_fault', val !== 'OFF'], // OFF
   '/fault_indication': (val) => ['alarm_fault', val !== 'OFF'], // fw 2.x with legacy OT topics off
+  '/sat/enabled': (val) => ['sat_onoff', val === 'true'], // true / false
   '/sat/active': (val) => ['sat_active', val === 'true'], // true / false
+  '/sat/safety_tripped': (val) => ['alarm_sat_tripped', val === 'true'], // true / false
+  '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
+  '/sat/control_mode': (val) => ['sat_control_mode', val], // auto / continuous / pwm
   '/sat/setpoint': (val) => ['measure_temperature.sat_setpoint', Number(val)], // 43.0
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
@@ -93,7 +97,9 @@ class MyDevice extends Device {
       this.log(`checking device migration for ${this.getName()}`);
       const correctCaps = [...this.driver.ds.deviceCapabilities];
       if (this.settings.dhw_block_control) correctCaps.push('dhw_block_onoff');
-      if (this.settings.sat_control) correctCaps.push('sat_active', 'measure_temperature.sat_setpoint');
+      if (this.settings.sat_control) {
+        correctCaps.push('sat_onoff', 'sat_preset', 'sat_control_mode', 'sat_active', 'alarm_sat_tripped', 'measure_temperature.sat_setpoint');
+      }
       const rebuilt = await DeviceMigrator.migrateCapabilities(this, correctCaps);
 
       const deviceClass = this.settings.class_thermostat ? 'thermostat' : 'other';
@@ -227,11 +233,37 @@ class MyDevice extends Device {
     return true;
   }
 
-  // used by SAT instead of the thermostat room temp when external temp is enabled in the OTGW
+  // SAT only uses indoor_temp while its external temp source is on (fw 2.0.0 satGetRoomTemp)
   async setSatRoomTemp(temp, source) {
     if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    if (!this.satExternalTemp) {
+      await this.publishSet('sat/external_temp', 'true');
+      this.satExternalTemp = true; // the retained sat/external_temp_enable corrects this
+      this.log('SAT external room temperature source enabled');
+    }
     await this.publishSet('sat/indoor_temp', String(temp));
     this.log(`SAT Room Temperature sent by ${source}: ${temp}`);
+    return true;
+  }
+
+  async setSatOnoff(onoff, source) {
+    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    await this.publishSet('sat/enabled', String(!!onoff));
+    this.log(`SAT turned ${onoff ? 'on' : 'off'} by ${source}`);
+    return true;
+  }
+
+  async setSatPreset(preset, source) {
+    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    await this.publishSet('sat/preset', preset);
+    this.log(`SAT preset set by ${source} to ${preset}`);
+    return true;
+  }
+
+  async setSatControlMode(mode, source) {
+    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    await this.publishSet('sat/control_mode', mode);
+    this.log(`SAT control mode set by ${source} to ${mode}`);
     return true;
   }
 
@@ -276,6 +308,10 @@ class MyDevice extends Device {
 
         let short = topic.replace(this.gwValueTopic, '');
         if (short === '') short = '/'; // OTGW online/offline
+        if (short === '/sat/external_temp_enable') {
+          this.satExternalTemp = message.toString() === 'true';
+          return;
+        }
         const mapFunc = map[short];
         if (!mapFunc) return;
         // target_temperature follows SAT or the thermostat, never both
@@ -342,6 +378,9 @@ class MyDevice extends Device {
     this.registerCapabilityListener('target_temperature.boiler', (temp) => this.setTargetTempBoiler(temp, 'app'));
     this.registerCapabilityListener('target_temperature.boiler_max', (temp) => this.setMaxTargetTempBoiler(temp, 'app'));
     this.registerCapabilityListener('dhw_block_onoff', (onoff) => this.setDhwBlock(onoff, 'app'));
+    this.registerCapabilityListener('sat_onoff', (onoff) => this.setSatOnoff(onoff, 'app'));
+    this.registerCapabilityListener('sat_preset', (preset) => this.setSatPreset(preset, 'app'));
+    this.registerCapabilityListener('sat_control_mode', (mode) => this.setSatControlMode(mode, 'app'));
     this.listenersSet = true;
   }
 

@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.gruijter.otgw",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "compatibility": ">=12.13.0",
   "sdk": 3,
   "platforms": [
@@ -298,6 +298,56 @@
           }
         ],
         "id": "alarm_offline_true"
+      },
+      {
+        "title": {
+          "en": "SAT safety trip cleared",
+          "nl": "SAT veiligheidsstop opgeheven",
+          "da": "SAT sikkerhedsstop ophævet",
+          "de": "SAT-Sicherheitsabschaltung aufgehoben",
+          "es": "Parada de seguridad SAT eliminada",
+          "fr": "Arrêt de sécurité SAT levé",
+          "it": "Arresto di sicurezza SAT rimosso",
+          "no": "SAT sikkerhetsstopp opphevet",
+          "sv": "SAT säkerhetsstopp upphävt",
+          "pl": "Wyłączenie awaryjne SAT skasowane",
+          "ru": "Аварийная остановка SAT снята",
+          "ko": "SAT 안전 정지 해제",
+          "ar": "تم رفع إيقاف أمان SAT"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "id": "alarm_sat_tripped_false"
+      },
+      {
+        "title": {
+          "en": "SAT safety trip occurred",
+          "nl": "SAT veiligheidsstop opgetreden",
+          "da": "SAT sikkerhedsstop opstod",
+          "de": "SAT-Sicherheitsabschaltung ausgelöst",
+          "es": "Se produjo una parada de seguridad SAT",
+          "fr": "Arrêt de sécurité SAT déclenché",
+          "it": "Arresto di sicurezza SAT attivato",
+          "no": "SAT sikkerhetsstopp inntraff",
+          "sv": "SAT säkerhetsstopp inträffade",
+          "pl": "Wystąpiło wyłączenie awaryjne SAT",
+          "ru": "Сработала аварийная остановка SAT",
+          "ko": "SAT 안전 정지 발생",
+          "ar": "حدث إيقاف أمان SAT"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "id": "alarm_sat_tripped_true"
       },
       {
         "title": {
@@ -747,6 +797,56 @@
       },
       {
         "title": {
+          "en": "SAT turned off",
+          "nl": "SAT werd uitgezet",
+          "da": "SAT blev slukket",
+          "de": "SAT wurde ausgeschaltet",
+          "es": "SAT se apagó",
+          "fr": "SAT a été désactivé",
+          "it": "SAT è stato spento",
+          "no": "SAT ble slått av",
+          "sv": "SAT stängdes av",
+          "pl": "SAT został wyłączony",
+          "ru": "SAT выключен",
+          "ko": "SAT 꺼짐",
+          "ar": "تم إيقاف SAT"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "id": "sat_onoff_false"
+      },
+      {
+        "title": {
+          "en": "SAT turned on",
+          "nl": "SAT werd aangezet",
+          "da": "SAT blev tændt",
+          "de": "SAT wurde eingeschaltet",
+          "es": "SAT se encendió",
+          "fr": "SAT a été activé",
+          "it": "SAT è stato acceso",
+          "no": "SAT ble slått på",
+          "sv": "SAT slogs på",
+          "pl": "SAT został włączony",
+          "ru": "SAT включён",
+          "ko": "SAT 켜짐",
+          "ar": "تم تشغيل SAT"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "id": "sat_onoff_true"
+      },
+      {
+        "title": {
           "en": "Boiler target temp changed",
           "nl": "Ketel doel temp veranderd",
           "da": "Kedlens måltemperatur ændret",
@@ -999,6 +1099,260 @@
         "id": "set_max_target_temp_boiler"
       },
       {
+        "id": "set_sat_onoff",
+        "title": {
+          "en": "Turn SAT on or off",
+          "nl": "SAT aan- of uitzetten",
+          "da": "Slå SAT til eller fra",
+          "de": "SAT ein- oder ausschalten",
+          "es": "Encender o apagar SAT",
+          "fr": "Activer ou désactiver SAT",
+          "it": "Accendi o spegni SAT",
+          "no": "Slå SAT på eller av",
+          "sv": "Slå på eller av SAT",
+          "pl": "Włącz lub wyłącz SAT",
+          "ru": "Включить или выключить SAT",
+          "ko": "SAT 켜기 또는 끄기",
+          "ar": "تشغيل أو إيقاف SAT"
+        },
+        "titleFormatted": {
+          "en": "Turn SAT [[onoff]]",
+          "nl": "Zet SAT [[onoff]]",
+          "da": "Slå SAT [[onoff]]",
+          "de": "SAT [[onoff]] schalten",
+          "es": "[[onoff]] SAT",
+          "fr": "[[onoff]] SAT",
+          "it": "[[onoff]] SAT",
+          "no": "Slå SAT [[onoff]]",
+          "sv": "Slå [[onoff]] SAT",
+          "pl": "[[onoff]] SAT",
+          "ru": "[[onoff]] SAT",
+          "ko": "SAT [[onoff]]",
+          "ar": "[[onoff]] SAT"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          },
+          {
+            "type": "dropdown",
+            "name": "onoff",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "on",
+                  "nl": "aan",
+                  "da": "til",
+                  "de": "ein",
+                  "es": "Encender",
+                  "fr": "Activer",
+                  "it": "Accendi",
+                  "no": "på",
+                  "sv": "på",
+                  "pl": "Włącz",
+                  "ru": "Включить",
+                  "ko": "켜기",
+                  "ar": "تشغيل"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "off",
+                  "nl": "uit",
+                  "da": "fra",
+                  "de": "aus",
+                  "es": "Apagar",
+                  "fr": "Désactiver",
+                  "it": "Spegni",
+                  "no": "av",
+                  "sv": "av",
+                  "pl": "Wyłącz",
+                  "ru": "Выключить",
+                  "ko": "끄기",
+                  "ar": "إيقاف"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_sat_preset",
+        "title": {
+          "en": "Set SAT preset",
+          "nl": "SAT-voorinstelling instellen",
+          "da": "Indstil SAT-forudindstilling",
+          "de": "SAT-Voreinstellung setzen",
+          "es": "Establecer preajuste SAT",
+          "fr": "Définir le préréglage SAT",
+          "it": "Imposta preimpostazione SAT",
+          "no": "Angi SAT-forhåndsinnstilling",
+          "sv": "Ställ in SAT-förinställning",
+          "pl": "Ustaw ustawienie wstępne SAT",
+          "ru": "Установить пресет SAT",
+          "ko": "SAT 프리셋 설정",
+          "ar": "ضبط إعداد SAT المسبق"
+        },
+        "titleFormatted": {
+          "en": "Set SAT preset to [[preset]]",
+          "nl": "Zet SAT-voorinstelling op [[preset]]",
+          "da": "Indstil SAT-forudindstilling til [[preset]]",
+          "de": "SAT-Voreinstellung auf [[preset]] setzen",
+          "es": "Establecer preajuste SAT en [[preset]]",
+          "fr": "Définir le préréglage SAT sur [[preset]]",
+          "it": "Imposta preimpostazione SAT su [[preset]]",
+          "no": "Sett SAT-forhåndsinnstilling til [[preset]]",
+          "sv": "Ställ in SAT-förinställning på [[preset]]",
+          "pl": "Ustaw ustawienie wstępne SAT na [[preset]]",
+          "ru": "Установить пресет SAT [[preset]]",
+          "ko": "SAT 프리셋을 [[preset]](으)로 설정",
+          "ar": "ضبط إعداد SAT المسبق على [[preset]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          },
+          {
+            "type": "dropdown",
+            "name": "preset",
+            "values": [
+              {
+                "id": "comfort",
+                "label": {
+                  "en": "Comfort",
+                  "nl": "Comfort",
+                  "da": "Komfort",
+                  "de": "Komfort",
+                  "es": "Confort",
+                  "fr": "Confort",
+                  "it": "Comfort",
+                  "no": "Komfort",
+                  "sv": "Komfort",
+                  "pl": "Komfort",
+                  "ru": "Комфорт",
+                  "ko": "쾌적",
+                  "ar": "راحة"
+                }
+              },
+              {
+                "id": "eco",
+                "label": {
+                  "en": "Eco",
+                  "nl": "Eco",
+                  "da": "Eco",
+                  "de": "Eco",
+                  "es": "Eco",
+                  "fr": "Éco",
+                  "it": "Eco",
+                  "no": "Eco",
+                  "sv": "Eco",
+                  "pl": "Eko",
+                  "ru": "Эко",
+                  "ko": "절약",
+                  "ar": "اقتصادي"
+                }
+              },
+              {
+                "id": "away",
+                "label": {
+                  "en": "Away",
+                  "nl": "Afwezig",
+                  "da": "Ude",
+                  "de": "Abwesend",
+                  "es": "Ausente",
+                  "fr": "Absent",
+                  "it": "Assente",
+                  "no": "Borte",
+                  "sv": "Borta",
+                  "pl": "Poza domem",
+                  "ru": "Нет дома",
+                  "ko": "외출",
+                  "ar": "خارج المنزل"
+                }
+              },
+              {
+                "id": "sleep",
+                "label": {
+                  "en": "Sleep",
+                  "nl": "Slapen",
+                  "da": "Sove",
+                  "de": "Schlafen",
+                  "es": "Dormir",
+                  "fr": "Sommeil",
+                  "it": "Notte",
+                  "no": "Sove",
+                  "sv": "Sova",
+                  "pl": "Sen",
+                  "ru": "Сон",
+                  "ko": "취침",
+                  "ar": "نوم"
+                }
+              },
+              {
+                "id": "activity",
+                "label": {
+                  "en": "Activity",
+                  "nl": "Activiteit",
+                  "da": "Aktivitet",
+                  "de": "Aktivität",
+                  "es": "Actividad",
+                  "fr": "Activité",
+                  "it": "Attività",
+                  "no": "Aktivitet",
+                  "sv": "Aktivitet",
+                  "pl": "Aktywność",
+                  "ru": "Активность",
+                  "ko": "활동",
+                  "ar": "نشاط"
+                }
+              },
+              {
+                "id": "home",
+                "label": {
+                  "en": "Home",
+                  "nl": "Thuis",
+                  "da": "Hjemme",
+                  "de": "Zuhause",
+                  "es": "En casa",
+                  "fr": "Maison",
+                  "it": "Casa",
+                  "no": "Hjemme",
+                  "sv": "Hemma",
+                  "pl": "W domu",
+                  "ru": "Дома",
+                  "ko": "재실",
+                  "ar": "في المنزل"
+                }
+              },
+              {
+                "id": "none",
+                "label": {
+                  "en": "None",
+                  "nl": "Geen",
+                  "da": "Ingen",
+                  "de": "Keine",
+                  "es": "Ninguno",
+                  "fr": "Aucun",
+                  "it": "Nessuno",
+                  "no": "Ingen",
+                  "sv": "Ingen",
+                  "pl": "Brak",
+                  "ru": "Нет",
+                  "ko": "없음",
+                  "ar": "لا شيء"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "set_sat_room_temp",
         "title": {
           "en": "Send room temperature to SAT",
@@ -1031,19 +1385,19 @@
           "ar": "إرسال درجة حرارة الغرفة [[temp]] إلى SAT"
         },
         "hint": {
-          "en": "Requires external room temperature enabled in the SAT settings of the OTGW.",
-          "nl": "Vereist dat externe kamertemperatuur aan staat in de SAT-instellingen van de OTGW.",
-          "da": "Kræver, at ekstern rumtemperatur er slået til i OTGW's SAT-indstillinger.",
-          "de": "Erfordert, dass die externe Raumtemperatur in den SAT-Einstellungen des OTGW aktiviert ist.",
-          "es": "Requiere activar la temperatura ambiente externa en los ajustes SAT del OTGW.",
-          "fr": "Nécessite d'activer la température ambiante externe dans les réglages SAT de l'OTGW.",
-          "it": "Richiede la temperatura ambiente esterna attivata nelle impostazioni SAT dell'OTGW.",
-          "no": "Krever at ekstern romtemperatur er slått på i SAT-innstillingene til OTGW.",
-          "sv": "Kräver att extern rumstemperatur är på i OTGW:s SAT-inställningar.",
-          "pl": "Wymaga włączenia zewnętrznej temperatury pokoju w ustawieniach SAT w OTGW.",
-          "ru": "Требуется включить внешнюю комнатную температуру в настройках SAT в OTGW.",
-          "ko": "OTGW의 SAT 설정에서 외부 실내 온도를 켜야 합니다.",
-          "ar": "يتطلب تفعيل درجة حرارة الغرفة الخارجية في إعدادات SAT في OTGW."
+          "en": "SAT then uses this temperature instead of the thermostat's.",
+          "nl": "SAT gebruikt dan deze temperatuur in plaats van die van de thermostaat.",
+          "da": "SAT bruger så denne temperatur i stedet for termostatens.",
+          "de": "SAT verwendet dann diese Temperatur statt der des Thermostats.",
+          "es": "SAT usará esta temperatura en lugar de la del termostato.",
+          "fr": "SAT utilise alors cette température au lieu de celle du thermostat.",
+          "it": "SAT userà questa temperatura invece di quella del termostato.",
+          "no": "SAT bruker da denne temperaturen i stedet for termostatens.",
+          "sv": "SAT använder då denna temperatur i stället för termostatens.",
+          "pl": "SAT użyje wtedy tej temperatury zamiast temperatury z termostatu.",
+          "ru": "SAT будет использовать эту температуру вместо температуры термостата.",
+          "ko": "SAT는 온도조절기 대신 이 온도를 사용합니다.",
+          "ar": "يستخدم SAT عندها هذه الحرارة بدلاً من حرارة منظم الحرارة."
         },
         "args": [
           {
@@ -1777,19 +2131,19 @@
                 "ar": "استخدام SAT"
               },
               "hint": {
-                "en": "Enable when SAT is on in the OTGW. The target temperature then sets the SAT target.",
-                "nl": "Aanzetten als SAT in de OTGW aan staat. De doeltemperatuur stelt dan het SAT-doel in.",
-                "da": "Slå til, når SAT er slået til i OTGW. Måltemperaturen indstiller så SAT-målet.",
-                "de": "Aktivieren, wenn SAT im OTGW eingeschaltet ist. Die Zieltemperatur stellt dann das SAT-Ziel ein.",
-                "es": "Activar cuando SAT está activo en el OTGW. La temperatura objetivo ajusta entonces el objetivo de SAT.",
-                "fr": "Activer lorsque SAT est activé dans l'OTGW. La température cible règle alors la consigne SAT.",
-                "it": "Attivare quando SAT è attivo nell'OTGW. La temperatura obiettivo imposta allora l'obiettivo SAT.",
-                "no": "Slå på når SAT er på i OTGW. Måltemperaturen stiller da inn SAT-målet.",
-                "sv": "Aktivera när SAT är på i OTGW. Måltemperaturen ställer då in SAT-målet.",
-                "pl": "Włącz, gdy SAT jest włączony w OTGW. Temperatura docelowa ustawia wtedy cel SAT.",
-                "ru": "Включите, если SAT включён в OTGW. Целевая температура тогда задаёт цель SAT.",
-                "ko": "OTGW에서 SAT가 켜져 있을 때 활성화하세요. 그러면 목표 온도가 SAT 목표를 설정합니다.",
-                "ar": "فعّل عندما يكون SAT مشغلاً في OTGW. عندها تضبط درجة الحرارة المستهدفة هدف SAT."
+                "en": "Shows and controls SAT of the OTGW (firmware 2.x). The target temperature then sets the SAT target.",
+                "nl": "Toont en bedient SAT van de OTGW (firmware 2.x). De doeltemperatuur stelt dan het SAT-doel in.",
+                "da": "Viser og styrer SAT i OTGW (firmware 2.x). Måltemperaturen indstiller så SAT-målet.",
+                "de": "Zeigt und steuert SAT des OTGW (Firmware 2.x). Die Zieltemperatur stellt dann das SAT-Ziel ein.",
+                "es": "Muestra y controla SAT del OTGW (firmware 2.x). La temperatura objetivo ajusta entonces el objetivo de SAT.",
+                "fr": "Affiche et pilote SAT de l'OTGW (firmware 2.x). La température cible règle alors la consigne SAT.",
+                "it": "Mostra e controlla SAT dell'OTGW (firmware 2.x). La temperatura obiettivo imposta allora l'obiettivo SAT.",
+                "no": "Viser og styrer SAT i OTGW (fastvare 2.x). Måltemperaturen stiller da inn SAT-målet.",
+                "sv": "Visar och styr SAT i OTGW (firmware 2.x). Måltemperaturen ställer då in SAT-målet.",
+                "pl": "Pokazuje i steruje SAT w OTGW (firmware 2.x). Temperatura docelowa ustawia wtedy cel SAT.",
+                "ru": "Показывает SAT в OTGW и управляет им (прошивка 2.x). Целевая температура тогда задаёт цель SAT.",
+                "ko": "OTGW의 SAT를 표시하고 제어합니다(펌웨어 2.x). 그러면 목표 온도가 SAT 목표를 설정합니다.",
+                "ar": "يعرض SAT في OTGW ويتحكم فيه (البرنامج الثابت 2.x). عندها تضبط درجة الحرارة المستهدفة هدف SAT."
               },
               "value": false
             },
@@ -2346,6 +2700,74 @@
       "uiComponent": "sensor",
       "icon": "./assets/offline.svg"
     },
+    "alarm_sat_tripped": {
+      "type": "boolean",
+      "title": {
+        "en": "SAT safety trip",
+        "nl": "SAT veiligheidsstop",
+        "da": "SAT sikkerhedsstop",
+        "de": "SAT-Sicherheitsabschaltung",
+        "es": "Parada de seguridad SAT",
+        "fr": "Arrêt de sécurité SAT",
+        "it": "Arresto di sicurezza SAT",
+        "no": "SAT sikkerhetsstopp",
+        "sv": "SAT säkerhetsstopp",
+        "pl": "Wyłączenie awaryjne SAT",
+        "ru": "Аварийная остановка SAT",
+        "ko": "SAT 안전 정지",
+        "ar": "إيقاف أمان SAT"
+      },
+      "desc": {
+        "en": "True when SAT stopped for safety",
+        "nl": "Waar als SAT voor de veiligheid is gestopt",
+        "da": "Sand, når SAT er stoppet af sikkerhedshensyn",
+        "de": "Wahr, wenn SAT aus Sicherheitsgründen gestoppt hat",
+        "es": "Verdadero cuando SAT se detuvo por seguridad",
+        "fr": "Vrai quand SAT s'est arrêté par sécurité",
+        "it": "Vero quando SAT si è fermato per sicurezza",
+        "no": "Sann når SAT har stoppet av sikkerhetshensyn",
+        "sv": "Sant när SAT har stoppat av säkerhetsskäl",
+        "pl": "Prawda, gdy SAT zatrzymał się ze względów bezpieczeństwa",
+        "ru": "Истина, когда SAT остановлен из соображений безопасности",
+        "ko": "SAT가 안전을 위해 정지했을 때 참",
+        "ar": "صحيح عندما يتوقف SAT لأسباب أمان"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "SAT safety trip on",
+        "nl": "SAT veiligheidsstop aan",
+        "da": "SAT sikkerhedsstop til",
+        "de": "SAT-Sicherheitsabschaltung ein",
+        "es": "Parada de seguridad SAT activa",
+        "fr": "Arrêt de sécurité SAT actif",
+        "it": "Arresto di sicurezza SAT attivo",
+        "no": "SAT sikkerhetsstopp på",
+        "sv": "SAT säkerhetsstopp på",
+        "pl": "Wyłączenie awaryjne SAT aktywne",
+        "ru": "Аварийная остановка SAT активна",
+        "ko": "SAT 안전 정지 켜짐",
+        "ar": "إيقاف أمان SAT نشط"
+      },
+      "insightsTitleFalse": {
+        "en": "SAT safety trip off",
+        "nl": "SAT veiligheidsstop uit",
+        "da": "SAT sikkerhedsstop fra",
+        "de": "SAT-Sicherheitsabschaltung aus",
+        "es": "Parada de seguridad SAT inactiva",
+        "fr": "Arrêt de sécurité SAT inactif",
+        "it": "Arresto di sicurezza SAT non attivo",
+        "no": "SAT sikkerhetsstopp av",
+        "sv": "SAT säkerhetsstopp av",
+        "pl": "Wyłączenie awaryjne SAT nieaktywne",
+        "ru": "Аварийная остановка SAT неактивна",
+        "ko": "SAT 안전 정지 꺼짐",
+        "ar": "إيقاف أمان SAT غير نشط"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "./assets/sat_tripped.svg"
+    },
     "ch_onoff": {
       "type": "boolean",
       "title": {
@@ -2836,6 +3258,302 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "./assets/sat.svg"
+    },
+    "sat_control_mode": {
+      "type": "enum",
+      "title": {
+        "en": "SAT control mode",
+        "nl": "SAT regelmodus",
+        "da": "SAT reguleringstilstand",
+        "de": "SAT-Regelmodus",
+        "es": "Modo de control SAT",
+        "fr": "Mode de régulation SAT",
+        "it": "Modalità di controllo SAT",
+        "no": "SAT reguleringsmodus",
+        "sv": "SAT reglerläge",
+        "pl": "Tryb sterowania SAT",
+        "ru": "Режим управления SAT",
+        "ko": "SAT 제어 모드",
+        "ar": "وضع تحكم SAT"
+      },
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Auto",
+            "nl": "Automatisch",
+            "da": "Auto",
+            "de": "Automatisch",
+            "es": "Automático",
+            "fr": "Automatique",
+            "it": "Automatico",
+            "no": "Auto",
+            "sv": "Auto",
+            "pl": "Automatyczny",
+            "ru": "Авто",
+            "ko": "자동",
+            "ar": "تلقائي"
+          }
+        },
+        {
+          "id": "continuous",
+          "title": {
+            "en": "Continuous",
+            "nl": "Continu",
+            "da": "Kontinuerlig",
+            "de": "Kontinuierlich",
+            "es": "Continuo",
+            "fr": "Continu",
+            "it": "Continuo",
+            "no": "Kontinuerlig",
+            "sv": "Kontinuerlig",
+            "pl": "Ciągły",
+            "ru": "Непрерывный",
+            "ko": "연속",
+            "ar": "مستمر"
+          }
+        },
+        {
+          "id": "pwm",
+          "title": {
+            "en": "PWM",
+            "nl": "PWM",
+            "da": "PWM",
+            "de": "PWM",
+            "es": "PWM",
+            "fr": "PWM",
+            "it": "PWM",
+            "no": "PWM",
+            "sv": "PWM",
+            "pl": "PWM",
+            "ru": "PWM",
+            "ko": "PWM",
+            "ar": "PWM"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "./assets/sat_mode.svg"
+    },
+    "sat_onoff": {
+      "type": "boolean",
+      "title": {
+        "en": "SAT on/off",
+        "nl": "SAT aan/uit",
+        "da": "SAT til/fra",
+        "de": "SAT ein/aus",
+        "es": "SAT encendido/apagado",
+        "fr": "SAT marche/arrêt",
+        "it": "SAT acceso/spento",
+        "no": "SAT på/av",
+        "sv": "SAT på/av",
+        "pl": "SAT wł./wył.",
+        "ru": "SAT вкл/выкл",
+        "ko": "SAT 켜기/끄기",
+        "ar": "تشغيل/إيقاف SAT"
+      },
+      "desc": {
+        "en": "Switches SAT control on or off",
+        "nl": "Zet de SAT-regeling aan of uit",
+        "da": "Slår SAT-styringen til eller fra",
+        "de": "Schaltet die SAT-Regelung ein oder aus",
+        "es": "Enciende o apaga el control SAT",
+        "fr": "Active ou désactive la régulation SAT",
+        "it": "Accende o spegne il controllo SAT",
+        "no": "Slår SAT-styringen på eller av",
+        "sv": "Slår på eller av SAT-regleringen",
+        "pl": "Włącza lub wyłącza sterowanie SAT",
+        "ru": "Включает или выключает управление SAT",
+        "ko": "SAT 제어를 켜거나 끕니다",
+        "ar": "يشغّل أو يوقف تحكم SAT"
+      },
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "SAT on",
+        "nl": "SAT aan",
+        "da": "SAT til",
+        "de": "SAT ein",
+        "es": "SAT encendido",
+        "fr": "SAT activé",
+        "it": "SAT acceso",
+        "no": "SAT på",
+        "sv": "SAT på",
+        "pl": "SAT włączony",
+        "ru": "SAT включён",
+        "ko": "SAT 켜짐",
+        "ar": "SAT قيد التشغيل"
+      },
+      "insightsTitleFalse": {
+        "en": "SAT off",
+        "nl": "SAT uit",
+        "da": "SAT fra",
+        "de": "SAT aus",
+        "es": "SAT apagado",
+        "fr": "SAT désactivé",
+        "it": "SAT spento",
+        "no": "SAT av",
+        "sv": "SAT av",
+        "pl": "SAT wyłączony",
+        "ru": "SAT выключен",
+        "ko": "SAT 꺼짐",
+        "ar": "SAT متوقف"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "icon": "./assets/sat_onoff.svg"
+    },
+    "sat_preset": {
+      "type": "enum",
+      "title": {
+        "en": "SAT preset",
+        "nl": "SAT voorinstelling",
+        "da": "SAT forudindstilling",
+        "de": "SAT-Voreinstellung",
+        "es": "Preajuste SAT",
+        "fr": "Préréglage SAT",
+        "it": "Preimpostazione SAT",
+        "no": "SAT forhåndsinnstilling",
+        "sv": "SAT förinställning",
+        "pl": "Ustawienie wstępne SAT",
+        "ru": "Пресет SAT",
+        "ko": "SAT 프리셋",
+        "ar": "إعداد SAT المسبق"
+      },
+      "values": [
+        {
+          "id": "comfort",
+          "title": {
+            "en": "Comfort",
+            "nl": "Comfort",
+            "da": "Komfort",
+            "de": "Komfort",
+            "es": "Confort",
+            "fr": "Confort",
+            "it": "Comfort",
+            "no": "Komfort",
+            "sv": "Komfort",
+            "pl": "Komfort",
+            "ru": "Комфорт",
+            "ko": "쾌적",
+            "ar": "راحة"
+          }
+        },
+        {
+          "id": "eco",
+          "title": {
+            "en": "Eco",
+            "nl": "Eco",
+            "da": "Eco",
+            "de": "Eco",
+            "es": "Eco",
+            "fr": "Éco",
+            "it": "Eco",
+            "no": "Eco",
+            "sv": "Eco",
+            "pl": "Eko",
+            "ru": "Эко",
+            "ko": "절약",
+            "ar": "اقتصادي"
+          }
+        },
+        {
+          "id": "away",
+          "title": {
+            "en": "Away",
+            "nl": "Afwezig",
+            "da": "Ude",
+            "de": "Abwesend",
+            "es": "Ausente",
+            "fr": "Absent",
+            "it": "Assente",
+            "no": "Borte",
+            "sv": "Borta",
+            "pl": "Poza domem",
+            "ru": "Нет дома",
+            "ko": "외출",
+            "ar": "خارج المنزل"
+          }
+        },
+        {
+          "id": "sleep",
+          "title": {
+            "en": "Sleep",
+            "nl": "Slapen",
+            "da": "Sove",
+            "de": "Schlafen",
+            "es": "Dormir",
+            "fr": "Sommeil",
+            "it": "Notte",
+            "no": "Sove",
+            "sv": "Sova",
+            "pl": "Sen",
+            "ru": "Сон",
+            "ko": "취침",
+            "ar": "نوم"
+          }
+        },
+        {
+          "id": "activity",
+          "title": {
+            "en": "Activity",
+            "nl": "Activiteit",
+            "da": "Aktivitet",
+            "de": "Aktivität",
+            "es": "Actividad",
+            "fr": "Activité",
+            "it": "Attività",
+            "no": "Aktivitet",
+            "sv": "Aktivitet",
+            "pl": "Aktywność",
+            "ru": "Активность",
+            "ko": "활동",
+            "ar": "نشاط"
+          }
+        },
+        {
+          "id": "home",
+          "title": {
+            "en": "Home",
+            "nl": "Thuis",
+            "da": "Hjemme",
+            "de": "Zuhause",
+            "es": "En casa",
+            "fr": "Maison",
+            "it": "Casa",
+            "no": "Hjemme",
+            "sv": "Hemma",
+            "pl": "W domu",
+            "ru": "Дома",
+            "ko": "재실",
+            "ar": "في المنزل"
+          }
+        },
+        {
+          "id": "none",
+          "title": {
+            "en": "None",
+            "nl": "Geen",
+            "da": "Ingen",
+            "de": "Keine",
+            "es": "Ninguno",
+            "fr": "Aucun",
+            "it": "Nessuno",
+            "no": "Ingen",
+            "sv": "Ingen",
+            "pl": "Brak",
+            "ru": "Нет",
+            "ko": "없음",
+            "ar": "لا شيء"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "./assets/sat_preset.svg"
     }
   }
 }
