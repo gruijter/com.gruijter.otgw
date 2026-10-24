@@ -1,0 +1,82 @@
+{
+  "id": "heating_control_is",
+  "title": {
+    "en": "Heating control is",
+    "nl": "Verwarmingsregeling is",
+    "da": "Varmestyring er",
+    "de": "Heizungsregelung ist",
+    "es": "El control de calefacción es",
+    "fr": "La régulation du chauffage est",
+    "it": "Il controllo riscaldamento è",
+    "no": "Varmestyring er",
+    "sv": "Värmestyrning är",
+    "pl": "Sterowanie ogrzewaniem to",
+    "ru": "Управление отоплением:",
+    "ko": "난방 제어가 다음임",
+    "ar": "التحكم في التدفئة هو"
+  },
+  "titleFormatted": {
+    "en": "Heating control !{{is|is not}} [[source]]",
+    "nl": "Verwarmingsregeling !{{is|is niet}} [[source]]",
+    "da": "Varmestyring !{{er|er ikke}} [[source]]",
+    "de": "Heizungsregelung !{{ist|ist nicht}} [[source]]",
+    "es": "El control de calefacción !{{es|no es}} [[source]]",
+    "fr": "La régulation du chauffage !{{est|n'est pas}} [[source]]",
+    "it": "Il controllo riscaldamento !{{è|non è}} [[source]]",
+    "no": "Varmestyring !{{er|er ikke}} [[source]]",
+    "sv": "Värmestyrning !{{är|är inte}} [[source]]",
+    "pl": "Sterowanie ogrzewaniem !{{to|to nie}} [[source]]",
+    "ru": "Управление отоплением !{{—|не}} [[source]]",
+    "ko": "난방 제어가 [[source]] !{{임|이(가) 아님}}",
+    "ar": "التحكم في التدفئة !{{هو|ليس}} [[source]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=heating_control"
+    },
+    {
+      "type": "dropdown",
+      "name": "source",
+      "values": [
+        {
+          "id": "thermostat",
+          "label": {
+            "en": "Thermostat",
+            "nl": "Thermostaat",
+            "da": "Termostat",
+            "de": "Thermostat",
+            "es": "Termostato",
+            "fr": "Thermostat",
+            "it": "Termostato",
+            "no": "Termostat",
+            "sv": "Termostat",
+            "pl": "Termostat",
+            "ru": "Термостат",
+            "ko": "온도조절기",
+            "ar": "منظم الحرارة"
+          }
+        },
+        {
+          "id": "sat",
+          "label": {
+            "en": "SAT",
+            "nl": "SAT",
+            "da": "SAT",
+            "de": "SAT",
+            "es": "SAT",
+            "fr": "SAT",
+            "it": "SAT",
+            "no": "SAT",
+            "sv": "SAT",
+            "pl": "SAT",
+            "ru": "SAT",
+            "ko": "SAT",
+            "ar": "SAT"
+          }
+        }
+      ]
+    }
+  ]
+}

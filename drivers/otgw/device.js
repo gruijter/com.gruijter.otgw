@@ -54,11 +54,10 @@ const map = {
 
   '/fault': (val) => ['alarm_fault', val !== 'OFF'], // OFF
   '/fault_indication': (val) => ['alarm_fault', val !== 'OFF'], // fw 2.x with legacy OT topics off
-  '/sat/enabled': (val) => ['sat_onoff', val === 'true'], // true / false
+  '/sat/enabled': (val) => ['heating_control', val === 'true' ? 'sat' : 'thermostat'], // true / false
   '/sat/active': (val) => ['sat_active', val === 'true'], // true / false
   '/sat/safety_tripped': (val) => ['alarm_sat_tripped', val === 'true'], // true / false
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
-  '/sat/control_mode': (val) => ['sat_control_mode', val], // auto / continuous / pwm
   '/sat/setpoint': (val) => ['measure_temperature.sat_setpoint', Number(val)], // 43.0
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
@@ -98,7 +97,7 @@ class MyDevice extends Device {
       const correctCaps = [...this.driver.ds.deviceCapabilities];
       if (this.settings.dhw_block_control) correctCaps.push('dhw_block_onoff');
       if (this.settings.sat_control) {
-        correctCaps.push('sat_onoff', 'sat_preset', 'sat_control_mode', 'sat_active', 'alarm_sat_tripped', 'measure_temperature.sat_setpoint');
+        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'alarm_sat_tripped', 'measure_temperature.sat_setpoint');
       }
       const rebuilt = await DeviceMigrator.migrateCapabilities(this, correctCaps);
 
@@ -217,11 +216,16 @@ class MyDevice extends Device {
     return true;
   }
 
+  // firmware without sat/enabled leaves heating_control empty: SAT is then assumed to control
+  satInControl() {
+    return !!this.settings.sat_control && this.getCapabilityValue('heating_control') !== 'thermostat';
+  }
+
   async setTargetTempRoom(temp, source) {
     if (!this.settings.room_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
     if (temp > this.settings.room_target_temp_max
       || temp < this.settings.room_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
-    if (this.settings.sat_control) {
+    if (this.satInControl()) {
       // SAT accepts 5-30 °C and ignores the thermostat setpoint (fw 2.0.0 satHandleTargetTemp)
       if (temp > 30 || temp < 5) throw Error(this.homey.__('errors.outOfRange'));
       await this.publishSet('sat/target', String(temp));
@@ -246,24 +250,27 @@ class MyDevice extends Device {
     return true;
   }
 
-  async setSatOnoff(onoff, source) {
+  // 'thermostat' disables SAT; the OTGW then hands the boiler back to the thermostat (fw satDisable, CS=0)
+  async setHeatingControl(control, source) {
     if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
-    await this.publishSet('sat/enabled', String(!!onoff));
-    this.log(`SAT turned ${onoff ? 'on' : 'off'} by ${source}`);
+    await this.publishSet('sat/enabled', String(control === 'sat'));
+    this.log(`Heating control set by ${source} to ${control}`);
     return true;
+  }
+
+  // a value set from the device UI is stored before the gateway confirms it, so both paths call this
+  heatingControlSwitched(control) {
+    const current = this.getCapabilityValue('heating_control');
+    if (current === null || current === control) return;
+    this.homey.flow.getDeviceTriggerCard('heating_control_switched')
+      .trigger(this, {}, { source: control })
+      .catch((error) => this.error(error));
   }
 
   async setSatPreset(preset, source) {
     if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
     await this.publishSet('sat/preset', preset);
     this.log(`SAT preset set by ${source} to ${preset}`);
-    return true;
-  }
-
-  async setSatControlMode(mode, source) {
-    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
-    await this.publishSet('sat/control_mode', mode);
-    this.log(`SAT control mode set by ${source} to ${mode}`);
     return true;
   }
 
@@ -315,8 +322,9 @@ class MyDevice extends Device {
         const mapFunc = map[short];
         if (!mapFunc) return;
         // target_temperature follows SAT or the thermostat, never both
-        if (short === (this.settings.sat_control ? '/TrSet' : '/sat/target')) return;
+        if (short === (this.satInControl() ? '/TrSet' : '/sat/target')) return;
         const capVal = mapFunc(message.toString());
+        if (capVal[0] === 'heating_control' && this.hasCapability('heating_control')) this.heatingControlSwitched(capVal[1]);
 
         if (topic.includes('version')) {
           this.setSetting(capVal[0], capVal[1]);
@@ -378,9 +386,11 @@ class MyDevice extends Device {
     this.registerCapabilityListener('target_temperature.boiler', (temp) => this.setTargetTempBoiler(temp, 'app'));
     this.registerCapabilityListener('target_temperature.boiler_max', (temp) => this.setMaxTargetTempBoiler(temp, 'app'));
     this.registerCapabilityListener('dhw_block_onoff', (onoff) => this.setDhwBlock(onoff, 'app'));
-    this.registerCapabilityListener('sat_onoff', (onoff) => this.setSatOnoff(onoff, 'app'));
+    this.registerCapabilityListener('heating_control', async (control) => {
+      await this.setHeatingControl(control, 'app');
+      this.heatingControlSwitched(control);
+    });
     this.registerCapabilityListener('sat_preset', (preset) => this.setSatPreset(preset, 'app'));
-    this.registerCapabilityListener('sat_control_mode', (mode) => this.setSatControlMode(mode, 'app'));
     this.listenersSet = true;
   }
 

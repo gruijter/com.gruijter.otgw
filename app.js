@@ -41,8 +41,14 @@ class MyApp extends Homey.App {
     const setSatRoomTemp = this.homey.flow.getActionCard('set_sat_room_temp');
     setSatRoomTemp.registerRunListener((args) => args.device.setSatRoomTemp(args.temp, 'flow'));
 
-    const setSatOnoff = this.homey.flow.getActionCard('set_sat_onoff');
-    setSatOnoff.registerRunListener((args) => args.device.setSatOnoff(args.onoff === 'on', 'flow'));
+    const setHeatingControl = this.homey.flow.getActionCard('set_heating_control');
+    setHeatingControl.registerRunListener((args) => args.device.setHeatingControl(args.source, 'flow'));
+
+    const heatingControlSwitched = this.homey.flow.getDeviceTriggerCard('heating_control_switched');
+    heatingControlSwitched.registerRunListener((args, state) => args.source === state.source);
+
+    const heatingControlIs = this.homey.flow.getConditionCard('heating_control_is');
+    heatingControlIs.registerRunListener((args) => args.device.getCapabilityValue('heating_control') === args.source);
 
     const setSatPreset = this.homey.flow.getActionCard('set_sat_preset');
     setSatPreset.registerRunListener((args) => args.device.setSatPreset(args.preset, 'flow'));

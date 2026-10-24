@@ -506,6 +506,88 @@
         "id": "flame_onoff_true"
       },
       {
+        "id": "heating_control_switched",
+        "title": {
+          "en": "Heating control changed to",
+          "nl": "Verwarmingsregeling veranderd naar",
+          "da": "Varmestyring ændret til",
+          "de": "Heizungsregelung geändert auf",
+          "es": "El control de calefacción cambió a",
+          "fr": "La régulation du chauffage est passée à",
+          "it": "Controllo riscaldamento cambiato in",
+          "no": "Varmestyring endret til",
+          "sv": "Värmestyrning ändrad till",
+          "pl": "Sterowanie ogrzewaniem zmieniono na",
+          "ru": "Управление отоплением изменено на",
+          "ko": "난방 제어가 다음으로 변경됨",
+          "ar": "تغيّر التحكم في التدفئة إلى"
+        },
+        "titleFormatted": {
+          "en": "Heating control changed to [[source]]",
+          "nl": "Verwarmingsregeling veranderd naar [[source]]",
+          "da": "Varmestyring ændret til [[source]]",
+          "de": "Heizungsregelung geändert auf [[source]]",
+          "es": "El control de calefacción cambió a [[source]]",
+          "fr": "La régulation du chauffage est passée à [[source]]",
+          "it": "Controllo riscaldamento cambiato in [[source]]",
+          "no": "Varmestyring endret til [[source]]",
+          "sv": "Värmestyrning ändrad till [[source]]",
+          "pl": "Sterowanie ogrzewaniem zmieniono na [[source]]",
+          "ru": "Управление отоплением изменено на [[source]]",
+          "ko": "난방 제어가 [[source]](으)로 변경됨",
+          "ar": "تغيّر التحكم في التدفئة إلى [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw&capabilities=heating_control"
+          },
+          {
+            "type": "dropdown",
+            "name": "source",
+            "values": [
+              {
+                "id": "thermostat",
+                "label": {
+                  "en": "Thermostat",
+                  "nl": "Thermostaat",
+                  "da": "Termostat",
+                  "de": "Thermostat",
+                  "es": "Termostato",
+                  "fr": "Thermostat",
+                  "it": "Termostato",
+                  "no": "Termostat",
+                  "sv": "Termostat",
+                  "pl": "Termostat",
+                  "ru": "Термостат",
+                  "ko": "온도조절기",
+                  "ar": "منظم الحرارة"
+                }
+              },
+              {
+                "id": "sat",
+                "label": {
+                  "en": "SAT",
+                  "nl": "SAT",
+                  "da": "SAT",
+                  "de": "SAT",
+                  "es": "SAT",
+                  "fr": "SAT",
+                  "it": "SAT",
+                  "no": "SAT",
+                  "sv": "SAT",
+                  "pl": "SAT",
+                  "ru": "SAT",
+                  "ko": "SAT",
+                  "ar": "SAT"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "title": {
           "en": "CH water pressure changed",
           "nl": "CV waterdruk veranderd",
@@ -797,56 +879,6 @@
       },
       {
         "title": {
-          "en": "SAT turned off",
-          "nl": "SAT werd uitgezet",
-          "da": "SAT blev slukket",
-          "de": "SAT wurde ausgeschaltet",
-          "es": "SAT se apagó",
-          "fr": "SAT a été désactivé",
-          "it": "SAT è stato spento",
-          "no": "SAT ble slått av",
-          "sv": "SAT stängdes av",
-          "pl": "SAT został wyłączony",
-          "ru": "SAT выключен",
-          "ko": "SAT 꺼짐",
-          "ar": "تم إيقاف SAT"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=otgw"
-          }
-        ],
-        "id": "sat_onoff_false"
-      },
-      {
-        "title": {
-          "en": "SAT turned on",
-          "nl": "SAT werd aangezet",
-          "da": "SAT blev tændt",
-          "de": "SAT wurde eingeschaltet",
-          "es": "SAT se encendió",
-          "fr": "SAT a été activé",
-          "it": "SAT è stato acceso",
-          "no": "SAT ble slått på",
-          "sv": "SAT slogs på",
-          "pl": "SAT został włączony",
-          "ru": "SAT включён",
-          "ko": "SAT 켜짐",
-          "ar": "تم تشغيل SAT"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=otgw"
-          }
-        ],
-        "id": "sat_onoff_true"
-      },
-      {
-        "title": {
           "en": "Boiler target temp changed",
           "nl": "Ketel doel temp veranderd",
           "da": "Kedlens måltemperatur ændret",
@@ -940,6 +972,90 @@
           }
         ],
         "id": "target_temperature.dhw_changed"
+      }
+    ],
+    "conditions": [
+      {
+        "id": "heating_control_is",
+        "title": {
+          "en": "Heating control is",
+          "nl": "Verwarmingsregeling is",
+          "da": "Varmestyring er",
+          "de": "Heizungsregelung ist",
+          "es": "El control de calefacción es",
+          "fr": "La régulation du chauffage est",
+          "it": "Il controllo riscaldamento è",
+          "no": "Varmestyring er",
+          "sv": "Värmestyrning är",
+          "pl": "Sterowanie ogrzewaniem to",
+          "ru": "Управление отоплением:",
+          "ko": "난방 제어가 다음임",
+          "ar": "التحكم في التدفئة هو"
+        },
+        "titleFormatted": {
+          "en": "Heating control !{{is|is not}} [[source]]",
+          "nl": "Verwarmingsregeling !{{is|is niet}} [[source]]",
+          "da": "Varmestyring !{{er|er ikke}} [[source]]",
+          "de": "Heizungsregelung !{{ist|ist nicht}} [[source]]",
+          "es": "El control de calefacción !{{es|no es}} [[source]]",
+          "fr": "La régulation du chauffage !{{est|n'est pas}} [[source]]",
+          "it": "Il controllo riscaldamento !{{è|non è}} [[source]]",
+          "no": "Varmestyring !{{er|er ikke}} [[source]]",
+          "sv": "Värmestyrning !{{är|är inte}} [[source]]",
+          "pl": "Sterowanie ogrzewaniem !{{to|to nie}} [[source]]",
+          "ru": "Управление отоплением !{{—|не}} [[source]]",
+          "ko": "난방 제어가 [[source]] !{{임|이(가) 아님}}",
+          "ar": "التحكم في التدفئة !{{هو|ليس}} [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw&capabilities=heating_control"
+          },
+          {
+            "type": "dropdown",
+            "name": "source",
+            "values": [
+              {
+                "id": "thermostat",
+                "label": {
+                  "en": "Thermostat",
+                  "nl": "Thermostaat",
+                  "da": "Termostat",
+                  "de": "Thermostat",
+                  "es": "Termostato",
+                  "fr": "Thermostat",
+                  "it": "Termostato",
+                  "no": "Termostat",
+                  "sv": "Termostat",
+                  "pl": "Termostat",
+                  "ru": "Термостат",
+                  "ko": "온도조절기",
+                  "ar": "منظم الحرارة"
+                }
+              },
+              {
+                "id": "sat",
+                "label": {
+                  "en": "SAT",
+                  "nl": "SAT",
+                  "da": "SAT",
+                  "de": "SAT",
+                  "es": "SAT",
+                  "fr": "SAT",
+                  "it": "SAT",
+                  "no": "SAT",
+                  "sv": "SAT",
+                  "pl": "SAT",
+                  "ru": "SAT",
+                  "ko": "SAT",
+                  "ar": "SAT"
+                }
+              }
+            ]
+          }
+        ]
       }
     ],
     "actions": [
@@ -1049,6 +1165,88 @@
         ]
       },
       {
+        "id": "set_heating_control",
+        "title": {
+          "en": "Set heating control",
+          "nl": "Verwarmingsregeling instellen",
+          "da": "Indstil varmestyring",
+          "de": "Heizungsregelung einstellen",
+          "es": "Establecer control de calefacción",
+          "fr": "Définir la régulation du chauffage",
+          "it": "Imposta controllo riscaldamento",
+          "no": "Angi varmestyring",
+          "sv": "Ställ in värmestyrning",
+          "pl": "Ustaw sterowanie ogrzewaniem",
+          "ru": "Установить управление отоплением",
+          "ko": "난방 제어 설정",
+          "ar": "ضبط التحكم في التدفئة"
+        },
+        "titleFormatted": {
+          "en": "Set heating control to [[source]]",
+          "nl": "Zet verwarmingsregeling op [[source]]",
+          "da": "Indstil varmestyring til [[source]]",
+          "de": "Heizungsregelung auf [[source]] setzen",
+          "es": "Establecer control de calefacción en [[source]]",
+          "fr": "Régler la régulation du chauffage sur [[source]]",
+          "it": "Imposta controllo riscaldamento su [[source]]",
+          "no": "Sett varmestyring til [[source]]",
+          "sv": "Ställ in värmestyrning på [[source]]",
+          "pl": "Ustaw sterowanie ogrzewaniem na [[source]]",
+          "ru": "Установить управление отоплением: [[source]]",
+          "ko": "난방 제어를 [[source]](으)로 설정",
+          "ar": "ضبط التحكم في التدفئة على [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw&capabilities=heating_control"
+          },
+          {
+            "type": "dropdown",
+            "name": "source",
+            "values": [
+              {
+                "id": "thermostat",
+                "label": {
+                  "en": "Thermostat",
+                  "nl": "Thermostaat",
+                  "da": "Termostat",
+                  "de": "Thermostat",
+                  "es": "Termostato",
+                  "fr": "Thermostat",
+                  "it": "Termostato",
+                  "no": "Termostat",
+                  "sv": "Termostat",
+                  "pl": "Termostat",
+                  "ru": "Термостат",
+                  "ko": "온도조절기",
+                  "ar": "منظم الحرارة"
+                }
+              },
+              {
+                "id": "sat",
+                "label": {
+                  "en": "SAT",
+                  "nl": "SAT",
+                  "da": "SAT",
+                  "de": "SAT",
+                  "es": "SAT",
+                  "fr": "SAT",
+                  "it": "SAT",
+                  "no": "SAT",
+                  "sv": "SAT",
+                  "pl": "SAT",
+                  "ru": "SAT",
+                  "ko": "SAT",
+                  "ar": "SAT"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "title": {
           "en": "Set max target temp boiler water",
           "nl": "Max doel temp CV instellen",
@@ -1097,88 +1295,6 @@
           }
         ],
         "id": "set_max_target_temp_boiler"
-      },
-      {
-        "id": "set_sat_onoff",
-        "title": {
-          "en": "Turn SAT on or off",
-          "nl": "SAT aan- of uitzetten",
-          "da": "Slå SAT til eller fra",
-          "de": "SAT ein- oder ausschalten",
-          "es": "Encender o apagar SAT",
-          "fr": "Activer ou désactiver SAT",
-          "it": "Accendi o spegni SAT",
-          "no": "Slå SAT på eller av",
-          "sv": "Slå på eller av SAT",
-          "pl": "Włącz lub wyłącz SAT",
-          "ru": "Включить или выключить SAT",
-          "ko": "SAT 켜기 또는 끄기",
-          "ar": "تشغيل أو إيقاف SAT"
-        },
-        "titleFormatted": {
-          "en": "Turn SAT [[onoff]]",
-          "nl": "Zet SAT [[onoff]]",
-          "da": "Slå SAT [[onoff]]",
-          "de": "SAT [[onoff]] schalten",
-          "es": "[[onoff]] SAT",
-          "fr": "[[onoff]] SAT",
-          "it": "[[onoff]] SAT",
-          "no": "Slå SAT [[onoff]]",
-          "sv": "Slå [[onoff]] SAT",
-          "pl": "[[onoff]] SAT",
-          "ru": "[[onoff]] SAT",
-          "ko": "SAT [[onoff]]",
-          "ar": "[[onoff]] SAT"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=otgw"
-          },
-          {
-            "type": "dropdown",
-            "name": "onoff",
-            "values": [
-              {
-                "id": "on",
-                "label": {
-                  "en": "on",
-                  "nl": "aan",
-                  "da": "til",
-                  "de": "ein",
-                  "es": "Encender",
-                  "fr": "Activer",
-                  "it": "Accendi",
-                  "no": "på",
-                  "sv": "på",
-                  "pl": "Włącz",
-                  "ru": "Включить",
-                  "ko": "켜기",
-                  "ar": "تشغيل"
-                }
-              },
-              {
-                "id": "off",
-                "label": {
-                  "en": "off",
-                  "nl": "uit",
-                  "da": "fra",
-                  "de": "aus",
-                  "es": "Apagar",
-                  "fr": "Désactiver",
-                  "it": "Spegni",
-                  "no": "av",
-                  "sv": "av",
-                  "pl": "Wyłącz",
-                  "ru": "Выключить",
-                  "ko": "끄기",
-                  "ar": "إيقاف"
-                }
-              }
-            ]
-          }
-        ]
       },
       {
         "id": "set_sat_preset",
@@ -3038,6 +3154,66 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "./assets/flame.svg"
+    },
+    "heating_control": {
+      "type": "enum",
+      "title": {
+        "en": "Heating control",
+        "nl": "Verwarmingsregeling",
+        "da": "Varmestyring",
+        "de": "Heizungsregelung",
+        "es": "Control de calefacción",
+        "fr": "Régulation du chauffage",
+        "it": "Controllo riscaldamento",
+        "no": "Varmestyring",
+        "sv": "Värmestyrning",
+        "pl": "Sterowanie ogrzewaniem",
+        "ru": "Управление отоплением",
+        "ko": "난방 제어",
+        "ar": "التحكم في التدفئة"
+      },
+      "values": [
+        {
+          "id": "thermostat",
+          "title": {
+            "en": "Thermostat",
+            "nl": "Thermostaat",
+            "da": "Termostat",
+            "de": "Thermostat",
+            "es": "Termostato",
+            "fr": "Thermostat",
+            "it": "Termostato",
+            "no": "Termostat",
+            "sv": "Termostat",
+            "pl": "Termostat",
+            "ru": "Термостат",
+            "ko": "온도조절기",
+            "ar": "منظم الحرارة"
+          }
+        },
+        {
+          "id": "sat",
+          "title": {
+            "en": "SAT",
+            "nl": "SAT",
+            "da": "SAT",
+            "de": "SAT",
+            "es": "SAT",
+            "fr": "SAT",
+            "it": "SAT",
+            "no": "SAT",
+            "sv": "SAT",
+            "pl": "SAT",
+            "ru": "SAT",
+            "ko": "SAT",
+            "ar": "SAT"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "./assets/heating_control.svg"
     },
     "meter_burner_dhwhours": {
       "type": "number",

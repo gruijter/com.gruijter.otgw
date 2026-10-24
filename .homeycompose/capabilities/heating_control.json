@@ -1,0 +1,60 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Heating control",
+    "nl": "Verwarmingsregeling",
+    "da": "Varmestyring",
+    "de": "Heizungsregelung",
+    "es": "Control de calefacción",
+    "fr": "Régulation du chauffage",
+    "it": "Controllo riscaldamento",
+    "no": "Varmestyring",
+    "sv": "Värmestyrning",
+    "pl": "Sterowanie ogrzewaniem",
+    "ru": "Управление отоплением",
+    "ko": "난방 제어",
+    "ar": "التحكم في التدفئة"
+  },
+  "values": [
+    {
+      "id": "thermostat",
+      "title": {
+        "en": "Thermostat",
+        "nl": "Thermostaat",
+        "da": "Termostat",
+        "de": "Thermostat",
+        "es": "Termostato",
+        "fr": "Thermostat",
+        "it": "Termostato",
+        "no": "Termostat",
+        "sv": "Termostat",
+        "pl": "Termostat",
+        "ru": "Термостат",
+        "ko": "온도조절기",
+        "ar": "منظم الحرارة"
+      }
+    },
+    {
+      "id": "sat",
+      "title": {
+        "en": "SAT",
+        "nl": "SAT",
+        "da": "SAT",
+        "de": "SAT",
+        "es": "SAT",
+        "fr": "SAT",
+        "it": "SAT",
+        "no": "SAT",
+        "sv": "SAT",
+        "pl": "SAT",
+        "ru": "SAT",
+        "ko": "SAT",
+        "ar": "SAT"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "./assets/heating_control.svg"
+}

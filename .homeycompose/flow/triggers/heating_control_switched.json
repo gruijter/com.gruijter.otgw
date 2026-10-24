@@ -1,0 +1,82 @@
+{
+  "id": "heating_control_switched",
+  "title": {
+    "en": "Heating control changed to",
+    "nl": "Verwarmingsregeling veranderd naar",
+    "da": "Varmestyring ændret til",
+    "de": "Heizungsregelung geändert auf",
+    "es": "El control de calefacción cambió a",
+    "fr": "La régulation du chauffage est passée à",
+    "it": "Controllo riscaldamento cambiato in",
+    "no": "Varmestyring endret til",
+    "sv": "Värmestyrning ändrad till",
+    "pl": "Sterowanie ogrzewaniem zmieniono na",
+    "ru": "Управление отоплением изменено на",
+    "ko": "난방 제어가 다음으로 변경됨",
+    "ar": "تغيّر التحكم في التدفئة إلى"
+  },
+  "titleFormatted": {
+    "en": "Heating control changed to [[source]]",
+    "nl": "Verwarmingsregeling veranderd naar [[source]]",
+    "da": "Varmestyring ændret til [[source]]",
+    "de": "Heizungsregelung geändert auf [[source]]",
+    "es": "El control de calefacción cambió a [[source]]",
+    "fr": "La régulation du chauffage est passée à [[source]]",
+    "it": "Controllo riscaldamento cambiato in [[source]]",
+    "no": "Varmestyring endret til [[source]]",
+    "sv": "Värmestyrning ändrad till [[source]]",
+    "pl": "Sterowanie ogrzewaniem zmieniono na [[source]]",
+    "ru": "Управление отоплением изменено на [[source]]",
+    "ko": "난방 제어가 [[source]](으)로 변경됨",
+    "ar": "تغيّر التحكم في التدفئة إلى [[source]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=heating_control"
+    },
+    {
+      "type": "dropdown",
+      "name": "source",
+      "values": [
+        {
+          "id": "thermostat",
+          "label": {
+            "en": "Thermostat",
+            "nl": "Thermostaat",
+            "da": "Termostat",
+            "de": "Thermostat",
+            "es": "Termostato",
+            "fr": "Thermostat",
+            "it": "Termostato",
+            "no": "Termostat",
+            "sv": "Termostat",
+            "pl": "Termostat",
+            "ru": "Термостат",
+            "ko": "온도조절기",
+            "ar": "منظم الحرارة"
+          }
+        },
+        {
+          "id": "sat",
+          "label": {
+            "en": "SAT",
+            "nl": "SAT",
+            "da": "SAT",
+            "de": "SAT",
+            "es": "SAT",
+            "fr": "SAT",
+            "it": "SAT",
+            "no": "SAT",
+            "sv": "SAT",
+            "pl": "SAT",
+            "ru": "SAT",
+            "ko": "SAT",
+            "ar": "SAT"
+          }
+        }
+      ]
+    }
+  ]
+}
