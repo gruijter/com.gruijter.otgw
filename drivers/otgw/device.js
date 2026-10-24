@@ -258,6 +258,28 @@ class MyDevice extends Device {
     return true;
   }
 
+  // a trip leaves SAT enabled while the thermostat controls (fw satDisable), so Homey switches it off too
+  onSatTripped() {
+    if (!this.hasCapability('heating_control') || this.getCapabilityValue('heating_control') === 'thermostat') return;
+    this.log('SAT safety trip: heating control set to thermostat');
+    this.heatingControlSwitched('thermostat');
+    this.setCapability('heating_control', 'thermostat');
+    this.setHeatingControl('thermostat', 'safety trip').catch((error) => this.error(error));
+  }
+
+  // once per change of the gateway firmware from below 2 (or unknown) to 2 or higher, e.g. after pairing
+  async onFirmwareVersion(version) {
+    const major = (v) => parseInt(v, 10);
+    const settings = this.getSettings();
+    if (major(settings.firmware_otgw) >= 2 || !(major(version) >= 2) || settings.sat_control) {
+      this.setSetting('firmware_otgw', version);
+      return;
+    }
+    this.log(`firmware ${version} supports SAT: enabling the SAT setting`);
+    await this.setSettings({ firmware_otgw: version, sat_control: true });
+    await this.restartDevice(1000);
+  }
+
   // a value set from the device UI is stored before the gateway confirms it, so both paths call this
   heatingControlSwitched(control) {
     const current = this.getCapabilityValue('heating_control');
@@ -326,6 +348,11 @@ class MyDevice extends Device {
         if (short === (this.satInControl() ? '/TrSet' : '/sat/target')) return;
         const capVal = mapFunc(message.toString());
         if (capVal[0] === 'heating_control' && this.hasCapability('heating_control')) this.heatingControlSwitched(capVal[1]);
+        if (capVal[0] === 'alarm_sat_tripped' && capVal[1]) this.onSatTripped();
+        if (capVal[0] === 'firmware_otgw') {
+          this.onFirmwareVersion(capVal[1]).catch((error) => this.error(error));
+          return;
+        }
 
         if (topic.includes('version')) {
           this.setSetting(capVal[0], capVal[1]);

@@ -88,11 +88,17 @@ class MyDriver extends Driver {
 
     session.setHandler('list_devices', async () => {
       const valueTopic = this.valueTopic(settings);
-      return discovered.map(({ uid, online }) => ({
+      return discovered.map(({ uid, online, version }) => ({
         name: online ? `OTGW ${uid}` : `OTGW ${uid} (${this.homey.__('pair.offline')})`,
         data: { id: uid },
         capabilities,
-        settings: { ...settings, uid, topic: valueTopic + uid },
+        settings: {
+          ...settings,
+          uid,
+          topic: valueTopic + uid,
+          // without a retained version the device enables SAT on the first version it receives
+          ...(version && { firmware_otgw: version, sat_control: parseInt(version, 10) >= 2 }),
+        },
       }));
     });
   }
@@ -226,21 +232,28 @@ class MyDriver extends Driver {
 
   async discoverGateways(mqttClient, searchTopic) {
     const gateways = new Map();
-    // <top topic>/value/<uid> holds the retained online/offline status
+    const versions = new Map();
+    const versionTopic = `${searchTopic}/otgw-firmware/version`;
+    // <top topic>/value/<uid> holds the retained online/offline status, the version is retained in newer firmware
     const messageListener = (topic, message) => {
       this.log(`message received from topic: ${topic}`, message.toString());
-      const uid = topic.split('/').pop();
+      const parts = topic.split('/');
+      if (topic.endsWith('/otgw-firmware/version')) {
+        versions.set(parts[parts.length - 3], message.toString());
+        return;
+      }
+      const uid = parts.pop();
       if (uid) gateways.set(uid, message.toString() !== 'offline');
     };
     const errorListener = (error) => this.error(error);
     mqttClient.on('error', errorListener);
     mqttClient.on('message', messageListener);
-    await mqttClient.subscribeAsync(searchTopic);
-    await setTimeoutPromise(1500); // the retained status messages arrive right after subscribing
-    await mqttClient.unsubscribeAsync(searchTopic);
+    await mqttClient.subscribeAsync([searchTopic, versionTopic]);
+    await setTimeoutPromise(1500); // the retained messages arrive right after subscribing
+    await mqttClient.unsubscribeAsync([searchTopic, versionTopic]);
     mqttClient.removeListener('message', messageListener);
     mqttClient.removeListener('error', errorListener);
-    return [...gateways].map(([uid, online]) => ({ uid, online }));
+    return [...gateways].map(([uid, online]) => ({ uid, online, version: versions.get(uid) }));
   }
 
 }
