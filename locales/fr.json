@@ -29,7 +29,8 @@
     "notConnected": "MQTT n'est pas connecté",
     "gatewayOffline": "OTGW est hors ligne",
     "boilerSetpoint": "La consigne de régulation de la chaudière ne peut pas être réglée",
-    "satDisabled": "SAT n'est pas activé dans les réglages de l'appareil"
+    "satDisabled": "SAT n'est pas activé dans les réglages de l'appareil",
+    "thermostatInControl": "La régulation du chauffage est réglée sur Thermostat"
   },
   "status": {
     "brokerOffline": "Le broker MQTT est hors ligne",

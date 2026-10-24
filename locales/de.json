@@ -29,7 +29,8 @@
     "notConnected": "MQTT ist nicht verbunden",
     "gatewayOffline": "OTGW ist offline",
     "boilerSetpoint": "Der Regelsollwert des Kessels kann nicht eingestellt werden",
-    "satDisabled": "SAT ist in den Geräteeinstellungen nicht aktiviert"
+    "satDisabled": "SAT ist in den Geräteeinstellungen nicht aktiviert",
+    "thermostatInControl": "Heizungsregelung steht auf Thermostat"
   },
   "status": {
     "brokerOffline": "MQTT-Broker ist offline",

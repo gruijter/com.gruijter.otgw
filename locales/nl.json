@@ -29,7 +29,8 @@
     "notConnected": "MQTT is niet verbonden",
     "gatewayOffline": "OTGW is offline",
     "boilerSetpoint": "Het regelsetpoint van de ketel kan niet worden ingesteld",
-    "satDisabled": "SAT staat niet aan in de apparaatinstellingen"
+    "satDisabled": "SAT staat niet aan in de apparaatinstellingen",
+    "thermostatInControl": "Verwarmingsregeling staat op Thermostaat"
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",

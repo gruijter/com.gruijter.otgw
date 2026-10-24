@@ -29,7 +29,8 @@
     "notConnected": "MQTT no está conectado",
     "gatewayOffline": "OTGW está desconectado",
     "boilerSetpoint": "No se puede ajustar la consigna de control de la caldera",
-    "satDisabled": "SAT no está activado en los ajustes del dispositivo"
+    "satDisabled": "SAT no está activado en los ajustes del dispositivo",
+    "thermostatInControl": "El control de calefacción está en Termostato"
   },
   "status": {
     "brokerOffline": "El broker MQTT está desconectado",

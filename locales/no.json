@@ -29,7 +29,8 @@
     "notConnected": "MQTT er ikke tilkoblet",
     "gatewayOffline": "OTGW er frakoblet",
     "boilerSetpoint": "Kjelens styringssettpunkt kan ikke stilles inn",
-    "satDisabled": "SAT er ikke slått på i enhetsinnstillingene"
+    "satDisabled": "SAT er ikke slått på i enhetsinnstillingene",
+    "thermostatInControl": "Varmestyring er satt til Termostat"
   },
   "status": {
     "brokerOffline": "MQTT-broker er frakoblet",

@@ -29,7 +29,8 @@
     "notConnected": "MQTT nie jest połączony",
     "gatewayOffline": "OTGW jest offline",
     "boilerSetpoint": "Nie można ustawić wartości zadanej sterowania kotła",
-    "satDisabled": "SAT nie jest włączony w ustawieniach urządzenia"
+    "satDisabled": "SAT nie jest włączony w ustawieniach urządzenia",
+    "thermostatInControl": "Sterowanie ogrzewaniem ustawiono na Termostat"
   },
   "status": {
     "brokerOffline": "Broker MQTT jest offline",

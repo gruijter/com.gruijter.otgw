@@ -269,6 +269,7 @@ class MyDevice extends Device {
 
   async setSatPreset(preset, source) {
     if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    if (!this.satInControl()) throw Error(this.homey.__('errors.thermostatInControl'));
     await this.publishSet('sat/preset', preset);
     this.log(`SAT preset set by ${source} to ${preset}`);
     return true;

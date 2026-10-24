@@ -29,7 +29,8 @@
     "notConnected": "MQTT가 연결되지 않았습니다",
     "gatewayOffline": "OTGW가 오프라인입니다",
     "boilerSetpoint": "보일러 제어 설정값은 설정할 수 없습니다",
-    "satDisabled": "기기 설정에서 SAT가 활성화되어 있지 않습니다"
+    "satDisabled": "기기 설정에서 SAT가 활성화되어 있지 않습니다",
+    "thermostatInControl": "난방 제어가 온도조절기로 설정되어 있습니다"
   },
   "status": {
     "brokerOffline": "MQTT 브로커가 오프라인입니다",

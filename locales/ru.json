@@ -29,7 +29,8 @@
     "notConnected": "MQTT не подключён",
     "gatewayOffline": "OTGW не в сети",
     "boilerSetpoint": "Невозможно задать уставку управления котлом",
-    "satDisabled": "SAT не включён в настройках устройства"
+    "satDisabled": "SAT не включён в настройках устройства",
+    "thermostatInControl": "Управление отоплением установлено на «Термостат»"
   },
   "status": {
     "brokerOffline": "MQTT-брокер не в сети",

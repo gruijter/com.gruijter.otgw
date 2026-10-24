@@ -29,7 +29,8 @@
     "notConnected": "MQTT är inte ansluten",
     "gatewayOffline": "OTGW är offline",
     "boilerSetpoint": "Pannans styrbörvärde kan inte ställas in",
-    "satDisabled": "SAT är inte aktiverat i enhetsinställningarna"
+    "satDisabled": "SAT är inte aktiverat i enhetsinställningarna",
+    "thermostatInControl": "Värmestyrning är inställd på Termostat"
   },
   "status": {
     "brokerOffline": "MQTT-broker är offline",
