@@ -58,7 +58,6 @@ const map = {
   '/sat/active': (val) => ['sat_active', val === 'true'], // true / false
   '/sat/safety_tripped': (val) => ['alarm_sat_tripped', val === 'true'], // true / false
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
-  '/sat/setpoint': (val) => ['measure_temperature.sat_setpoint', Number(val)], // 43.0
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
@@ -97,7 +96,7 @@ class MyDevice extends Device {
       const correctCaps = [...this.driver.ds.deviceCapabilities];
       if (this.settings.dhw_block_control) correctCaps.push('dhw_block_onoff');
       if (this.settings.sat_control) {
-        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'alarm_sat_tripped', 'measure_temperature.sat_setpoint');
+        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'alarm_sat_tripped');
       }
       const rebuilt = await DeviceMigrator.migrateCapabilities(this, correctCaps);
 
