@@ -18,7 +18,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=otgw"
+      "filter": "driver_id=otgw&capabilities=heating_control"
     }
   ]
 }

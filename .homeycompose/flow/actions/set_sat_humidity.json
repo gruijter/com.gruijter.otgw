@@ -1,0 +1,77 @@
+{
+  "id": "set_sat_humidity",
+  "title": {
+    "en": "Send room humidity to SAT",
+    "nl": "Stuur kamervochtigheid naar SAT",
+    "da": "Send rumfugtighed til SAT",
+    "de": "Raumfeuchte an SAT senden",
+    "es": "Enviar humedad ambiente a SAT",
+    "fr": "Envoyer l'humidité ambiante à SAT",
+    "it": "Invia umidità ambiente a SAT",
+    "no": "Send romfuktighet til SAT",
+    "sv": "Skicka rumsluftfuktighet till SAT",
+    "pl": "Wyślij wilgotność pokoju do SAT",
+    "ru": "Отправить влажность в комнате в SAT",
+    "ko": "SAT로 실내 습도 전송",
+    "ar": "إرسال رطوبة الغرفة إلى SAT"
+  },
+  "titleFormatted": {
+    "en": "Send room humidity [[humidity]] to SAT",
+    "nl": "Stuur kamervochtigheid [[humidity]] naar SAT",
+    "da": "Send rumfugtighed [[humidity]] til SAT",
+    "de": "Raumfeuchte [[humidity]] an SAT senden",
+    "es": "Enviar humedad ambiente [[humidity]] a SAT",
+    "fr": "Envoyer l'humidité ambiante [[humidity]] à SAT",
+    "it": "Invia umidità ambiente [[humidity]] a SAT",
+    "no": "Send romfuktighet [[humidity]] til SAT",
+    "sv": "Skicka rumsluftfuktighet [[humidity]] till SAT",
+    "pl": "Wyślij wilgotność pokoju [[humidity]] do SAT",
+    "ru": "Отправить влажность в комнате [[humidity]] в SAT",
+    "ko": "SAT로 실내 습도 [[humidity]] 전송",
+    "ar": "إرسال رطوبة الغرفة [[humidity]] إلى SAT"
+  },
+  "hint": {
+    "en": "Send at least every 30 minutes; SAT ignores older values.",
+    "nl": "Minstens elke 30 minuten sturen; SAT negeert oudere waarden.",
+    "da": "Send mindst hvert 30. minut; SAT ignorerer ældre værdier.",
+    "de": "Mindestens alle 30 Minuten senden; SAT ignoriert ältere Werte.",
+    "es": "Enviar al menos cada 30 minutos; SAT ignora valores más antiguos.",
+    "fr": "Envoyer au moins toutes les 30 minutes ; SAT ignore les valeurs plus anciennes.",
+    "it": "Inviare almeno ogni 30 minuti; SAT ignora i valori più vecchi.",
+    "no": "Send minst hvert 30. minutt; SAT ignorerer eldre verdier.",
+    "sv": "Skicka minst var 30:e minut; SAT ignorerar äldre värden.",
+    "pl": "Wysyłaj co najmniej co 30 minut; SAT ignoruje starsze wartości.",
+    "ru": "Отправляйте не реже раза в 30 минут; SAT игнорирует более старые значения.",
+    "ko": "최소 30분마다 전송하세요. SAT는 오래된 값을 무시합니다.",
+    "ar": "أرسل كل 30 دقيقة على الأقل؛ يتجاهل SAT القيم الأقدم."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=heating_control"
+    },
+    {
+      "type": "number",
+      "name": "humidity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "placeholder": {
+        "en": "%",
+        "nl": "%",
+        "da": "%",
+        "de": "%",
+        "es": "%",
+        "fr": "%",
+        "it": "%",
+        "no": "%",
+        "sv": "%",
+        "pl": "%",
+        "ru": "%",
+        "ko": "%",
+        "ar": "%"
+      }
+    }
+  ]
+}

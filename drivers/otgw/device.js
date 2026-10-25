@@ -249,6 +249,14 @@ class MyDevice extends Device {
     return true;
   }
 
+  // SAT drops a humidity value after 30 minutes (fw 2.0.0 satUpdateComfort)
+  async setSatHumidity(humidity, source) {
+    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    await this.publishSet('sat/humidity', String(Math.round(humidity)));
+    this.log(`SAT Room Humidity sent by ${source}: ${humidity}`);
+    return true;
+  }
+
   // 'thermostat' disables SAT; the OTGW then hands the boiler back to the thermostat (fw satDisable, CS=0)
   async setHeatingControl(control, source) {
     if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
