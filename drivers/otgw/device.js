@@ -39,6 +39,7 @@ const HOUR_MS = 60 * 60 * 1000;
 const COMMAND_DROP_MS = 60 * 1000;
 const RETURN_AVG_MS = 24 * HOUR_MS;
 const RETURN_STEP_MS = 30 * 1000;
+const SAT_SENSOR_MAX_AGE = 3600; // s, highest age SAT may use a room temperature sent by Homey
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 
 // deprecated 1.x trigger cards, kept for existing flows
@@ -429,6 +430,12 @@ class MyDevice extends Device {
       this.satExternalTemp = true; // the retained sat/external_temp_enable corrects this
       this.log('SAT external room temperature source enabled');
     }
+    // SAT keeps a pushed value for 6 h by default: after 1 h it falls back to the thermostat's
+    if (this.satSensorMaxAge > SAT_SENSOR_MAX_AGE) {
+      await this.publishSet('sat/sensor_max_age', String(SAT_SENSOR_MAX_AGE));
+      this.satSensorMaxAge = SAT_SENSOR_MAX_AGE; // the retained sat/sensor_max_age corrects this
+      this.log(`SAT sensor max age set to ${SAT_SENSOR_MAX_AGE} s`);
+    }
     await this.publishSet('sat/indoor_temp', String(temp));
     this.log(`SAT Room Temperature sent by ${source}: ${temp}`);
     return true;
@@ -642,6 +649,10 @@ class MyDevice extends Device {
         if (short === '') short = '/'; // OTGW online/offline
         if (short === '/sat/external_temp_enable') {
           this.satExternalTemp = message.toString() === 'true';
+          return;
+        }
+        if (short === '/sat/sensor_max_age') {
+          this.satSensorMaxAge = Number(message.toString());
           return;
         }
         if (short === '/sat/window_detection_enable') {

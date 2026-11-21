@@ -1504,19 +1504,19 @@
           "ar": "إرسال رطوبة الغرفة [[humidity]] إلى SAT"
         },
         "hint": {
-          "en": "Send at least every 30 minutes; SAT ignores older values.",
-          "nl": "Minstens elke 30 minuten sturen; SAT negeert oudere waarden.",
-          "da": "Send mindst hvert 30. minut; SAT ignorerer ældre værdier.",
-          "de": "Mindestens alle 30 Minuten senden; SAT ignoriert ältere Werte.",
-          "es": "Enviar al menos cada 30 minutos; SAT ignora valores más antiguos.",
-          "fr": "Envoyer au moins toutes les 30 minutes ; SAT ignore les valeurs plus anciennes.",
-          "it": "Inviare almeno ogni 30 minuti; SAT ignora i valori più vecchi.",
-          "no": "Send minst hvert 30. minutt; SAT ignorerer eldre verdier.",
-          "sv": "Skicka minst var 30:e minut; SAT ignorerar äldre värden.",
-          "pl": "Wysyłaj co najmniej co 30 minut; SAT ignoruje starsze wartości.",
-          "ru": "Отправляйте не реже раза в 30 минут; SAT игнорирует более старые значения.",
-          "ko": "최소 30분마다 전송하세요. SAT는 오래된 값을 무시합니다.",
-          "ar": "أرسل كل 30 دقيقة على الأقل؛ يتجاهل SAT القيم الأقدم."
+          "en": "Only used with Thermal comfort on in the OTGW. Send at least every 30 minutes; SAT ignores older values.",
+          "nl": "Alleen gebruikt als Thermal comfort aan staat in de OTGW. Minstens elke 30 minuten sturen; SAT negeert oudere waarden.",
+          "da": "Bruges kun med Thermal comfort slået til i OTGW. Send mindst hvert 30. minut; SAT ignorerer ældre værdier.",
+          "de": "Nur verwendet, wenn Thermal comfort im OTGW an ist. Mindestens alle 30 Minuten senden; SAT ignoriert ältere Werte.",
+          "es": "Solo se usa con Thermal comfort activado en el OTGW. Enviar al menos cada 30 minutos; SAT ignora valores más antiguos.",
+          "fr": "Utilisé seulement avec Thermal comfort activé dans l'OTGW. Envoyer au moins toutes les 30 minutes ; SAT ignore les valeurs plus anciennes.",
+          "it": "Usato solo con Thermal comfort attivo nell'OTGW. Inviare almeno ogni 30 minuti; SAT ignora i valori più vecchi.",
+          "no": "Brukes bare med Thermal comfort på i OTGW. Send minst hvert 30. minutt; SAT ignorerer eldre verdier.",
+          "sv": "Används bara med Thermal comfort på i OTGW. Skicka minst var 30:e minut; SAT ignorerar äldre värden.",
+          "pl": "Używane tylko z włączonym Thermal comfort w OTGW. Wysyłaj co najmniej co 30 minut; SAT ignoruje starsze wartości.",
+          "ru": "Используется только при включённом Thermal comfort в OTGW. Отправляйте не реже раза в 30 минут; SAT игнорирует более старые значения.",
+          "ko": "OTGW에서 Thermal comfort가 켜져 있을 때만 사용됩니다. 최소 30분마다 전송하세요. SAT는 오래된 값을 무시합니다.",
+          "ar": "يُستخدم فقط عند تشغيل Thermal comfort في OTGW. أرسل كل 30 دقيقة على الأقل؛ يتجاهل SAT القيم الأقدم."
         },
         "args": [
           {
@@ -1905,19 +1905,19 @@
           "ar": "إرسال درجة حرارة الغرفة [[temp]] إلى SAT"
         },
         "hint": {
-          "en": "SAT then uses this temperature instead of the thermostat's.",
-          "nl": "SAT gebruikt dan deze temperatuur in plaats van die van de thermostaat.",
-          "da": "SAT bruger så denne temperatur i stedet for termostatens.",
-          "de": "SAT verwendet dann diese Temperatur statt der des Thermostats.",
-          "es": "SAT usará esta temperatura en lugar de la del termostato.",
-          "fr": "SAT utilise alors cette température au lieu de celle du thermostat.",
-          "it": "SAT userà questa temperatura invece di quella del termostato.",
-          "no": "SAT bruker da denne temperaturen i stedet for termostatens.",
-          "sv": "SAT använder då denna temperatur i stället för termostatens.",
-          "pl": "SAT użyje wtedy tej temperatury zamiast temperatury z termostatu.",
-          "ru": "SAT будет использовать эту температуру вместо температуры термостата.",
-          "ko": "SAT는 온도조절기 대신 이 온도를 사용합니다.",
-          "ar": "يستخدم SAT عندها هذه الحرارة بدلاً من حرارة منظم الحرارة."
+          "en": "SAT then uses this temperature instead of the thermostat's. Send it at least every hour.",
+          "nl": "SAT gebruikt dan deze temperatuur in plaats van die van de thermostaat. Minstens elk uur sturen.",
+          "da": "SAT bruger så denne temperatur i stedet for termostatens. Send den mindst hver time.",
+          "de": "SAT verwendet dann diese Temperatur statt der des Thermostats. Mindestens jede Stunde senden.",
+          "es": "SAT usará esta temperatura en lugar de la del termostato. Envíela al menos cada hora.",
+          "fr": "SAT utilise alors cette température au lieu de celle du thermostat. Envoyez-la au moins toutes les heures.",
+          "it": "SAT userà questa temperatura invece di quella del termostato. Inviala almeno ogni ora.",
+          "no": "SAT bruker da denne temperaturen i stedet for termostatens. Send den minst hver time.",
+          "sv": "SAT använder då denna temperatur i stället för termostatens. Skicka den minst varje timme.",
+          "pl": "SAT użyje wtedy tej temperatury zamiast temperatury z termostatu. Wysyłaj ją co najmniej co godzinę.",
+          "ru": "SAT будет использовать эту температуру вместо температуры термостата. Отправляйте не реже раза в час.",
+          "ko": "SAT는 온도조절기 대신 이 온도를 사용합니다. 최소 1시간마다 전송하세요.",
+          "ar": "يستخدم SAT عندها هذه الحرارة بدلاً من حرارة منظم الحرارة. أرسلها مرة كل ساعة على الأقل."
         },
         "args": [
           {
