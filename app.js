@@ -20,12 +20,37 @@ along with com.gruijter.otgw.  If not, see <http://www.gnu.org/licenses/>.
 'use strict';
 
 const Homey = require('homey');
+const { HomeyAPI } = require('homey-api');
 
 class MyApp extends Homey.App {
 
   async onInit() {
     this.registerFlowListeners();
+    await this.initApi();
     this.log('App has been initialized');
+  }
+
+  async onUninit() {
+    if (this.apiRetryId) this.homey.clearTimeout(this.apiRetryId);
+  }
+
+  // used by DeviceLink to read and set other Homey devices
+  async initApi() {
+    if (this.apiRetryId) this.homey.clearTimeout(this.apiRetryId);
+    try {
+      this.api = await Promise.race([
+        HomeyAPI.createAppAPI({ homey: this.homey }),
+        new Promise((resolve, reject) => {
+          this.homey.setTimeout(() => reject(new Error('HomeyAPI.createAppAPI timeout')), 10000);
+        }),
+      ]);
+      this.log('HomeyAPI connected');
+    } catch (err) {
+      this.error('HomeyAPI init failed, retrying in 1 min:', err);
+      this.apiRetryId = this.homey.setTimeout(() => {
+        this.initApi().catch((error) => this.error(error));
+      }, 60000);
+    }
   }
 
   registerFlowListeners() {
