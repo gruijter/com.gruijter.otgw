@@ -93,6 +93,7 @@
     "fault": "Usterka",
     "state_fault": "Usterka",
     "state_offline": "Offline",
+    "state_sat_tripped": "Wyłączenie awaryjne SAT",
     "flow": "Zasilanie",
     "set": "cel",
     "room": "Pokój",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "Kocioł nie akceptuje maksymalnej temperatury zasilania SAT.",
     "room_temp_lost": "Brak temperatury pokojowej: SAT steruje tylko według temperatury zewnętrznej.",
-    "outside_temp_missing": "Brak temperatury zewnętrznej: steruje termostat."
+    "outside_temp_missing": "Brak temperatury zewnętrznej: steruje termostat.",
+    "push_refused": "Termostat odrzuca nastawę SAT i zachowuje własną.",
+    "no_ignition": "Brak zapłonu: kocioł nie zapalił się po 3 minutach.",
+    "heating_failure": "Pomieszczenie prawie się nie nagrzewa, choć SAT grzeje na maksimum.",
+    "fallback_active": "SAT przejął sterowanie, bo utracono MQTT."
   },
   "warning": {
     "commandDropped": "Polecenie niewykonane: __command__"

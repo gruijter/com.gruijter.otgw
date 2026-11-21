@@ -25,7 +25,7 @@ const CAPABILITIES = [
   'measure_temperature.dhw', 'target_temperature.dhw', 'measure_water.dhw',
   'measure_pressure.ch', 'meter_burner_modulation',
   'ch_onoff', 'dhw_onoff', 'flame_onoff', 'alarm_fault', 'alarm_offline',
-  'heating_control', 'sat_mode', 'sat_active', 'measure_temperature.outside',
+  'heating_control', 'sat_mode', 'sat_active', 'alarm_sat_tripped', 'measure_temperature.outside',
 ];
 
 // the widget sends Homey's device UUID, which only the undocumented device.__id holds (com.kia_hyundai, verified live)

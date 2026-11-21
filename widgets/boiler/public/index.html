@@ -374,7 +374,8 @@
         var flow = v['measure_temperature.boiler'];
         var ret = v['measure_temperature.return'];
         // only a problem gets a label; heating and hot water light up their cards
-        var problem = data.problem || (offline ? t('state_offline') : (fault ? t('state_fault') : data.warning));
+        var tripped = v.alarm_sat_tripped === true;
+        var problem = data.problem || (offline ? t('state_offline') : (fault ? t('state_fault') : (tripped ? t('state_sat_tripped') : data.warning)));
         $('alarm').style.display = problem ? 'inline-flex' : 'none';
         $('alarm').querySelector('span').textContent = problem || '';
         $('cHeat').className = 'card' + (ch && !offline ? ' heat' : '');

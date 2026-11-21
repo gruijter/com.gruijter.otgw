@@ -93,6 +93,7 @@
     "fault": "고장",
     "state_fault": "고장",
     "state_offline": "오프라인",
+    "state_sat_tripped": "SAT 안전 정지",
     "flow": "공급",
     "set": "설정",
     "room": "실내",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "보일러가 SAT의 최대 공급 온도를 받아들이지 않습니다.",
     "room_temp_lost": "실내 온도 없음: SAT가 외부 온도로만 제어합니다.",
-    "outside_temp_missing": "외부 온도 없음: 온도조절기가 제어합니다."
+    "outside_temp_missing": "외부 온도 없음: 온도조절기가 제어합니다.",
+    "push_refused": "온도조절기가 SAT의 설정값을 거부하고 자체 값을 유지합니다.",
+    "no_ignition": "점화 없음: 3분이 지나도 보일러가 점화되지 않았습니다.",
+    "heating_failure": "SAT가 최대로 난방하는데도 방이 거의 따뜻해지지 않습니다.",
+    "fallback_active": "MQTT 연결이 끊겨 SAT가 제어를 넘겨받았습니다."
   },
   "warning": {
     "commandDropped": "명령이 실행되지 않음: __command__"

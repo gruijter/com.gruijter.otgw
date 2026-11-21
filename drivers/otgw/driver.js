@@ -34,25 +34,21 @@ const setTimeoutPromise = util.promisify(setTimeout);
 const capabilities = [
   'measure_temperature',
   'target_temperature',
-
-  'measure_temperature.return',
-
   'target_temperature.boiler_max',
-
   'measure_temperature.boiler',
   'target_temperature.boiler',
-
   'measure_temperature.dhw',
   'target_temperature.dhw',
-
-  'measure_water.dhw',
-  'measure_pressure.ch',
 
   'ch_onoff',
   'dhw_onoff',
   'flame_onoff',
   'meter_burner_modulation',
-
+  'measure_pressure.ch',
+  'measure_water.dhw',
+  'measure_temperature.return',
+  'measure_temperature.return_avg',
+  'measure_temperature.outside',
   'meter_burner_starts',
   'meter_burner_hours',
   'meter_burner_dhwhours',
@@ -62,14 +58,13 @@ const capabilities = [
   // dhw_block_onoff and the SAT capabilities are added on demand from device settings
 ];
 
-const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat', 'measure_temperature.outside'];
+const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat'];
 
 // the capabilities of a device with these settings, in tile order
 const capabilitiesFor = (settings) => [
   ...capabilities,
   ...(settings.dhw_block_control ? ['dhw_block_onoff'] : []),
   ...(settings.sat_control ? SAT_CAPABILITIES : []),
-  'measure_temperature.return_avg', // last, so existing devices only append it
 ];
 
 // the support of a discovered gateway, from its retained topics

@@ -93,6 +93,7 @@
     "fault": "Fejl",
     "state_fault": "Fejl",
     "state_offline": "Offline",
+    "state_sat_tripped": "SAT sikkerhedsstop",
     "flow": "Fremløb",
     "set": "mål",
     "room": "Rum",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "Kedlen accepterer ikke SAT's maksimale fremløbstemperatur.",
     "room_temp_lost": "Ingen rumtemperatur: SAT styrer kun efter udetemperaturen.",
-    "outside_temp_missing": "Ingen udetemperatur: termostaten styrer."
+    "outside_temp_missing": "Ingen udetemperatur: termostaten styrer.",
+    "push_refused": "Termostaten afviser SAT's setpunkt og beholder sit eget.",
+    "no_ignition": "Ingen tænding: kedlen er ikke tændt efter 3 minutter.",
+    "heating_failure": "Rummet bliver knap varmere, selvom SAT varmer maksimalt.",
+    "fallback_active": "SAT har overtaget, fordi MQTT faldt ud."
   },
   "warning": {
     "commandDropped": "Kommando ikke udført: __command__"

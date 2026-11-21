@@ -39,11 +39,24 @@ const HOUR_MS = 60 * 60 * 1000;
 const COMMAND_DROP_MS = 60 * 1000;
 const RETURN_AVG_MS = 24 * HOUR_MS;
 const RETURN_STEP_MS = 30 * 1000;
+const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 
 // deprecated 1.x trigger cards, kept for existing flows
 const LEGACY_TRIGGERS = {
   measure_temperature: 'measure_temperature.room_changed',
   target_temperature: 'target_temperature.room_changed',
+};
+
+// SAT problem topics (true / false), each fires the sat_problem trigger; true = it also sets alarm_problem.sat and the warning.
+// The alarm follows the SAT warnings of the OTGW web UI (fw 2.0.0 v2.js), which does not show sh_rejected.
+const SAT_PROBLEMS = {
+  '/sat/sh_rejected': false, // boiler refused SAT's max flow setpoint (SH=)
+  '/sat/room_temp_lost': true, // SAT heats on its heating curve only (outside temperature), still in control
+  '/sat/outside_temp_missing': true, // no outdoor temp for 1 h: thermostat controls
+  '/sat/push_refused': true, // the thermostat keeps its own setpoint after SAT's TC=
+  '/sat/no_ignition': true, // heat asked for 3 min, no flame
+  '/sat/heating_failure': true, // 15 min at maximum, room rose < 0.5 °C
+  '/sat/fallback_active': true, // SAT took over after 5 min without MQTT
 };
 
 // map a topic and its value to a capability or setting
@@ -85,10 +98,6 @@ const map = {
   '/sat/mode': (val) => ['sat_mode', val], // off / continuous / pwm: the burner control SAT actually runs
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
-  '/sat/outside_temp': (val) => ['measure_temperature.outside', Number(val)], // SAT's outdoor temp: weather service or boiler sensor
-  '/sat/sh_rejected': (val) => ['alarm_problem.sat', val === 'true'], // boiler refused SAT's max flow setpoint (SH=)
-  '/sat/room_temp_lost': (val) => ['alarm_problem.sat', val === 'true'], // SAT heats on its heating curve only (outside temperature), still in control
-  '/sat/outside_temp_missing': (val) => ['alarm_problem.sat', val === 'true'], // no outdoor temp for 1 h: thermostat controls
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
   // device settings
@@ -240,7 +249,34 @@ class MyDevice extends Device {
     // the first reading as soon as the gateway has sent values
     this.historyFirst = this.homey.setTimeout(record, 30 * 1000);
     this.historyTimer = this.homey.setInterval(record, HISTORY_STEP_MS);
-    this.returnTimer = this.homey.setInterval(() => this.sampleReturn(), RETURN_STEP_MS);
+    this.returnTimer = this.homey.setInterval(() => {
+      this.sampleReturn();
+      this.updateOutsideTemp();
+    }, RETURN_STEP_MS);
+  }
+
+  // sat/outside_temp comes only while SAT is on or has taken over (fw 2.0.0 satPublishMQTT), every 7-11 min
+  satRuns() {
+    return !!(this.satEnabled || this.satActive);
+  }
+
+  // SAT on: SAT's outdoor temp (Homey, weather or boiler). SAT off: the boiler's (MsgID 27) of the last hour, else null.
+  updateOutsideTemp() {
+    const fresh = (reading) => (reading && Date.now() - reading.at < OUTSIDE_VALID_MS ? reading.value : null);
+    let value = this.satRuns() && this.satOutside !== undefined ? this.satOutside : fresh(this.boilerOutside);
+    if (value === null) value = fresh(this.outsideSeed);
+    if (this.getCapabilityValue('measure_temperature.outside') !== value) this.setCapability('measure_temperature.outside', value);
+  }
+
+  onSatState(short, on) {
+    if (short === '/sat/enabled') this.satEnabled = on;
+    else this.satActive = on;
+    // SAT off: its last outdoor temp and the value from before the connect no longer count
+    if (!this.satRuns()) {
+      this.satOutside = undefined;
+      this.outsideSeed = null;
+    }
+    this.updateOutsideTemp();
   }
 
   // a low return temperature while heating lets the boiler condense: averaged over burn time only
@@ -543,10 +579,17 @@ class MyDevice extends Device {
     else await this.setAvailable();
   }
 
-  // alarm_problem.sat is on while any of its SAT topics reports a problem; the warning says which
-  setSatProblem(topic, problem) {
+  // alarm_problem.sat is on while any of its SAT topics reports a problem; the warning says which.
+  // A retained value is the state at (re)connect, not a new problem: it does not fire the trigger.
+  setSatProblem(topic, problem, retained) {
+    const id = topic.split('/').pop();
+    if (problem && !this.satProblems[topic] && !retained) {
+      this.homey.flow.getDeviceTriggerCard('sat_problem')
+        .trigger(this, { id, description: this.homey.__(`satProblem.${id}`) })
+        .catch((error) => this.error(error));
+    }
     this.satProblems[topic] = problem;
-    const active = Object.keys(this.satProblems).filter((k) => this.satProblems[k]);
+    const active = Object.keys(this.satProblems).filter((k) => this.satProblems[k] && SAT_PROBLEMS[k]);
     this.setCapability('alarm_problem.sat', active.length > 0);
     const warning = active.map((k) => this.homey.__(`satProblem.${k.split('/').pop()}`)).join(' ') || null;
     if (warning === this.satWarning) return;
@@ -585,8 +628,14 @@ class MyDevice extends Device {
     this.satProblems = {};
     this.satWarning = undefined;
     this.linkLost = false;
+    this.satEnabled = false;
+    this.satActive = false;
+    this.satOutside = undefined;
+    this.boilerOutside = null;
+    // the shown value stays until a source reports, for at most 1 h (sat/outside_temp is not retained)
+    this.outsideSeed = { value: this.getCapabilityValue('measure_temperature.outside'), at: Date.now() };
 
-    const handleMessage = (topic, message) => {
+    const handleMessage = (topic, message, packet) => {
       try {
         if (!topic.includes(this.gwValueTopic)) throw Error(`Unexpected topic ${topic}`);
 
@@ -632,6 +681,19 @@ class MyDevice extends Device {
           this.onCommandDropped(message.toString());
           return;
         }
+        if (short === '/Toutside' || short === '/sat/outside_temp') {
+          const value = Number(message.toString());
+          if (!Number.isFinite(value)) return;
+          if (short === '/Toutside') this.boilerOutside = { value, at: Date.now() };
+          else if (this.satRuns()) this.satOutside = value;
+          this.updateOutsideTemp();
+          return;
+        }
+        if (short === '/sat/enabled' || short === '/sat/active') this.onSatState(short, message.toString() === 'true');
+        if (SAT_PROBLEMS[short] !== undefined) {
+          this.setSatProblem(short, message.toString() === 'true', packet && packet.retain);
+          return;
+        }
         if (short === '/sat/climate_current') this.climateCurrent = true;
         if (short === '/Tr' && this.climateCurrent) return;
         const mapFunc = map[short];
@@ -641,10 +703,6 @@ class MyDevice extends Device {
         const capVal = mapFunc(message.toString());
         if (capVal[0] === 'heating_control' && this.hasCapability('heating_control')) this.heatingControlSwitched(capVal[1]);
         if (capVal[0] === 'alarm_sat_tripped' && capVal[1]) this.onSatTripped();
-        if (capVal[0] === 'alarm_problem.sat') {
-          this.setSatProblem(short, capVal[1]);
-          return;
-        }
         if (capVal[0] === 'firmware_otgw') {
           this.onFirmwareVersion(capVal[1]).catch((error) => this.error(error));
           return;
@@ -695,8 +753,8 @@ class MyDevice extends Device {
       .on('connect', () => {
         if (isCurrent()) subscribeTopics().catch(this.error);
       })
-      .on('message', (topic, message) => {
-        if (isCurrent()) handleMessage(topic, message);
+      .on('message', (topic, message, packet) => {
+        if (isCurrent()) handleMessage(topic, message, packet);
       });
     if (client.connected) await subscribeTopics();
   }

@@ -93,6 +93,7 @@
     "fault": "Avería",
     "state_fault": "Avería",
     "state_offline": "Sin conexión",
+    "state_sat_tripped": "Parada de seguridad SAT",
     "flow": "Impulsión",
     "set": "obj.",
     "room": "Habitación",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "La caldera no acepta la temperatura máxima de impulsión de SAT.",
     "room_temp_lost": "Sin temperatura ambiente: SAT regula solo con la temperatura exterior.",
-    "outside_temp_missing": "Sin temperatura exterior: controla el termostato."
+    "outside_temp_missing": "Sin temperatura exterior: controla el termostato.",
+    "push_refused": "El termostato rechaza la consigna de SAT y mantiene la suya.",
+    "no_ignition": "Sin encendido: la caldera no se ha encendido tras 3 minutos.",
+    "heating_failure": "La habitación apenas se calienta, aunque SAT calienta al máximo.",
+    "fallback_active": "SAT ha tomado el control porque se perdió MQTT."
   },
   "warning": {
     "commandDropped": "Comando no ejecutado: __command__"

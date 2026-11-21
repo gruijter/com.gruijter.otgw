@@ -93,6 +93,7 @@
     "fault": "Fel",
     "state_fault": "Fel",
     "state_offline": "Offline",
+    "state_sat_tripped": "SAT säkerhetsstopp",
     "flow": "Framledning",
     "set": "mål",
     "room": "Rum",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "Pannan accepterar inte SAT:s maximala framledningstemperatur.",
     "room_temp_lost": "Ingen rumstemperatur: SAT styr bara efter utetemperaturen.",
-    "outside_temp_missing": "Ingen utetemperatur: termostaten styr."
+    "outside_temp_missing": "Ingen utetemperatur: termostaten styr.",
+    "push_refused": "Termostaten vägrar SAT:s börvärde och behåller sitt eget.",
+    "no_ignition": "Ingen tändning: pannan har inte tänt efter 3 minuter.",
+    "heating_failure": "Rummet blir knappt varmare, trots att SAT värmer maximalt.",
+    "fallback_active": "SAT har tagit över eftersom MQTT föll bort."
   },
   "warning": {
     "commandDropped": "Kommandot utfördes inte: __command__"

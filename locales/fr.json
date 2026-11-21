@@ -93,6 +93,7 @@
     "fault": "Panne",
     "state_fault": "Panne",
     "state_offline": "Hors ligne",
+    "state_sat_tripped": "Arrêt de sécurité SAT",
     "flow": "Départ",
     "set": "cible",
     "room": "Pièce",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "La chaudière n'accepte pas la température de départ maximale de SAT.",
     "room_temp_lost": "Pas de température ambiante : SAT régule uniquement selon la température extérieure.",
-    "outside_temp_missing": "Pas de température extérieure : le thermostat régule."
+    "outside_temp_missing": "Pas de température extérieure : le thermostat régule.",
+    "push_refused": "Le thermostat refuse la consigne de SAT et garde la sienne.",
+    "no_ignition": "Pas d'allumage : la chaudière ne s'est pas allumée après 3 minutes.",
+    "heating_failure": "La pièce chauffe à peine, alors que SAT chauffe au maximum.",
+    "fallback_active": "SAT a pris le relais car MQTT a été perdu."
   },
   "warning": {
     "commandDropped": "Commande non exécutée : __command__"

@@ -1023,6 +1023,88 @@
         "id": "sat_active_true"
       },
       {
+        "id": "sat_problem",
+        "title": {
+          "en": "SAT reports a problem",
+          "nl": "SAT meldt een probleem",
+          "da": "SAT melder et problem",
+          "de": "SAT meldet ein Problem",
+          "es": "SAT informa de un problema",
+          "fr": "SAT signale un problème",
+          "it": "SAT segnala un problema",
+          "no": "SAT melder et problem",
+          "sv": "SAT rapporterar ett problem",
+          "pl": "SAT zgłasza problem",
+          "ru": "SAT сообщает о проблеме",
+          "ko": "SAT가 문제를 보고함",
+          "ar": "يبلغ SAT عن مشكلة"
+        },
+        "hint": {
+          "en": "Possible IDs: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "nl": "Mogelijke ID's: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "da": "Mulige ID'er: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "de": "Mögliche IDs: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "es": "IDs posibles: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "fr": "ID possibles: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "it": "ID possibili: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "no": "Mulige ID-er: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "sv": "Möjliga ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "pl": "Możliwe ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "ru": "Возможные ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "ko": "가능한 ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "ar": "المعرّفات الممكنة: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active."
+        },
+        "tokens": [
+          {
+            "name": "id",
+            "type": "string",
+            "title": {
+              "en": "ID",
+              "nl": "ID",
+              "da": "ID",
+              "de": "ID",
+              "es": "ID",
+              "fr": "ID",
+              "it": "ID",
+              "no": "ID",
+              "sv": "ID",
+              "pl": "ID",
+              "ru": "ID",
+              "ko": "ID",
+              "ar": "ID"
+            },
+            "example": "sh_rejected"
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "title": {
+              "en": "Description",
+              "nl": "Omschrijving",
+              "da": "Beskrivelse",
+              "de": "Beschreibung",
+              "es": "Descripción",
+              "fr": "Description",
+              "it": "Descrizione",
+              "no": "Beskrivelse",
+              "sv": "Beskrivning",
+              "pl": "Opis",
+              "ru": "Описание",
+              "ko": "설명",
+              "ar": "الوصف"
+            },
+            "example": "The boiler does not accept SAT's maximum flow temperature."
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw&capabilities=alarm_problem.sat"
+          }
+        ]
+      },
+      {
         "title": {
           "en": "Boiler target temp changed",
           "nl": "Ketel doel temp veranderd",
@@ -2188,18 +2270,20 @@
       "capabilities": [
         "measure_temperature",
         "target_temperature",
-        "measure_temperature.return",
         "target_temperature.boiler_max",
         "measure_temperature.boiler",
         "target_temperature.boiler",
         "measure_temperature.dhw",
         "target_temperature.dhw",
-        "measure_water.dhw",
-        "measure_pressure.ch",
         "ch_onoff",
         "dhw_onoff",
         "flame_onoff",
         "meter_burner_modulation",
+        "measure_pressure.ch",
+        "measure_water.dhw",
+        "measure_temperature.return",
+        "measure_temperature.return_avg",
+        "measure_temperature.outside",
         "meter_burner_starts",
         "meter_burner_hours",
         "meter_burner_dhwhours",

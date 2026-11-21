@@ -93,6 +93,7 @@
     "fault": "Guasto",
     "state_fault": "Guasto",
     "state_offline": "Offline",
+    "state_sat_tripped": "Arresto di sicurezza SAT",
     "flow": "Mandata",
     "set": "obiet.",
     "room": "Stanza",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "La caldaia non accetta la temperatura di mandata massima di SAT.",
     "room_temp_lost": "Nessuna temperatura ambiente: SAT regola solo in base alla temperatura esterna.",
-    "outside_temp_missing": "Nessuna temperatura esterna: regola il termostato."
+    "outside_temp_missing": "Nessuna temperatura esterna: regola il termostato.",
+    "push_refused": "Il termostato rifiuta il setpoint di SAT e mantiene il proprio.",
+    "no_ignition": "Nessuna accensione: la caldaia non si è accesa dopo 3 minuti.",
+    "heating_failure": "La stanza si scalda appena, anche se SAT riscalda al massimo.",
+    "fallback_active": "SAT ha preso il controllo perché MQTT è stato perso."
   },
   "warning": {
     "commandDropped": "Comando non eseguito: __command__"

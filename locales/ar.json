@@ -93,6 +93,7 @@
     "fault": "عطل",
     "state_fault": "عطل",
     "state_offline": "غير متصل",
+    "state_sat_tripped": "إيقاف أمان SAT",
     "flow": "التدفق",
     "set": "الهدف",
     "room": "الغرفة",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "لا تقبل الغلاية أقصى درجة حرارة تدفق من SAT.",
     "room_temp_lost": "لا توجد درجة حرارة الغرفة: يتحكم SAT حسب درجة الحرارة الخارجية فقط.",
-    "outside_temp_missing": "لا توجد درجة حرارة خارجية: يتحكم منظم الحرارة."
+    "outside_temp_missing": "لا توجد درجة حرارة خارجية: يتحكم منظم الحرارة.",
+    "push_refused": "يرفض منظم الحرارة نقطة ضبط SAT ويحتفظ بقيمته.",
+    "no_ignition": "لا إشعال: لم تشتعل الغلاية بعد 3 دقائق.",
+    "heating_failure": "الغرفة بالكاد تدفأ رغم أن SAT يسخن بأقصى طاقة.",
+    "fallback_active": "تولى SAT التحكم بسبب فقدان MQTT."
   },
   "warning": {
     "commandDropped": "لم يتم تنفيذ الأمر: __command__"

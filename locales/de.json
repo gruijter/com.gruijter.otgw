@@ -93,6 +93,7 @@
     "fault": "Störung",
     "state_fault": "Störung",
     "state_offline": "Offline",
+    "state_sat_tripped": "SAT-Sicherheitsabschaltung",
     "flow": "Vorlauf",
     "set": "Soll",
     "room": "Raum",
@@ -118,7 +119,11 @@
   "satProblem": {
     "sh_rejected": "Der Kessel akzeptiert die maximale Vorlauftemperatur von SAT nicht.",
     "room_temp_lost": "Keine Raumtemperatur: SAT regelt nur nach der Außentemperatur.",
-    "outside_temp_missing": "Keine Außentemperatur: der Thermostat regelt."
+    "outside_temp_missing": "Keine Außentemperatur: der Thermostat regelt.",
+    "push_refused": "Der Thermostat lehnt den Sollwert von SAT ab und behält seinen eigenen.",
+    "no_ignition": "Keine Zündung: der Kessel brennt nach 3 Minuten noch nicht.",
+    "heating_failure": "Der Raum wird kaum wärmer, obwohl SAT maximal heizt.",
+    "fallback_active": "SAT hat übernommen, weil MQTT ausgefallen ist."
   },
   "warning": {
     "commandDropped": "Befehl nicht ausgeführt: __command__"
