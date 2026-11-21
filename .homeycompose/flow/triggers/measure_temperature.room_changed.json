@@ -1,0 +1,48 @@
+{
+  "id": "measure_temperature.room_changed",
+  "deprecated": true,
+  "title": {
+    "en": "Room temp changed",
+    "nl": "Ruimte temp veranderd",
+    "da": "Rumtemp ændret",
+    "de": "Raumtemp geändert",
+    "es": "Temp habitación cambiada",
+    "fr": "Temp pièce modifiée",
+    "it": "Temp stanza cambiata",
+    "no": "Romtemp endret",
+    "sv": "Rumstemp ändrad",
+    "pl": "Temp. pomieszczenia zmieniona",
+    "ru": "Темп помещения изменена",
+    "ko": "실내 온도 변경됨",
+    "ar": "تغيرت درجة حرارة الغرفة"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "measure_temperature.room",
+      "type": "number",
+      "title": {
+        "en": "Room temp",
+        "nl": "Ruimte temp",
+        "da": "Rumtemp",
+        "de": "Raumtemp",
+        "es": "Temp habitación",
+        "fr": "Temp pièce",
+        "it": "Temp stanza",
+        "no": "Romtemp",
+        "sv": "Rumstemp",
+        "pl": "Temp. pomieszczenia",
+        "ru": "Темп помещения",
+        "ko": "실내 온도",
+        "ar": "درجة حرارة الغرفة"
+      },
+      "example": 20
+    }
+  ]
+}

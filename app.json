@@ -200,7 +200,7 @@
           "en": "Fault Alarm turned Off",
           "nl": "Storing Alarm ging Uit",
           "da": "Fejlalarm slukket",
-          "de": "Fehleralarm ausgeschaltet",
+          "de": "Störungsalarm ausgeschaltet",
           "es": "Alarma de falla desactivada",
           "fr": "Alarme de défaut désactivée",
           "it": "Allarme guasto disattivato",
@@ -226,7 +226,7 @@
           "en": "Fault Alarm turned On",
           "nl": "Storing Alarm ging Aan",
           "da": "Fejlalarm aktiveret",
-          "de": "Fehlalarm eingeschaltet",
+          "de": "Störungsalarm eingeschaltet",
           "es": "Alarma de falla activada",
           "fr": "Alarme de défaut activée",
           "it": "Allarme di guasto attivato",
@@ -829,6 +829,54 @@
         "id": "measure_temperature.dhw_changed"
       },
       {
+        "id": "measure_temperature.room_changed",
+        "deprecated": true,
+        "title": {
+          "en": "Room temp changed",
+          "nl": "Ruimte temp veranderd",
+          "da": "Rumtemp ændret",
+          "de": "Raumtemp geändert",
+          "es": "Temp habitación cambiada",
+          "fr": "Temp pièce modifiée",
+          "it": "Temp stanza cambiata",
+          "no": "Romtemp endret",
+          "sv": "Rumstemp ändrad",
+          "pl": "Temp. pomieszczenia zmieniona",
+          "ru": "Темп помещения изменена",
+          "ko": "실내 온도 변경됨",
+          "ar": "تغيرت درجة حرارة الغرفة"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "measure_temperature.room",
+            "type": "number",
+            "title": {
+              "en": "Room temp",
+              "nl": "Ruimte temp",
+              "da": "Rumtemp",
+              "de": "Raumtemp",
+              "es": "Temp habitación",
+              "fr": "Temp pièce",
+              "it": "Temp stanza",
+              "no": "Romtemp",
+              "sv": "Rumstemp",
+              "pl": "Temp. pomieszczenia",
+              "ru": "Темп помещения",
+              "ko": "실내 온도",
+              "ar": "درجة حرارة الغرفة"
+            },
+            "example": 20
+          }
+        ]
+      },
+      {
         "title": {
           "en": "DHW flow changed",
           "nl": "Tapwater flow veranderd",
@@ -1032,7 +1080,7 @@
           "fr": "Temp cible ECS modifiée",
           "it": "Temp target ACS modificata",
           "no": "DHW måltemp endret",
-          "sv": "DHW måltantemp ändrad",
+          "sv": "DHW måltemp ändrad",
           "pl": "Zmieniono temperaturę docelową CWU",
           "ru": "Температура цели ГВС изменена",
           "ko": "DHW 목표 온도 변경됨",
@@ -1059,7 +1107,7 @@
               "fr": "Temp cible ECS",
               "it": "Temp target ACS",
               "no": "DHW måltemperatur",
-              "sv": "DHW måltantemperatur",
+              "sv": "DHW måltemperatur",
               "pl": "Temperatura docelowa CWU",
               "ru": "Целевая температура ГВС",
               "ko": "DHW 목표 온도",
@@ -1069,6 +1117,54 @@
           }
         ],
         "id": "target_temperature.dhw_changed"
+      },
+      {
+        "id": "target_temperature.room_changed",
+        "deprecated": true,
+        "title": {
+          "en": "Room target temp changed",
+          "nl": "Ruimte doel temp veranderd",
+          "da": "Rum måltemp ændret",
+          "de": "Raum Zieltemp geändert",
+          "es": "Temp objetivo habitación cambiada",
+          "fr": "Temp cible pièce modifiée",
+          "it": "Temp obiettivo stanza cambiata",
+          "no": "Rom måltemp endret",
+          "sv": "Rum måltemp ändrad",
+          "pl": "Docelowa temp. pomieszczenia zmieniona",
+          "ru": "Целевая темп помещения изменена",
+          "ko": "실내 목표 온도 변경됨",
+          "ar": "تغيرت درجة حرارة الغرفة المستهدفة"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "target_temperature.room",
+            "type": "number",
+            "title": {
+              "en": "Room target temp",
+              "nl": "Ruimte doel temp",
+              "da": "Rum måltemp",
+              "de": "Raum Zieltemp",
+              "es": "Temp objetivo habitación",
+              "fr": "Temp cible pièce",
+              "it": "Temp obiettivo stanza",
+              "no": "Rom måltemp",
+              "sv": "Rum måltemp",
+              "pl": "Docelowa temp. pomieszczenia",
+              "ru": "Целевая темп помещения",
+              "ko": "실내 목표 온도",
+              "ar": "درجة حرارة الغرفة المستهدفة"
+            },
+            "example": 20
+          }
+        ]
       }
     ],
     "conditions": [
@@ -2017,6 +2113,57 @@
             "labelDecimals": 1
           }
         ]
+      },
+      {
+        "id": "set_target_temp_room",
+        "deprecated": true,
+        "title": {
+          "en": "Set target temperature room",
+          "nl": "Doeltemperatuur ruimte instellen",
+          "da": "Indstil måltemperatur rum",
+          "de": "Zieltemperatur Raum einstellen",
+          "es": "Establecer temperatura objetivo de la habitación",
+          "fr": "Définir la température cible de la pièce",
+          "it": "Imposta temperatura obiettivo stanza",
+          "no": "Sett måltemperatur rom",
+          "sv": "Sätt måltemperatur rum",
+          "pl": "Ustaw docelową temperaturę pomieszczenia",
+          "ru": "Установить целевую температуру помещения",
+          "ko": "실내 목표 온도 설정",
+          "ar": "ضبط درجة حرارة الغرفة المستهدفة"
+        },
+        "titleFormatted": {
+          "en": "Set target temperature room [[temp]]",
+          "nl": "Ruimte doeltemperatuur [[temp]]",
+          "da": "Indstil måltemperatur rum [[temp]]",
+          "de": "Zieltemperatur Raum [[temp]] einstellen",
+          "es": "Establecer temperatura objetivo de la habitación [[temp]]",
+          "fr": "Définir la température cible de la pièce [[temp]]",
+          "it": "Imposta temperatura obiettivo stanza [[temp]]",
+          "no": "Sett måltemperatur rom [[temp]]",
+          "sv": "Sätt måltemperatur rum [[temp]]",
+          "pl": "Ustaw docelową temperaturę pomieszczenia [[temp]]",
+          "ru": "Установить целевую температуру помещения [[temp]]",
+          "ko": "실내 목표 온도 설정 [[temp]]",
+          "ar": "ضبط درجة حرارة الغرفة المستهدفة [[temp]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          },
+          {
+            "type": "range",
+            "name": "temp",
+            "min": 1,
+            "max": 40,
+            "value": 20,
+            "step": 0.5,
+            "label": "°C",
+            "labelDecimals": 1
+          }
+        ]
       }
     ]
   },
@@ -2108,7 +2255,7 @@
             "it": "Temp caldaia",
             "no": "Kjeler temp",
             "sv": "Panna temp",
-            "pl": "Tempora kotła",
+            "pl": "Temp. kotła",
             "ru": "Температура котла",
             "ko": "보일러 온도",
             "ar": "درجة حرارة الغلاية"
@@ -3106,7 +3253,7 @@
         "en": "Fault Alarm On",
         "nl": "Storing Alarm Aan",
         "da": "Fejlalarm Til",
-        "de": "Fehlalarm An",
+        "de": "Störungsalarm an",
         "es": "Alarma de fallo activada",
         "fr": "Alarme de défaut activée",
         "it": "Allarme guasto attivato",
@@ -3121,7 +3268,7 @@
         "en": "Fault Alarm Off",
         "nl": "Storing Alarm Uit",
         "da": "Fejlalarm Fra",
-        "de": "Fehlalarm Aus",
+        "de": "Störungsalarm aus",
         "es": "Alarma de fallo desactivada",
         "fr": "Alarme de défaut désactivée",
         "it": "Allarme guasto disattivato",

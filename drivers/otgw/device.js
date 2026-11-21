@@ -26,6 +26,18 @@ const Support = require('../../lib/Support');
 
 const major = (version) => parseInt(version, 10);
 
+// 1.x capability ids, renamed in 2.0.0
+const LEGACY_CAPABILITIES = {
+  'measure_temperature.room': 'measure_temperature',
+  'target_temperature.room': 'target_temperature',
+};
+
+// deprecated 1.x trigger cards, kept for existing flows
+const LEGACY_TRIGGERS = {
+  measure_temperature: 'measure_temperature.room_changed',
+  target_temperature: 'target_temperature.room_changed',
+};
+
 // map a topic and its value to a capability or setting
 const map = {
   '/Tboiler': (val) => ['measure_temperature.boiler', Number(val)], // 36.68
@@ -79,6 +91,9 @@ const map = {
 class MyDevice extends Device {
 
   async onInit() {
+    this.initializing = true;
+    this.restartRequested = false;
+    let failed = null;
     try {
       this.settings = this.getSettings();
       this.support = new Support(this.getStoreValue('support'));
@@ -89,23 +104,29 @@ class MyDevice extends Device {
       await SettingsView.update(this).catch((error) => this.error(error));
       await this.connectOTGW();
       this.registerListeners();
-
-      this.restarting = false;
       await this.setAvailable();
       this.log('OTGW has been initialized');
     } catch (error) {
       this.error(error);
-      if (this.stopped) return;
-      this.restarting = false;
-      await this.setUnavailable(error.message || this.homey.__('errors.notConnected')).catch((err) => this.error(err));
-      this.restartDevice(60 * 1000).catch(this.error);
+      failed = error;
     }
+    this.initializing = false;
+    if (this.stopped) return;
+    if (this.restartRequested) {
+      this.restartDevice(1000).catch(this.error);
+      return;
+    }
+    if (!failed) return;
+    await this.setUnavailable(failed.message || this.homey.__('errors.notConnected')).catch((err) => this.error(err));
+    this.restartDevice(60 * 1000).catch(this.error);
   }
 
   async migrate() {
     try {
       this.log(`checking device migration for ${this.getName()}`);
+      const legacy = this.legacyValues();
       const rebuilt = await DeviceMigrator.migrateCapabilities(this, this.driver.capabilitiesFor(this.settings));
+      await this.restoreLegacyValues(legacy);
 
       const deviceClass = this.settings.class_thermostat ? 'thermostat' : 'other';
       if (this.getClass() !== deviceClass) {
@@ -113,12 +134,40 @@ class MyDevice extends Device {
         await this.setClass(deviceClass);
       }
 
-      await DeviceMigrator.syncCapabilityOptions(this, {
-        target_temperature: { step: this.settings.room_target_temp_step || 0.1 },
-      }, { force: rebuilt });
+      await DeviceMigrator.syncCapabilityOptions(this, this.targetOptions(), { force: rebuilt });
     } catch (error) {
       this.error(error);
     }
+  }
+
+  // values of the 1.x capabilities, renamed in 2.0.0
+  legacyValues() {
+    return Object.entries(LEGACY_CAPABILITIES)
+      .filter(([old]) => this.hasCapability(old) && this.getCapabilityValue(old) !== null)
+      .map(([old, cap]) => [cap, this.getCapabilityValue(old)]);
+  }
+
+  async restoreLegacyValues(legacy) {
+    for (const [cap, value] of legacy) {
+      // eslint-disable-next-line no-continue
+      if (!this.hasCapability(cap) || this.getCapabilityValue(cap) !== null) continue;
+      // eslint-disable-next-line no-await-in-loop
+      await this.setCapabilityValue(cap, value).catch((error) => this.error(error));
+    }
+  }
+
+  // a target can only be changed in Homey when its control is enabled, within its own limits
+  targetOptions() {
+    const s = this.settings;
+    let room = { setable: false };
+    if (s.room_target_temp_control) room = { setable: true, min: s.room_target_temp_min, max: s.room_target_temp_max };
+    else if (s.sat_control) room = { setable: true, min: 5, max: 30 }; // SAT's range (fw 2.0.0 satHandleTargetTemp)
+    const limits = (enabled, min, max) => (enabled ? { setable: true, min, max } : { setable: false });
+    return {
+      target_temperature: { step: s.room_target_temp_step || 0.1, ...room },
+      'target_temperature.dhw': limits(s.dhw_target_temp_control, s.dhw_target_temp_min, s.dhw_target_temp_max),
+      'target_temperature.boiler_max': limits(s.boiler_target_temp_control, s.boiler_target_temp_min, s.boiler_target_temp_max),
+    };
   }
 
   onAdded() {
@@ -173,14 +222,14 @@ class MyDevice extends Device {
 
   async restartDevice(delay) {
     if (this.stopped) return;
-    if (this.restartTimer) {
-      // a waiting retry is replaced, so a settings change does not wait for it
-      this.homey.clearTimeout(this.restartTimer);
-    } else {
-      if (this.restarting) return;
-      this.restarting = true;
-      await this.endClient();
+    // a running init would use the old settings: it restarts when done
+    if (this.initializing) {
+      this.restartRequested = true;
+      return;
     }
+    // a waiting retry is replaced, so a settings change does not wait for it
+    this.homey.clearTimeout(this.restartTimer);
+    await this.endClient();
     const dly = delay || 1000 * 5;
     this.log(`Device will restart in ${dly / 1000} seconds`);
     this.restartTimer = this.homey.setTimeout(() => {
@@ -191,6 +240,11 @@ class MyDevice extends Device {
 
   setCapability(capability, value) {
     if (this.hasCapability(capability) && value !== undefined) {
+      if (LEGACY_TRIGGERS[capability] && this.getCapabilityValue(capability) !== value) {
+        this.homey.flow.getDeviceTriggerCard(LEGACY_TRIGGERS[capability])
+          .trigger(this, { [`${capability}.room`]: value })
+          .catch((error) => this.error(error));
+      }
       this.setCapabilityValue(capability, value)
         .catch((error) => {
           this.log(error, capability, value);
@@ -484,7 +538,7 @@ class MyDevice extends Device {
       try {
         this.log(`Subscribing to ${this.gwValueTopic}/#`);
         await this.client.subscribeAsync([`${this.gwValueTopic}/#`]);
-        if (!this.restarting) await this.setAvailable();
+        if (!this.initializing) await this.setAvailable();
         this.log('mqtt subscriptions ok');
       } catch (error) {
         this.error(error);

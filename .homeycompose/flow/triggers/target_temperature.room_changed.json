@@ -1,0 +1,48 @@
+{
+  "id": "target_temperature.room_changed",
+  "deprecated": true,
+  "title": {
+    "en": "Room target temp changed",
+    "nl": "Ruimte doel temp veranderd",
+    "da": "Rum måltemp ændret",
+    "de": "Raum Zieltemp geändert",
+    "es": "Temp objetivo habitación cambiada",
+    "fr": "Temp cible pièce modifiée",
+    "it": "Temp obiettivo stanza cambiata",
+    "no": "Rom måltemp endret",
+    "sv": "Rum måltemp ändrad",
+    "pl": "Docelowa temp. pomieszczenia zmieniona",
+    "ru": "Целевая темп помещения изменена",
+    "ko": "실내 목표 온도 변경됨",
+    "ar": "تغيرت درجة حرارة الغرفة المستهدفة"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "target_temperature.room",
+      "type": "number",
+      "title": {
+        "en": "Room target temp",
+        "nl": "Ruimte doel temp",
+        "da": "Rum måltemp",
+        "de": "Raum Zieltemp",
+        "es": "Temp objetivo habitación",
+        "fr": "Temp cible pièce",
+        "it": "Temp obiettivo stanza",
+        "no": "Rom måltemp",
+        "sv": "Rum måltemp",
+        "pl": "Docelowa temp. pomieszczenia",
+        "ru": "Целевая темп помещения",
+        "ko": "실내 목표 온도",
+        "ar": "درجة حرارة الغرفة المستهدفة"
+      },
+      "example": 20
+    }
+  ]
+}
