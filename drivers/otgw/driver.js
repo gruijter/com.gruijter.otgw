@@ -77,6 +77,8 @@ const gatewaySupport = (gateway) => {
   const support = new Support();
   support.setSat(gateway.sat === true && !(parseInt(gateway.version, 10) < 2));
   support.setBoilerUnsupported(gateway.unsupported);
+  support.setBoilerSupported(gateway.supported);
+  support.setThermostatSent(gateway.thermostatSent);
   return support;
 };
 
@@ -318,6 +320,8 @@ class MyDriver extends Driver {
     const factTopics = {
       '/otgw-firmware/version': 'version',
       '/otgw-firmware/boiler/unsupported_msgids': 'unsupported',
+      '/otgw-firmware/boiler/supported_msgids': 'supported',
+      '/otgw-firmware/thermostat/sent_msgids': 'thermostatSent',
       '/sat/enabled': 'sat',
     };
     const topics = [searchTopic, ...Object.keys(factTopics).map((sub) => `${searchTopic}${sub}`)];

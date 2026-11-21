@@ -610,6 +610,14 @@ class MyDevice extends Device {
           if (!this.initializing) this.markAvailable().catch((error) => this.error(error));
           return;
         }
+        if (short === '/otgw-firmware/boiler/supported_msgids') {
+          this.supportChanged(this.support.setBoilerSupported(message.toString()));
+          return;
+        }
+        if (short === '/otgw-firmware/thermostat/sent_msgids') {
+          this.supportChanged(this.support.setThermostatSent(message.toString()));
+          return;
+        }
         if (short === '/otgw-firmware/boiler/unsupported_msgids') {
           this.supportChanged(this.support.setBoilerUnsupported(message.toString()));
           return;
