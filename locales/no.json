@@ -93,7 +93,6 @@
     "fault": "Feil",
     "state_fault": "Feil",
     "state_offline": "Frakoblet",
-    "state_sat_tripped": "SAT sikkerhetsstopp",
     "flow": "Turvann",
     "set": "mål",
     "room": "Rom",
@@ -117,6 +116,7 @@
     "returnAvg": "Snitt retur varme"
   },
   "satProblem": {
+    "safety_tripped": "Sikkerhetsstopp: SAT nådde ikke kjelen og slo seg av.",
     "sh_rejected": "Kjelen godtar ikke SATs maksimale turtemperatur.",
     "room_temp_lost": "Ingen romtemperatur: SAT styrer kun etter utetemperaturen.",
     "outside_temp_missing": "Ingen utetemperatur: termostaten styrer.",

@@ -93,7 +93,6 @@
     "fault": "Avería",
     "state_fault": "Avería",
     "state_offline": "Sin conexión",
-    "state_sat_tripped": "Parada de seguridad SAT",
     "flow": "Impulsión",
     "set": "obj.",
     "room": "Habitación",
@@ -117,6 +116,7 @@
     "returnAvg": "Retorno medio calef."
   },
   "satProblem": {
+    "safety_tripped": "Parada de seguridad: SAT no pudo llegar a la caldera y se apagó.",
     "sh_rejected": "La caldera no acepta la temperatura máxima de impulsión de SAT.",
     "room_temp_lost": "Sin temperatura ambiente: SAT regula solo con la temperatura exterior.",
     "outside_temp_missing": "Sin temperatura exterior: controla el termostato.",

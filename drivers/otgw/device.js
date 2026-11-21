@@ -50,6 +50,7 @@ const LEGACY_TRIGGERS = {
 // SAT problem topics (true / false), each fires the sat_problem trigger; true = it also sets alarm_problem.sat and the warning.
 // The alarm follows the SAT warnings of the OTGW web UI (fw 2.0.0 v2.js), which does not show sh_rejected.
 const SAT_PROBLEMS = {
+  '/sat/safety_tripped': true, // no commands to the boiler for 5 control steps: SAT switched itself off
   '/sat/sh_rejected': false, // boiler refused SAT's max flow setpoint (SH=)
   '/sat/room_temp_lost': true, // SAT heats on its heating curve only (outside temperature), still in control
   '/sat/outside_temp_missing': true, // no outdoor temp for 1 h: thermostat controls
@@ -93,8 +94,6 @@ const map = {
   '/fault': (val) => ['alarm_fault', val !== 'OFF'], // OFF
   '/fault_indication': (val) => ['alarm_fault', val !== 'OFF'], // fw 2.x with legacy OT topics off
   '/sat/enabled': (val) => ['heating_control', val === 'true' ? 'sat' : 'thermostat'], // true / false
-  '/sat/active': (val) => ['sat_active', val === 'true'], // true / false
-  '/sat/safety_tripped': (val) => ['alarm_sat_tripped', val === 'true'], // true / false
   '/sat/mode': (val) => ['sat_mode', val], // off / continuous / pwm: the burner control SAT actually runs
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
@@ -691,7 +690,9 @@ class MyDevice extends Device {
         }
         if (short === '/sat/enabled' || short === '/sat/active') this.onSatState(short, message.toString() === 'true');
         if (SAT_PROBLEMS[short] !== undefined) {
-          this.setSatProblem(short, message.toString() === 'true', packet && packet.retain);
+          const problem = message.toString() === 'true';
+          if (short === '/sat/safety_tripped' && problem) this.onSatTripped();
+          this.setSatProblem(short, problem, packet && packet.retain);
           return;
         }
         if (short === '/sat/climate_current') this.climateCurrent = true;
@@ -702,7 +703,6 @@ class MyDevice extends Device {
         if (short === (this.satInControl() ? '/TrSet' : '/sat/target')) return;
         const capVal = mapFunc(message.toString());
         if (capVal[0] === 'heating_control' && this.hasCapability('heating_control')) this.heatingControlSwitched(capVal[1]);
-        if (capVal[0] === 'alarm_sat_tripped' && capVal[1]) this.onSatTripped();
         if (capVal[0] === 'firmware_otgw') {
           this.onFirmwareVersion(capVal[1]).catch((error) => this.error(error));
           return;

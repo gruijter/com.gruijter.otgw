@@ -93,7 +93,6 @@
     "fault": "고장",
     "state_fault": "고장",
     "state_offline": "오프라인",
-    "state_sat_tripped": "SAT 안전 정지",
     "flow": "공급",
     "set": "설정",
     "room": "실내",
@@ -117,6 +116,7 @@
     "returnAvg": "난방 평균 환수"
   },
   "satProblem": {
+    "safety_tripped": "안전 정지: SAT가 보일러에 연결하지 못해 스스로 꺼졌습니다.",
     "sh_rejected": "보일러가 SAT의 최대 공급 온도를 받아들이지 않습니다.",
     "room_temp_lost": "실내 온도 없음: SAT가 외부 온도로만 제어합니다.",
     "outside_temp_missing": "외부 온도 없음: 온도조절기가 제어합니다.",

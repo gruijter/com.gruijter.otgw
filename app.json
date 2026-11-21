@@ -351,56 +351,6 @@
       },
       {
         "title": {
-          "en": "SAT safety trip cleared",
-          "nl": "SAT veiligheidsstop opgeheven",
-          "da": "SAT sikkerhedsstop ophævet",
-          "de": "SAT-Sicherheitsabschaltung aufgehoben",
-          "es": "Parada de seguridad SAT eliminada",
-          "fr": "Arrêt de sécurité SAT levé",
-          "it": "Arresto di sicurezza SAT rimosso",
-          "no": "SAT sikkerhetsstopp opphevet",
-          "sv": "SAT säkerhetsstopp upphävt",
-          "pl": "Wyłączenie awaryjne SAT skasowane",
-          "ru": "Аварийная остановка SAT снята",
-          "ko": "SAT 안전 정지 해제",
-          "ar": "تم رفع إيقاف أمان SAT"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=otgw&capabilities=heating_control"
-          }
-        ],
-        "id": "alarm_sat_tripped_false"
-      },
-      {
-        "title": {
-          "en": "SAT safety trip occurred",
-          "nl": "SAT veiligheidsstop opgetreden",
-          "da": "SAT sikkerhedsstop opstod",
-          "de": "SAT-Sicherheitsabschaltung ausgelöst",
-          "es": "Se produjo una parada de seguridad SAT",
-          "fr": "Arrêt de sécurité SAT déclenché",
-          "it": "Arresto di sicurezza SAT attivato",
-          "no": "SAT sikkerhetsstopp inntraff",
-          "sv": "SAT säkerhetsstopp inträffade",
-          "pl": "Wystąpiło wyłączenie awaryjne SAT",
-          "ru": "Сработала аварийная остановка SAT",
-          "ko": "SAT 안전 정지 발생",
-          "ar": "حدث إيقاف أمان SAT"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=otgw&capabilities=heating_control"
-          }
-        ],
-        "id": "alarm_sat_tripped_true"
-      },
-      {
-        "title": {
           "en": "Central Heating turned Off",
           "nl": "CV ging Uit",
           "da": "Centralvarme slukket",
@@ -973,56 +923,6 @@
         "id": "meter_burner_modulation_changed"
       },
       {
-        "title": {
-          "en": "SAT became inactive",
-          "nl": "SAT werd inactief",
-          "da": "SAT blev inaktiv",
-          "de": "SAT wurde inaktiv",
-          "es": "SAT se desactivó",
-          "fr": "SAT est devenu inactif",
-          "it": "SAT è diventato inattivo",
-          "no": "SAT ble inaktiv",
-          "sv": "SAT blev inaktiv",
-          "pl": "SAT stał się nieaktywny",
-          "ru": "SAT стал неактивен",
-          "ko": "SAT 비활성화됨",
-          "ar": "أصبح SAT غير نشط"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=otgw&capabilities=heating_control"
-          }
-        ],
-        "id": "sat_active_false"
-      },
-      {
-        "title": {
-          "en": "SAT became active",
-          "nl": "SAT werd actief",
-          "da": "SAT blev aktiv",
-          "de": "SAT wurde aktiv",
-          "es": "SAT se activó",
-          "fr": "SAT est devenu actif",
-          "it": "SAT è diventato attivo",
-          "no": "SAT ble aktiv",
-          "sv": "SAT blev aktiv",
-          "pl": "SAT stał się aktywny",
-          "ru": "SAT стал активен",
-          "ko": "SAT 활성화됨",
-          "ar": "أصبح SAT نشطاً"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=otgw&capabilities=heating_control"
-          }
-        ],
-        "id": "sat_active_true"
-      },
-      {
         "id": "sat_problem",
         "title": {
           "en": "SAT reports a problem",
@@ -1040,19 +940,19 @@
           "ar": "يبلغ SAT عن مشكلة"
         },
         "hint": {
-          "en": "Possible IDs: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "nl": "Mogelijke ID's: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "da": "Mulige ID'er: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "de": "Mögliche IDs: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "es": "IDs posibles: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "fr": "ID possibles: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "it": "ID possibili: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "no": "Mulige ID-er: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "sv": "Möjliga ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "pl": "Możliwe ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "ru": "Возможные ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "ko": "가능한 ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-          "ar": "المعرّفات الممكنة: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active."
+          "en": "Possible IDs: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "nl": "Mogelijke ID's: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "da": "Mulige ID'er: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "de": "Mögliche IDs: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "es": "IDs posibles: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "fr": "ID possibles: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "it": "ID possibili: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "no": "Mulige ID-er: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "sv": "Möjliga ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "pl": "Możliwe ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "ru": "Возможные ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "ko": "가능한 ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+          "ar": "المعرّفات الممكنة: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active."
         },
         "tokens": [
           {

@@ -93,7 +93,6 @@
     "fault": "Guasto",
     "state_fault": "Guasto",
     "state_offline": "Offline",
-    "state_sat_tripped": "Arresto di sicurezza SAT",
     "flow": "Mandata",
     "set": "obiet.",
     "room": "Stanza",
@@ -117,6 +116,7 @@
     "returnAvg": "Ritorno medio risc."
   },
   "satProblem": {
+    "safety_tripped": "Arresto di sicurezza: SAT non ha raggiunto la caldaia e si è spento.",
     "sh_rejected": "La caldaia non accetta la temperatura di mandata massima di SAT.",
     "room_temp_lost": "Nessuna temperatura ambiente: SAT regola solo in base alla temperatura esterna.",
     "outside_temp_missing": "Nessuna temperatura esterna: regola il termostato.",

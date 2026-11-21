@@ -58,7 +58,7 @@ const capabilities = [
   // dhw_block_onoff and the SAT capabilities are added on demand from device settings
 ];
 
-const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat'];
+const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_mode', 'alarm_problem.sat'];
 
 // the capabilities of a device with these settings, in tile order
 const capabilitiesFor = (settings) => [

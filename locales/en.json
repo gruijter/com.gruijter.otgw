@@ -93,7 +93,6 @@
     "fault": "Fault",
     "state_fault": "Fault",
     "state_offline": "Offline",
-    "state_sat_tripped": "SAT safety stop",
     "flow": "Flow",
     "set": "set",
     "room": "Room",
@@ -117,6 +116,7 @@
     "returnAvg": "Avg return heating"
   },
   "satProblem": {
+    "safety_tripped": "Safety stop: SAT could not reach the boiler and switched itself off.",
     "sh_rejected": "The boiler does not accept SAT's maximum flow temperature.",
     "room_temp_lost": "No room temperature: SAT controls on the outside temperature only.",
     "outside_temp_missing": "No outside temperature: the thermostat controls.",

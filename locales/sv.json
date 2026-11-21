@@ -93,7 +93,6 @@
     "fault": "Fel",
     "state_fault": "Fel",
     "state_offline": "Offline",
-    "state_sat_tripped": "SAT säkerhetsstopp",
     "flow": "Framledning",
     "set": "mål",
     "room": "Rum",
@@ -117,6 +116,7 @@
     "returnAvg": "Medel retur värme"
   },
   "satProblem": {
+    "safety_tripped": "Säkerhetsstopp: SAT nådde inte pannan och stängde av sig.",
     "sh_rejected": "Pannan accepterar inte SAT:s maximala framledningstemperatur.",
     "room_temp_lost": "Ingen rumstemperatur: SAT styr bara efter utetemperaturen.",
     "outside_temp_missing": "Ingen utetemperatur: termostaten styr.",

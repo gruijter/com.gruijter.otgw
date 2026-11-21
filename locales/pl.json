@@ -93,7 +93,6 @@
     "fault": "Usterka",
     "state_fault": "Usterka",
     "state_offline": "Offline",
-    "state_sat_tripped": "Wyłączenie awaryjne SAT",
     "flow": "Zasilanie",
     "set": "cel",
     "room": "Pokój",
@@ -117,6 +116,7 @@
     "returnAvg": "Śr. powrót CO"
   },
   "satProblem": {
+    "safety_tripped": "Wyłączenie awaryjne: SAT nie mógł połączyć się z kotłem i wyłączył się.",
     "sh_rejected": "Kocioł nie akceptuje maksymalnej temperatury zasilania SAT.",
     "room_temp_lost": "Brak temperatury pokojowej: SAT steruje tylko według temperatury zewnętrznej.",
     "outside_temp_missing": "Brak temperatury zewnętrznej: steruje termostat.",

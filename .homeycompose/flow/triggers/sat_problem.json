@@ -16,19 +16,19 @@
     "ar": "يبلغ SAT عن مشكلة"
   },
   "hint": {
-    "en": "Possible IDs: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "nl": "Mogelijke ID's: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "da": "Mulige ID'er: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "de": "Mögliche IDs: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "es": "IDs posibles: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "fr": "ID possibles: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "it": "ID possibili: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "no": "Mulige ID-er: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "sv": "Möjliga ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "pl": "Możliwe ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "ru": "Возможные ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "ko": "가능한 ID: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
-    "ar": "المعرّفات الممكنة: sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active."
+    "en": "Possible IDs: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "nl": "Mogelijke ID's: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "da": "Mulige ID'er: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "de": "Mögliche IDs: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "es": "IDs posibles: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "fr": "ID possibles: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "it": "ID possibili: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "no": "Mulige ID-er: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "sv": "Möjliga ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "pl": "Możliwe ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "ru": "Возможные ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "ko": "가능한 ID: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active.",
+    "ar": "المعرّفات الممكنة: safety_tripped, sh_rejected, room_temp_lost, outside_temp_missing, push_refused, no_ignition, heating_failure, fallback_active."
   },
   "tokens": [
     {

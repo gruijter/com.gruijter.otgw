@@ -93,7 +93,6 @@
     "fault": "Panne",
     "state_fault": "Panne",
     "state_offline": "Hors ligne",
-    "state_sat_tripped": "Arrêt de sécurité SAT",
     "flow": "Départ",
     "set": "cible",
     "room": "Pièce",
@@ -117,6 +116,7 @@
     "returnAvg": "Retour moy. chauffage"
   },
   "satProblem": {
+    "safety_tripped": "Arrêt de sécurité : SAT n'a pas pu joindre la chaudière et s'est désactivé.",
     "sh_rejected": "La chaudière n'accepte pas la température de départ maximale de SAT.",
     "room_temp_lost": "Pas de température ambiante : SAT régule uniquement selon la température extérieure.",
     "outside_temp_missing": "Pas de température extérieure : le thermostat régule.",

@@ -93,7 +93,6 @@
     "fault": "Storing",
     "state_fault": "Storing",
     "state_offline": "Offline",
-    "state_sat_tripped": "SAT-veiligheidsstop",
     "flow": "Aanvoer",
     "set": "doel",
     "room": "Kamer",
@@ -117,6 +116,7 @@
     "returnAvg": "Gem. retour CV"
   },
   "satProblem": {
+    "safety_tripped": "Veiligheidsstop: SAT kon de ketel niet bereiken en heeft zichzelf uitgezet.",
     "sh_rejected": "De ketel accepteert de maximale aanvoertemperatuur van SAT niet.",
     "room_temp_lost": "Geen kamertemperatuur: SAT regelt alleen op de buitentemperatuur.",
     "outside_temp_missing": "Geen buitentemperatuur: de thermostaat regelt.",

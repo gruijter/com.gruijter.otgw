@@ -93,7 +93,6 @@
     "fault": "Fejl",
     "state_fault": "Fejl",
     "state_offline": "Offline",
-    "state_sat_tripped": "SAT sikkerhedsstop",
     "flow": "Fremløb",
     "set": "mål",
     "room": "Rum",
@@ -117,6 +116,7 @@
     "returnAvg": "Gns. retur varme"
   },
   "satProblem": {
+    "safety_tripped": "Sikkerhedsstop: SAT kunne ikke nå kedlen og slog sig selv fra.",
     "sh_rejected": "Kedlen accepterer ikke SAT's maksimale fremløbstemperatur.",
     "room_temp_lost": "Ingen rumtemperatur: SAT styrer kun efter udetemperaturen.",
     "outside_temp_missing": "Ingen udetemperatur: termostaten styrer.",
