@@ -39,7 +39,12 @@
     "thermostatInControl": "난방 제어가 온도조절기로 설정되어 있습니다",
     "boilerNotSupported": "보일러가 이 기능을 지원하지 않습니다",
     "invalidNumber": "__label__: __min__에서 __max__ 사이의 값을 입력하세요",
-    "minAboveMax": "최저값이 최고값보다 큽니다"
+    "minAboveMax": "최저값이 최고값보다 큽니다",
+    "thermalComfortOff": "OTGW에서 Thermal comfort가 꺼져 있습니다",
+    "externalTempOn": "OTGW에서 MQTT/REST 실내 온도 소스가 켜져 있습니다",
+    "bleRoomTemp": "OTGW에서 BLE 센서가 실내 온도를 제공합니다",
+    "multiAreaOn": "OTGW에서 Multi-area가 켜져 있습니다",
+    "satDhwOn": "OTGW에서 Standalone DHW control이 켜져 있습니다"
   },
   "status": {
     "brokerOffline": "MQTT 브로커가 오프라인입니다",

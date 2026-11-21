@@ -39,7 +39,12 @@
     "thermostatInControl": "Värmestyrning är inställd på Termostat",
     "boilerNotSupported": "Din panna stöder inte detta",
     "invalidNumber": "__label__: ange ett värde från __min__ till __max__",
-    "minAboveMax": "Det lägsta värdet är över det högsta"
+    "minAboveMax": "Det lägsta värdet är över det högsta",
+    "thermalComfortOff": "Thermal comfort är avstängt i OTGW",
+    "externalTempOn": "MQTT/REST som inomhustemperaturkälla är på i OTGW",
+    "bleRoomTemp": "En BLE-sensor levererar rumstemperaturen i OTGW",
+    "multiAreaOn": "Multi-area är på i OTGW",
+    "satDhwOn": "Standalone DHW control är på i OTGW"
   },
   "status": {
     "brokerOffline": "MQTT-broker är offline",

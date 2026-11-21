@@ -39,7 +39,12 @@
     "thermostatInControl": "التحكم في التدفئة مضبوط على منظم الحرارة",
     "boilerNotSupported": "المرجل الخاص بك لا يدعم ذلك",
     "invalidNumber": "__label__: أدخل قيمة من __min__ إلى __max__",
-    "minAboveMax": "القيمة الدنيا أعلى من القصوى"
+    "minAboveMax": "القيمة الدنيا أعلى من القصوى",
+    "thermalComfortOff": "Thermal comfort معطّل في OTGW",
+    "externalTempOn": "مصدر حرارة الداخل MQTT/REST مفعّل في OTGW",
+    "bleRoomTemp": "مستشعر BLE يوفّر حرارة الغرفة في OTGW",
+    "multiAreaOn": "Multi-area مفعّل في OTGW",
+    "satDhwOn": "Standalone DHW control مفعّل في OTGW"
   },
   "status": {
     "brokerOffline": "وسيط MQTT غير متصل",

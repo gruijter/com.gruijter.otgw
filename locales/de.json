@@ -39,7 +39,12 @@
     "thermostatInControl": "Heizungsregelung steht auf Thermostat",
     "boilerNotSupported": "Dein Kessel unterstützt das nicht",
     "invalidNumber": "__label__: gib einen Wert von __min__ bis __max__ ein",
-    "minAboveMax": "Der niedrigste Wert liegt über dem höchsten"
+    "minAboveMax": "Der niedrigste Wert liegt über dem höchsten",
+    "thermalComfortOff": "Thermal comfort ist im OTGW ausgeschaltet",
+    "externalTempOn": "MQTT/REST als Innentemperaturquelle ist im OTGW eingeschaltet",
+    "bleRoomTemp": "Ein BLE-Sensor liefert im OTGW die Raumtemperatur",
+    "multiAreaOn": "Multi-area ist im OTGW eingeschaltet",
+    "satDhwOn": "Standalone DHW control ist im OTGW eingeschaltet"
   },
   "status": {
     "brokerOffline": "MQTT-Broker ist offline",

@@ -39,7 +39,12 @@
     "thermostatInControl": "Sterowanie ogrzewaniem ustawiono na Termostat",
     "boilerNotSupported": "Twój kocioł tego nie obsługuje",
     "invalidNumber": "__label__: podaj wartość od __min__ do __max__",
-    "minAboveMax": "Najniższa wartość jest wyższa od najwyższej"
+    "minAboveMax": "Najniższa wartość jest wyższa od najwyższej",
+    "thermalComfortOff": "Thermal comfort jest wyłączony w OTGW",
+    "externalTempOn": "MQTT/REST jako źródło temperatury wewnętrznej jest włączone w OTGW",
+    "bleRoomTemp": "Czujnik BLE dostarcza temperaturę pokoju w OTGW",
+    "multiAreaOn": "Multi-area jest włączony w OTGW",
+    "satDhwOn": "Standalone DHW control jest włączony w OTGW"
   },
   "status": {
     "brokerOffline": "Broker MQTT jest offline",

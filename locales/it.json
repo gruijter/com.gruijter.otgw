@@ -39,7 +39,12 @@
     "thermostatInControl": "Il controllo riscaldamento è impostato su Termostato",
     "boilerNotSupported": "La tua caldaia non supporta questa funzione",
     "invalidNumber": "__label__: inserisci un valore da __min__ a __max__",
-    "minAboveMax": "Il valore minimo supera il massimo"
+    "minAboveMax": "Il valore minimo supera il massimo",
+    "thermalComfortOff": "Thermal comfort è disattivato nell'OTGW",
+    "externalTempOn": "MQTT/REST come fonte di temperatura interna è attivo nell'OTGW",
+    "bleRoomTemp": "Un sensore BLE fornisce la temperatura ambiente nell'OTGW",
+    "multiAreaOn": "Multi-area è attivo nell'OTGW",
+    "satDhwOn": "Standalone DHW control è attivo nell'OTGW"
   },
   "status": {
     "brokerOffline": "Il broker MQTT è offline",

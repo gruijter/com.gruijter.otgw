@@ -39,7 +39,12 @@
     "thermostatInControl": "Varmestyring er indstillet til Termostat",
     "boilerNotSupported": "Din kedel understøtter ikke dette",
     "invalidNumber": "__label__: angiv en værdi fra __min__ til __max__",
-    "minAboveMax": "Den laveste værdi er over den højeste"
+    "minAboveMax": "Den laveste værdi er over den højeste",
+    "thermalComfortOff": "Thermal comfort er slået fra i OTGW",
+    "externalTempOn": "MQTT/REST som indetemperaturkilde er slået til i OTGW",
+    "bleRoomTemp": "En BLE-sensor leverer rumtemperaturen i OTGW",
+    "multiAreaOn": "Multi-area er slået til i OTGW",
+    "satDhwOn": "Standalone DHW control er slået til i OTGW"
   },
   "status": {
     "brokerOffline": "MQTT-broker er offline",

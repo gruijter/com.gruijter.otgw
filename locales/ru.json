@@ -39,7 +39,12 @@
     "thermostatInControl": "Управление отоплением установлено на «Термостат»",
     "boilerNotSupported": "Ваш котёл это не поддерживает",
     "invalidNumber": "__label__: введите значение от __min__ до __max__",
-    "minAboveMax": "Минимальное значение больше максимального"
+    "minAboveMax": "Минимальное значение больше максимального",
+    "thermalComfortOff": "Thermal comfort отключён в OTGW",
+    "externalTempOn": "MQTT/REST как источник температуры в помещении включён в OTGW",
+    "bleRoomTemp": "Температуру в комнате в OTGW даёт датчик BLE",
+    "multiAreaOn": "Multi-area включён в OTGW",
+    "satDhwOn": "Standalone DHW control включён в OTGW"
   },
   "status": {
     "brokerOffline": "MQTT-брокер не в сети",

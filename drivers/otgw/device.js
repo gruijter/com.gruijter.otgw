@@ -39,6 +39,8 @@ const HOUR_MS = 60 * 60 * 1000;
 const COMMAND_DROP_MS = 60 * 1000;
 const RETURN_AVG_MS = 24 * HOUR_MS;
 const RETURN_STEP_MS = 30 * 1000;
+// SAT settings and states the flows check (retained, except ble_temp_valid)
+const SAT_ECHOES = ['/sat/thermal_comfort', '/sat/external_temp_enable', '/sat/multi_area_enable', '/sat/ble_temp_valid', '/sat/dhw_enabled'];
 const SAT_SENSOR_MAX_AGE = 3600; // s, highest age SAT may use a room temperature sent by Homey
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 
@@ -431,6 +433,7 @@ class MyDevice extends Device {
   // SAT only uses indoor_temp while its external temp source is on (fw 2.0.0 satGetRoomTemp)
   async setSatRoomTemp(temp, source) {
     this.checkSatInControl();
+    this.checkSatRoomSource();
     if (!this.satExternalTemp) {
       await this.publishSet('sat/external_temp', 'true');
       this.satExternalTemp = true; // the retained sat/external_temp_enable corrects this
@@ -447,12 +450,22 @@ class MyDevice extends Device {
     return true;
   }
 
-  // SAT drops a humidity value after 30 minutes (fw 2.0.0 satUpdateComfort)
+  // SAT drops a humidity value after 30 minutes (fw 2.0.0 satUpdateComfort).
+  // It only corrects the thermostat's room temperature with it (fw 2.0.0 satGetRoomTemp).
   async setSatHumidity(humidity, source) {
     this.checkSatInControl();
+    if (this.satEcho['/sat/thermal_comfort'] === false) throw Error(this.homey.__('errors.thermalComfortOff'));
+    this.checkSatRoomSource();
+    if (this.satEcho['/sat/external_temp_enable']) throw Error(this.homey.__('errors.externalTempOn'));
     await this.publishSet('sat/humidity', String(Math.round(humidity)));
     this.log(`SAT Room Humidity sent by ${source}: ${humidity}`);
     return true;
+  }
+
+  // a BLE sensor and multi-area go before Homey's and the thermostat's room temperature (fw 2.0.0 satGetRoomTemp)
+  checkSatRoomSource() {
+    if (this.satEcho['/sat/ble_temp_valid']) throw Error(this.homey.__('errors.bleRoomTemp'));
+    if (this.satEcho['/sat/multi_area_enable']) throw Error(this.homey.__('errors.multiAreaOn'));
   }
 
   // inputs below are only used while SAT controls the boiler
@@ -570,6 +583,8 @@ class MyDevice extends Device {
   async setTargetTempDhw(temp, source) {
     if (!this.settings.dhw_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
     this.checkBoilerWrite(56);
+    // SAT then sends its own SW= on a change and after a restart (fw 2.0.0 satDhwSetpointSync)
+    if (this.satRuns() && this.satEcho['/sat/dhw_enabled']) throw Error(this.homey.__('errors.satDhwOn'));
     if (temp > this.settings.dhw_target_temp_max
       || temp < this.settings.dhw_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
     await this.publishCommand(`SW=${temp}`);
@@ -644,6 +659,7 @@ class MyDevice extends Device {
     this.satActive = false;
     this.boilerFault = undefined;
     this.pressureProblem = false;
+    this.satEcho = {};
     this.satOutside = undefined;
     this.boilerOutside = null;
     // the shown value stays until a source reports, for at most 1 h (sat/outside_temp is not retained)
@@ -655,6 +671,7 @@ class MyDevice extends Device {
 
         let short = topic.replace(this.gwValueTopic, '');
         if (short === '') short = '/'; // OTGW online/offline
+        if (SAT_ECHOES.includes(short)) this.satEcho[short] = message.toString() === 'true';
         if (short === '/sat/external_temp_enable') {
           this.satExternalTemp = message.toString() === 'true';
           return;

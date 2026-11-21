@@ -39,7 +39,12 @@
     "thermostatInControl": "Verwarmingsregeling staat op Thermostaat",
     "boilerNotSupported": "Je ketel ondersteunt dit niet",
     "invalidNumber": "__label__: vul een waarde van __min__ tot __max__ in",
-    "minAboveMax": "De laagste waarde ligt boven de hoogste"
+    "minAboveMax": "De laagste waarde ligt boven de hoogste",
+    "thermalComfortOff": "Thermal comfort staat uit in de OTGW",
+    "externalTempOn": "MQTT/REST als binnentemperatuurbron staat aan in de OTGW",
+    "bleRoomTemp": "Een BLE-sensor levert de kamertemperatuur in de OTGW",
+    "multiAreaOn": "Multi-area staat aan in de OTGW",
+    "satDhwOn": "Standalone DHW control staat aan in de OTGW"
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",

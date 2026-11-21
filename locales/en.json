@@ -39,7 +39,12 @@
     "thermostatInControl": "Heating control is set to Thermostat",
     "boilerNotSupported": "Your boiler does not support this",
     "invalidNumber": "__label__: enter a value from __min__ to __max__",
-    "minAboveMax": "The lowest value is above the highest"
+    "minAboveMax": "The lowest value is above the highest",
+    "thermalComfortOff": "Thermal comfort mode is disabled in OTGW",
+    "externalTempOn": "MQTT/REST indoor temp source is enabled in OTGW",
+    "bleRoomTemp": "A BLE sensor supplies the room temperature in OTGW",
+    "multiAreaOn": "Multi-area mode is enabled in OTGW",
+    "satDhwOn": "Standalone DHW control is enabled in OTGW"
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",
