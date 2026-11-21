@@ -92,8 +92,6 @@ const map = {
   '/BurnerOperationHours': (val) => ['meter_burner_hours', Number(val)], // 2822
   '/DHWBurnerOperationHours': (val) => ['meter_burner_dhwhours', Number(val)], // 347
 
-  '/fault': (val) => ['alarm_fault', val !== 'OFF'], // OFF
-  '/fault_indication': (val) => ['alarm_fault', val !== 'OFF'], // fw 2.x with legacy OT topics off
   '/sat/enabled': (val) => ['heating_control', val === 'true' ? 'sat' : 'thermostat'], // true / false
   '/sat/mode': (val) => ['sat_mode', val], // off / continuous / pwm: the burner control SAT actually runs
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
@@ -277,6 +275,14 @@ class MyDevice extends Device {
       this.outsideSeed = null;
     }
     this.updateOutsideTemp();
+    this.updateFault();
+  }
+
+  // boiler fault, or a water pressure problem seen by SAT (it only checks the pressure while it runs)
+  updateFault() {
+    const pressure = this.satRuns() && this.pressureProblem;
+    if (this.boilerFault === undefined && !pressure) return;
+    this.setCapability('alarm_fault', !!this.boilerFault || pressure);
   }
 
   // a low return temperature while heating lets the boiler condense: averaged over burn time only
@@ -636,6 +642,8 @@ class MyDevice extends Device {
     this.linkLost = false;
     this.satEnabled = false;
     this.satActive = false;
+    this.boilerFault = undefined;
+    this.pressureProblem = false;
     this.satOutside = undefined;
     this.boilerOutside = null;
     // the shown value stays until a source reports, for at most 1 h (sat/outside_temp is not retained)
@@ -653,6 +661,16 @@ class MyDevice extends Device {
         }
         if (short === '/sat/sensor_max_age') {
           this.satSensorMaxAge = Number(message.toString());
+          return;
+        }
+        if (short === '/fault' || short === '/fault_indication') { // fw 2.x with legacy OT topics off: fault_indication
+          this.boilerFault = message.toString() !== 'OFF';
+          this.updateFault();
+          return;
+        }
+        if (short === '/sat/pressure_health') { // ON: pressure too low, too high or dropping fast
+          this.pressureProblem = message.toString() === 'ON';
+          this.updateFault();
           return;
         }
         if (short === '/sat/window_detection_enable') {
