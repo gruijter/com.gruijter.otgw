@@ -30,7 +30,8 @@
     "gatewayOffline": "OTGW er frakoblet",
     "boilerSetpoint": "Kjelens styringssettpunkt kan ikke stilles inn",
     "satDisabled": "SAT er ikke slått på i enhetsinnstillingene",
-    "thermostatInControl": "Varmestyring er satt til Termostat"
+    "thermostatInControl": "Varmestyring er satt til Termostat",
+    "satNeedsV2": "SAT krever OTGW-fastvare 2 eller nyere"
   },
   "status": {
     "brokerOffline": "MQTT-broker er frakoblet",

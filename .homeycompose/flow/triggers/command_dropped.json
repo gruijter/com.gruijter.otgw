@@ -1,0 +1,47 @@
+{
+  "id": "command_dropped",
+  "title": {
+    "en": "A command was not carried out",
+    "nl": "Een commando is niet uitgevoerd",
+    "da": "En kommando blev ikke udført",
+    "de": "Ein Befehl wurde nicht ausgeführt",
+    "es": "No se ejecutó un comando",
+    "fr": "Une commande n'a pas été exécutée",
+    "it": "Un comando non è stato eseguito",
+    "no": "En kommando ble ikke utført",
+    "sv": "Ett kommando utfördes inte",
+    "pl": "Polecenie nie zostało wykonane",
+    "ru": "Команда не выполнена",
+    "ko": "명령이 실행되지 않음",
+    "ar": "لم يتم تنفيذ أمر"
+  },
+  "tokens": [
+    {
+      "name": "command",
+      "type": "string",
+      "title": {
+        "en": "Command",
+        "nl": "Commando",
+        "da": "Kommando",
+        "de": "Befehl",
+        "es": "Comando",
+        "fr": "Commande",
+        "it": "Comando",
+        "no": "Kommando",
+        "sv": "Kommando",
+        "pl": "Polecenie",
+        "ru": "Команда",
+        "ko": "명령",
+        "ar": "أمر"
+      },
+      "example": "TT=21"
+    }
+  ],
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw"
+    }
+  ]
+}

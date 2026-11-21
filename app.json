@@ -301,6 +301,56 @@
       },
       {
         "title": {
+          "en": "SAT problem cleared",
+          "nl": "SAT probleem opgelost",
+          "da": "SAT-problem løst",
+          "de": "SAT-Problem behoben",
+          "es": "Problema de SAT resuelto",
+          "fr": "Problème SAT résolu",
+          "it": "Problema SAT risolto",
+          "no": "SAT-problem løst",
+          "sv": "SAT-problem löst",
+          "pl": "Problem SAT rozwiązany",
+          "ru": "Проблема SAT устранена",
+          "ko": "SAT 문제 해결",
+          "ar": "تم حل مشكلة SAT"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw&capabilities=alarm_problem.sat"
+          }
+        ],
+        "id": "alarm_problem.sat_false"
+      },
+      {
+        "title": {
+          "en": "A SAT problem occurred",
+          "nl": "Er is een SAT probleem",
+          "da": "Der opstod et SAT-problem",
+          "de": "Ein SAT-Problem ist aufgetreten",
+          "es": "Se produjo un problema de SAT",
+          "fr": "Un problème SAT est survenu",
+          "it": "Si è verificato un problema SAT",
+          "no": "Det oppstod et SAT-problem",
+          "sv": "Ett SAT-problem uppstod",
+          "pl": "Wystąpił problem SAT",
+          "ru": "Возникла проблема SAT",
+          "ko": "SAT 문제 발생",
+          "ar": "حدثت مشكلة في SAT"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw&capabilities=alarm_problem.sat"
+          }
+        ],
+        "id": "alarm_problem.sat_true"
+      },
+      {
+        "title": {
           "en": "SAT safety trip cleared",
           "nl": "SAT veiligheidsstop opgeheven",
           "da": "SAT sikkerhedsstop ophævet",
@@ -400,6 +450,53 @@
           }
         ],
         "id": "ch_onoff_true"
+      },
+      {
+        "id": "command_dropped",
+        "title": {
+          "en": "A command was not carried out",
+          "nl": "Een commando is niet uitgevoerd",
+          "da": "En kommando blev ikke udført",
+          "de": "Ein Befehl wurde nicht ausgeführt",
+          "es": "No se ejecutó un comando",
+          "fr": "Une commande n'a pas été exécutée",
+          "it": "Un comando non è stato eseguito",
+          "no": "En kommando ble ikke utført",
+          "sv": "Ett kommando utfördes inte",
+          "pl": "Polecenie nie zostało wykonane",
+          "ru": "Команда не выполнена",
+          "ko": "명령이 실행되지 않음",
+          "ar": "لم يتم تنفيذ أمر"
+        },
+        "tokens": [
+          {
+            "name": "command",
+            "type": "string",
+            "title": {
+              "en": "Command",
+              "nl": "Commando",
+              "da": "Kommando",
+              "de": "Befehl",
+              "es": "Comando",
+              "fr": "Commande",
+              "it": "Comando",
+              "no": "Kommando",
+              "sv": "Kommando",
+              "pl": "Polecenie",
+              "ru": "Команда",
+              "ko": "명령",
+              "ar": "أمر"
+            },
+            "example": "TT=21"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=otgw"
+          }
+        ]
       },
       {
         "title": {
@@ -1920,6 +2017,53 @@
           },
           "uiComponent": "sensor",
           "insights": true
+        },
+        "alarm_problem.sat": {
+          "title": {
+            "en": "SAT problem",
+            "nl": "SAT probleem",
+            "da": "SAT-problem",
+            "de": "SAT-Problem",
+            "es": "Problema de SAT",
+            "fr": "Problème SAT",
+            "it": "Problema SAT",
+            "no": "SAT-problem",
+            "sv": "SAT-problem",
+            "pl": "Problem SAT",
+            "ru": "Проблема SAT",
+            "ko": "SAT 문제",
+            "ar": "مشكلة SAT"
+          },
+          "insightsTitleTrue": {
+            "en": "SAT problem",
+            "nl": "SAT probleem",
+            "da": "SAT-problem",
+            "de": "SAT-Problem",
+            "es": "Problema de SAT",
+            "fr": "Problème SAT",
+            "it": "Problema SAT",
+            "no": "SAT-problem",
+            "sv": "SAT-problem",
+            "pl": "Problem SAT",
+            "ru": "Проблема SAT",
+            "ko": "SAT 문제",
+            "ar": "مشكلة SAT"
+          },
+          "insightsTitleFalse": {
+            "en": "SAT OK",
+            "nl": "SAT OK",
+            "da": "SAT OK",
+            "de": "SAT OK",
+            "es": "SAT OK",
+            "fr": "SAT OK",
+            "it": "SAT OK",
+            "no": "SAT OK",
+            "sv": "SAT OK",
+            "pl": "SAT OK",
+            "ru": "SAT OK",
+            "ko": "SAT 정상",
+            "ar": "SAT سليم"
+          }
         }
       },
       "platforms": [
@@ -3492,152 +3636,6 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "./assets/sat.svg"
-    },
-    "sat_control_mode": {
-      "type": "enum",
-      "title": {
-        "en": "SAT control mode",
-        "nl": "SAT regelmodus",
-        "da": "SAT reguleringstilstand",
-        "de": "SAT-Regelmodus",
-        "es": "Modo de control SAT",
-        "fr": "Mode de régulation SAT",
-        "it": "Modalità di controllo SAT",
-        "no": "SAT reguleringsmodus",
-        "sv": "SAT reglerläge",
-        "pl": "Tryb sterowania SAT",
-        "ru": "Режим управления SAT",
-        "ko": "SAT 제어 모드",
-        "ar": "وضع تحكم SAT"
-      },
-      "values": [
-        {
-          "id": "auto",
-          "title": {
-            "en": "Auto",
-            "nl": "Automatisch",
-            "da": "Auto",
-            "de": "Automatisch",
-            "es": "Automático",
-            "fr": "Automatique",
-            "it": "Automatico",
-            "no": "Auto",
-            "sv": "Auto",
-            "pl": "Automatyczny",
-            "ru": "Авто",
-            "ko": "자동",
-            "ar": "تلقائي"
-          }
-        },
-        {
-          "id": "continuous",
-          "title": {
-            "en": "Continuous",
-            "nl": "Continu",
-            "da": "Kontinuerlig",
-            "de": "Kontinuierlich",
-            "es": "Continuo",
-            "fr": "Continu",
-            "it": "Continuo",
-            "no": "Kontinuerlig",
-            "sv": "Kontinuerlig",
-            "pl": "Ciągły",
-            "ru": "Непрерывный",
-            "ko": "연속",
-            "ar": "مستمر"
-          }
-        },
-        {
-          "id": "pwm",
-          "title": {
-            "en": "PWM",
-            "nl": "PWM",
-            "da": "PWM",
-            "de": "PWM",
-            "es": "PWM",
-            "fr": "PWM",
-            "it": "PWM",
-            "no": "PWM",
-            "sv": "PWM",
-            "pl": "PWM",
-            "ru": "PWM",
-            "ko": "PWM",
-            "ar": "PWM"
-          }
-        }
-      ],
-      "getable": true,
-      "setable": true,
-      "uiComponent": "picker",
-      "icon": "./assets/sat_mode.svg"
-    },
-    "sat_onoff": {
-      "type": "boolean",
-      "title": {
-        "en": "SAT on/off",
-        "nl": "SAT aan/uit",
-        "da": "SAT til/fra",
-        "de": "SAT ein/aus",
-        "es": "SAT encendido/apagado",
-        "fr": "SAT marche/arrêt",
-        "it": "SAT acceso/spento",
-        "no": "SAT på/av",
-        "sv": "SAT på/av",
-        "pl": "SAT wł./wył.",
-        "ru": "SAT вкл/выкл",
-        "ko": "SAT 켜기/끄기",
-        "ar": "تشغيل/إيقاف SAT"
-      },
-      "desc": {
-        "en": "Switches SAT control on or off",
-        "nl": "Zet de SAT-regeling aan of uit",
-        "da": "Slår SAT-styringen til eller fra",
-        "de": "Schaltet die SAT-Regelung ein oder aus",
-        "es": "Enciende o apaga el control SAT",
-        "fr": "Active ou désactive la régulation SAT",
-        "it": "Accende o spegne il controllo SAT",
-        "no": "Slår SAT-styringen på eller av",
-        "sv": "Slår på eller av SAT-regleringen",
-        "pl": "Włącza lub wyłącza sterowanie SAT",
-        "ru": "Включает или выключает управление SAT",
-        "ko": "SAT 제어를 켜거나 끕니다",
-        "ar": "يشغّل أو يوقف تحكم SAT"
-      },
-      "insights": true,
-      "insightsTitleTrue": {
-        "en": "SAT on",
-        "nl": "SAT aan",
-        "da": "SAT til",
-        "de": "SAT ein",
-        "es": "SAT encendido",
-        "fr": "SAT activé",
-        "it": "SAT acceso",
-        "no": "SAT på",
-        "sv": "SAT på",
-        "pl": "SAT włączony",
-        "ru": "SAT включён",
-        "ko": "SAT 켜짐",
-        "ar": "SAT قيد التشغيل"
-      },
-      "insightsTitleFalse": {
-        "en": "SAT off",
-        "nl": "SAT uit",
-        "da": "SAT fra",
-        "de": "SAT aus",
-        "es": "SAT apagado",
-        "fr": "SAT désactivé",
-        "it": "SAT spento",
-        "no": "SAT av",
-        "sv": "SAT av",
-        "pl": "SAT wyłączony",
-        "ru": "SAT выключен",
-        "ko": "SAT 꺼짐",
-        "ar": "SAT متوقف"
-      },
-      "getable": true,
-      "setable": true,
-      "uiComponent": "toggle",
-      "icon": "./assets/sat_onoff.svg"
     },
     "sat_preset": {
       "type": "enum",

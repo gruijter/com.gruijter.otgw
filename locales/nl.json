@@ -30,7 +30,8 @@
     "gatewayOffline": "OTGW is offline",
     "boilerSetpoint": "Het regelsetpoint van de ketel kan niet worden ingesteld",
     "satDisabled": "SAT staat niet aan in de apparaatinstellingen",
-    "thermostatInControl": "Verwarmingsregeling staat op Thermostaat"
+    "thermostatInControl": "Verwarmingsregeling staat op Thermostaat",
+    "satNeedsV2": "SAT vereist OTGW-firmware 2 of hoger"
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",

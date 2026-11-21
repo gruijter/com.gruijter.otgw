@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "SAT problem cleared",
+    "nl": "SAT probleem opgelost",
+    "da": "SAT-problem løst",
+    "de": "SAT-Problem behoben",
+    "es": "Problema de SAT resuelto",
+    "fr": "Problème SAT résolu",
+    "it": "Problema SAT risolto",
+    "no": "SAT-problem løst",
+    "sv": "SAT-problem löst",
+    "pl": "Problem SAT rozwiązany",
+    "ru": "Проблема SAT устранена",
+    "ko": "SAT 문제 해결",
+    "ar": "تم حل مشكلة SAT"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=alarm_problem.sat"
+    }
+  ]
+}

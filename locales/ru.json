@@ -30,7 +30,8 @@
     "gatewayOffline": "OTGW не в сети",
     "boilerSetpoint": "Невозможно задать уставку управления котлом",
     "satDisabled": "SAT не включён в настройках устройства",
-    "thermostatInControl": "Управление отоплением установлено на «Термостат»"
+    "thermostatInControl": "Управление отоплением установлено на «Термостат»",
+    "satNeedsV2": "Для SAT требуется прошивка OTGW 2 или новее"
   },
   "status": {
     "brokerOffline": "MQTT-брокер не в сети",

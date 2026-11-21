@@ -243,6 +243,53 @@
       },
       "uiComponent": "sensor",
       "insights": true
+    },
+    "alarm_problem.sat": {
+      "title": {
+        "en": "SAT problem",
+        "nl": "SAT probleem",
+        "da": "SAT-problem",
+        "de": "SAT-Problem",
+        "es": "Problema de SAT",
+        "fr": "Problème SAT",
+        "it": "Problema SAT",
+        "no": "SAT-problem",
+        "sv": "SAT-problem",
+        "pl": "Problem SAT",
+        "ru": "Проблема SAT",
+        "ko": "SAT 문제",
+        "ar": "مشكلة SAT"
+      },
+      "insightsTitleTrue": {
+        "en": "SAT problem",
+        "nl": "SAT probleem",
+        "da": "SAT-problem",
+        "de": "SAT-Problem",
+        "es": "Problema de SAT",
+        "fr": "Problème SAT",
+        "it": "Problema SAT",
+        "no": "SAT-problem",
+        "sv": "SAT-problem",
+        "pl": "Problem SAT",
+        "ru": "Проблема SAT",
+        "ko": "SAT 문제",
+        "ar": "مشكلة SAT"
+      },
+      "insightsTitleFalse": {
+        "en": "SAT OK",
+        "nl": "SAT OK",
+        "da": "SAT OK",
+        "de": "SAT OK",
+        "es": "SAT OK",
+        "fr": "SAT OK",
+        "it": "SAT OK",
+        "no": "SAT OK",
+        "sv": "SAT OK",
+        "pl": "SAT OK",
+        "ru": "SAT OK",
+        "ko": "SAT 정상",
+        "ar": "SAT سليم"
+      }
     }
   },
   "platforms": [

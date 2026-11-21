@@ -30,7 +30,8 @@
     "gatewayOffline": "OTGW er offline",
     "boilerSetpoint": "Kedlens styringssetpunkt kan ikke indstilles",
     "satDisabled": "SAT er ikke slået til i enhedsindstillingerne",
-    "thermostatInControl": "Varmestyring er indstillet til Termostat"
+    "thermostatInControl": "Varmestyring er indstillet til Termostat",
+    "satNeedsV2": "SAT kræver OTGW-firmware 2 eller nyere"
   },
   "status": {
     "brokerOffline": "MQTT-broker er offline",

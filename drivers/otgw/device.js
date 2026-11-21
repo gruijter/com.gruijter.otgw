@@ -22,6 +22,8 @@ along with com.gruijter.otgw.  If not, see <http://www.gnu.org/licenses/>.
 const { Device } = require('homey');
 const DeviceMigrator = require('../../lib/DeviceMigrator');
 
+const major = (version) => parseInt(version, 10);
+
 // map a topic and its value to a capability or setting
 const map = {
   '/Tboiler': (val) => ['measure_temperature.boiler', Number(val)], // 36.68
@@ -32,6 +34,7 @@ const map = {
   '/TdhwSet': (val) => ['target_temperature.dhw', Number(val)], // 57
 
   '/Tr': (val) => ['measure_temperature', Number(val)], // 19.4
+  '/sat/climate_current': (val) => ['measure_temperature', Number(val)], // fw 2.x: SAT's room temp while SAT is on, else Tr
   '/TrSet': (val) => ['target_temperature', Number(val)], // 20
 
   '/Tret': (val) => ['measure_temperature.return', Number(val)], // 30.41
@@ -59,6 +62,8 @@ const map = {
   '/sat/safety_tripped': (val) => ['alarm_sat_tripped', val === 'true'], // true / false
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
+  '/sat/ot_link_lost': (val) => ['alarm_problem.sat', val === 'true'], // no boiler reply for 30 s
+  '/sat/sh_rejected': (val) => ['alarm_problem.sat', val === 'true'], // boiler refused SAT's max flow setpoint (SH=)
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
   // device settings
@@ -96,7 +101,7 @@ class MyDevice extends Device {
       const correctCaps = [...this.driver.ds.deviceCapabilities];
       if (this.settings.dhw_block_control) correctCaps.push('dhw_block_onoff');
       if (this.settings.sat_control) {
-        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'alarm_sat_tripped');
+        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'alarm_sat_tripped', 'alarm_problem.sat');
       }
       const rebuilt = await DeviceMigrator.migrateCapabilities(this, correctCaps);
 
@@ -120,6 +125,8 @@ class MyDevice extends Device {
 
   async onSettings({ newSettings, changedKeys }) {
     this.log('Settings changed', changedKeys, this.driver.redact(newSettings));
+    if (changedKeys.includes('sat_control') && newSettings.sat_control
+      && !(major(newSettings.firmware_otgw) >= 2)) throw Error(this.homey.__('errors.satNeedsV2'));
     const mqttKeys = ['host', 'port', 'tls', 'username', 'password'];
     if (mqttKeys.some((key) => changedKeys.includes(key))) {
       try {
@@ -274,11 +281,17 @@ class MyDevice extends Device {
     this.setHeatingControl('thermostat', 'safety trip').catch((error) => this.error(error));
   }
 
-  // once per change of the gateway firmware from below 2 (or unknown) to 2 or higher, e.g. after pairing
+  // SAT is switched on once when the firmware goes to 2 or higher (e.g. after pairing), and off below 2
   async onFirmwareVersion(version) {
-    const major = (v) => parseInt(v, 10);
     const settings = this.getSettings();
-    if (major(settings.firmware_otgw) >= 2 || !(major(version) >= 2) || settings.sat_control) {
+    const v2 = major(version) >= 2;
+    if (!v2 && settings.sat_control) {
+      this.log(`firmware ${version} has no SAT: disabling the SAT setting`);
+      await this.setSettings({ firmware_otgw: version, sat_control: false });
+      await this.restartDevice(1000);
+      return;
+    }
+    if (major(settings.firmware_otgw) >= 2 || !v2 || settings.sat_control) {
       this.setSetting('firmware_otgw', version);
       return;
     }
@@ -335,9 +348,25 @@ class MyDevice extends Device {
     return true;
   }
 
+  // alarm_problem.sat is on while any of its SAT topics reports a problem
+  setSatProblem(topic, problem) {
+    this.satProblems[topic] = problem;
+    this.setCapability('alarm_problem.sat', Object.values(this.satProblems).some((p) => p));
+  }
+
+  // fw 1.7.10+ and 2.x publish a command the gateway gave up on or the PIC refused, e.g. 'TT=21' or 'ZZ=1 (NG)'
+  onCommandDropped(command) {
+    this.error(`Command not carried out: ${command}`);
+    this.homey.flow.getDeviceTriggerCard('command_dropped')
+      .trigger(this, { command })
+      .catch((error) => this.error(error));
+  }
+
   async connectOTGW() {
     if (!this.settings.host) throw Error(this.homey.__('errors.noHost'));
     await this.endClient();
+    this.climateCurrent = false;
+    this.satProblems = {};
 
     const handleMessage = (topic, message) => {
       try {
@@ -349,6 +378,12 @@ class MyDevice extends Device {
           this.satExternalTemp = message.toString() === 'true';
           return;
         }
+        if (short === '/otgw-firmware/command_dropped') {
+          this.onCommandDropped(message.toString());
+          return;
+        }
+        if (short === '/sat/climate_current') this.climateCurrent = true;
+        if (short === '/Tr' && this.climateCurrent) return;
         const mapFunc = map[short];
         if (!mapFunc) return;
         // target_temperature follows SAT or the thermostat, never both
@@ -356,6 +391,10 @@ class MyDevice extends Device {
         const capVal = mapFunc(message.toString());
         if (capVal[0] === 'heating_control' && this.hasCapability('heating_control')) this.heatingControlSwitched(capVal[1]);
         if (capVal[0] === 'alarm_sat_tripped' && capVal[1]) this.onSatTripped();
+        if (capVal[0] === 'alarm_problem.sat') {
+          this.setSatProblem(short, capVal[1]);
+          return;
+        }
         if (capVal[0] === 'firmware_otgw') {
           this.onFirmwareVersion(capVal[1]).catch((error) => this.error(error));
           return;

@@ -1,0 +1,24 @@
+{
+  "title": {
+    "en": "A SAT problem occurred",
+    "nl": "Er is een SAT probleem",
+    "da": "Der opstod et SAT-problem",
+    "de": "Ein SAT-Problem ist aufgetreten",
+    "es": "Se produjo un problema de SAT",
+    "fr": "Un problème SAT est survenu",
+    "it": "Si è verificato un problema SAT",
+    "no": "Det oppstod et SAT-problem",
+    "sv": "Ett SAT-problem uppstod",
+    "pl": "Wystąpił problem SAT",
+    "ru": "Возникла проблема SAT",
+    "ko": "SAT 문제 발생",
+    "ar": "حدثت مشكلة في SAT"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=alarm_problem.sat"
+    }
+  ]
+}
