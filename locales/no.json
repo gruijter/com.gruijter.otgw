@@ -132,5 +132,13 @@
   },
   "warning": {
     "commandDropped": "Kommando ikke utført: __command__"
+  },
+  "room": {
+    "apiNotReady": "Homey starter fortsatt. Prøv igjen om et minutt.",
+    "noSatGateway": "Legg først til en OTGW og slå på SAT.",
+    "roomsFull": "Hver OTGW kan ha opptil __max__ rom.",
+    "gatewayMissing": "OTGW ikke funnet",
+    "linkMissing": "Termostat eller ventil ikke tilgjengelig",
+    "notUsed": "SAT bruker ikke dette rommet nå."
   }
 }

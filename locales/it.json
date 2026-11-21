@@ -132,5 +132,13 @@
   },
   "warning": {
     "commandDropped": "Comando non eseguito: __command__"
+  },
+  "room": {
+    "apiNotReady": "Homey si sta ancora avviando. Riprova tra un minuto.",
+    "noSatGateway": "Aggiungi prima un OTGW e attiva SAT.",
+    "roomsFull": "Ogni OTGW può avere fino a __max__ stanze.",
+    "gatewayMissing": "OTGW non trovato",
+    "linkMissing": "Termostato o valvola non disponibile",
+    "notUsed": "SAT non usa questa stanza al momento."
   }
 }

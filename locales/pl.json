@@ -132,5 +132,13 @@
   },
   "warning": {
     "commandDropped": "Polecenie niewykonane: __command__"
+  },
+  "room": {
+    "apiNotReady": "Homey wciąż się uruchamia. Spróbuj ponownie za minutę.",
+    "noSatGateway": "Najpierw dodaj OTGW i włącz SAT.",
+    "roomsFull": "Każdy OTGW może mieć maksymalnie __max__ pokoje.",
+    "gatewayMissing": "Nie znaleziono OTGW",
+    "linkMissing": "Termostat lub zawór niedostępny",
+    "notUsed": "SAT obecnie nie używa tego pokoju."
   }
 }

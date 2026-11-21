@@ -558,6 +558,30 @@ class MyDevice extends Device {
     return true;
   }
 
+  // the Room devices (SAT zones) of this gateway
+  rooms(exceptId) {
+    try {
+      return this.homey.drivers.getDriver('room').getDevices()
+        .filter((room) => room.getStoreValue('gateway') === this.getData().id && room.getData().id !== exceptId);
+    } catch {
+      return [];
+    }
+  }
+
+  // SAT only runs zones 1 to zone_count (fw 2.0.0 satZonePidAdvanceAll). The count is not published back, so it is sent on every connect.
+  updateZoneCount(exceptId) {
+    const zones = this.rooms(exceptId).map((room) => room.getStoreValue('zone'));
+    if (!zones.length || !this.settings.sat_control || !this.client || !this.client.connected) return;
+    const count = Math.max(...zones);
+    if (count === this.zoneCount) return;
+    this.publishSet('sat/zone_count', String(count))
+      .then(() => {
+        this.zoneCount = count;
+        this.log(`SAT zone count set to ${count}`);
+      })
+      .catch((error) => this.error(error));
+  }
+
   // the boiler answered Unknown-DataId to a write of this MsgID (lib/Support.js)
   checkBoilerWrite(msgId) {
     if (this.support.boilerWrite(msgId) === Support.NO) throw Error(this.homey.__('errors.boilerNotSupported'));
@@ -662,6 +686,8 @@ class MyDevice extends Device {
     this.satEcho = {};
     this.satOutside = undefined;
     this.boilerOutside = null;
+    this.zoneActive = {};
+    this.zoneCount = undefined;
     // the shown value stays until a source reports, for at most 1 h (sat/outside_temp is not retained)
     this.outsideSeed = { value: this.getCapabilityValue('measure_temperature.outside'), at: Date.now() };
 
@@ -692,6 +718,12 @@ class MyDevice extends Device {
         }
         if (short === '/sat/window_detection_enable') {
           this.satWindowDetection = message.toString() === 'true';
+          return;
+        }
+        const zone = short.match(/^\/sat\/zone\/(\d)\/active$/);
+        if (zone) {
+          this.zoneActive[zone[1]] = message.toString() === 'true';
+          this.rooms().forEach((room) => room.updateState());
           return;
         }
         if (short === '/sat/pv_boost_enabled') {
@@ -768,6 +800,8 @@ class MyDevice extends Device {
       try {
         this.log(`Subscribing to ${this.gwValueTopic}/#`);
         await this.client.subscribeAsync([`${this.gwValueTopic}/#`]);
+        this.zoneCount = undefined;
+        this.updateZoneCount();
         if (!this.initializing) await this.markAvailable();
         this.log('mqtt subscriptions ok');
       } catch (error) {

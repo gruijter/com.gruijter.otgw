@@ -1,0 +1,55 @@
+{
+  "name": {
+    "en": "Extra room",
+    "nl": "Extra kamer",
+    "da": "Ekstra rum",
+    "de": "Zusätzlicher Raum",
+    "es": "Habitación extra",
+    "fr": "Pièce supplémentaire",
+    "it": "Stanza extra",
+    "no": "Ekstra rom",
+    "sv": "Extra rum",
+    "pl": "Dodatkowy pokój",
+    "ru": "Доп. комната",
+    "ko": "추가 방",
+    "ar": "غرفة إضافية"
+  },
+  "class": "thermostat",
+  "capabilities": [
+    "measure_temperature",
+    "target_temperature"
+  ],
+  "capabilitiesOptions": {
+    "target_temperature": {
+      "min": 5,
+      "max": 30,
+      "step": 0.5
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.jpg",
+    "large": "{{driverAssetsPath}}/images/large.jpg"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "options": {
+        "singular": true
+      },
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

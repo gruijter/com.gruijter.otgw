@@ -134,7 +134,7 @@ class MyDriver extends Driver {
       };
       return {
         device: {
-          name: `OTGW ${gateway.uid}`,
+          name: this.manifest.name[this.homey.i18n.getLanguage()] || this.manifest.name.en, // the driver name: Boiler, Ketel, ...
           data: { id: gateway.uid },
           capabilities: capabilitiesFor(settings),
           settings: { ...settings, ...SettingsView.texts(this.homey, settings, support) },

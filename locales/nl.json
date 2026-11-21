@@ -132,5 +132,13 @@
   },
   "warning": {
     "commandDropped": "Opdracht niet uitgevoerd: __command__"
+  },
+  "room": {
+    "apiNotReady": "Homey is nog aan het opstarten. Probeer het over een minuut opnieuw.",
+    "noSatGateway": "Voeg eerst een OTGW toe en zet SAT aan.",
+    "roomsFull": "Elke OTGW kan maximaal __max__ kamers hebben.",
+    "gatewayMissing": "OTGW niet gevonden",
+    "linkMissing": "Thermostaat of radiatorkraan niet beschikbaar",
+    "notUsed": "SAT gebruikt deze kamer nu niet."
   }
 }

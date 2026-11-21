@@ -1,18 +1,18 @@
 {
   "name": {
-    "en": "OTGW",
-    "nl": "OTGW",
-    "de": "OTGW",
-    "fr": "OTGW",
-    "es": "OTGW",
-    "it": "OTGW",
-    "da": "OTGW",
-    "sv": "OTGW",
-    "no": "OTGW",
-    "pl": "OTGW",
-    "ru": "OTGW",
-    "ar": "OTGW",
-    "ko": "OTGW"
+    "en": "Boiler",
+    "nl": "Ketel",
+    "de": "Heizkessel",
+    "fr": "Chaudière",
+    "es": "Caldera",
+    "it": "Caldaia",
+    "da": "Kedel",
+    "sv": "Panna",
+    "no": "Kjele",
+    "pl": "Kocioł",
+    "ru": "Котёл",
+    "ar": "الغلاية",
+    "ko": "보일러"
   },
   "class": "other",
   "capabilities": [
