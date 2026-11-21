@@ -28,10 +28,10 @@
     "outOfRange": "Værdien er uden for min/maks-indstillingerne",
     "notConnected": "MQTT er ikke forbundet",
     "gatewayOffline": "OTGW er offline",
-    "boilerSetpoint": "Kedlens styringssetpunkt kan ikke indstilles",
     "satDisabled": "SAT er ikke slået til i enhedsindstillingerne",
     "thermostatInControl": "Varmestyring er indstillet til Termostat",
-    "satNeedsV2": "SAT kræver OTGW-firmware 2 eller nyere"
+    "satNeedsV2": "SAT kræver OTGW-firmware 2 eller nyere",
+    "boilerNotSupported": "Din kedel understøtter ikke dette"
   },
   "status": {
     "brokerOffline": "MQTT-broker er offline",

@@ -96,8 +96,7 @@ class MyDriver extends Driver {
           ...settings,
           uid,
           topic: valueTopic + uid,
-          // without a retained version the device enables SAT on the first version it receives
-          ...(version && { firmware_otgw: version, sat_control: parseInt(version, 10) >= 2 }),
+          ...(version && { firmware_otgw: version }),
         },
       }));
     });

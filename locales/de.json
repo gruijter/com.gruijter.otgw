@@ -28,10 +28,10 @@
     "outOfRange": "Wert liegt außerhalb der Min/Max-Einstellungen",
     "notConnected": "MQTT ist nicht verbunden",
     "gatewayOffline": "OTGW ist offline",
-    "boilerSetpoint": "Der Regelsollwert des Kessels kann nicht eingestellt werden",
     "satDisabled": "SAT ist in den Geräteeinstellungen nicht aktiviert",
     "thermostatInControl": "Heizungsregelung steht auf Thermostat",
-    "satNeedsV2": "SAT erfordert OTGW-Firmware 2 oder höher"
+    "satNeedsV2": "SAT erfordert OTGW-Firmware 2 oder höher",
+    "boilerNotSupported": "Dein Kessel unterstützt das nicht"
   },
   "status": {
     "brokerOffline": "MQTT-Broker ist offline",

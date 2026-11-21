@@ -28,10 +28,10 @@
     "outOfRange": "Il valore è fuori dalle impostazioni min/max",
     "notConnected": "MQTT non è connesso",
     "gatewayOffline": "OTGW è offline",
-    "boilerSetpoint": "Il setpoint di controllo della caldaia non può essere impostato",
     "satDisabled": "SAT non è attivato nelle impostazioni del dispositivo",
     "thermostatInControl": "Il controllo riscaldamento è impostato su Termostato",
-    "satNeedsV2": "SAT richiede il firmware OTGW 2 o superiore"
+    "satNeedsV2": "SAT richiede il firmware OTGW 2 o superiore",
+    "boilerNotSupported": "La tua caldaia non supporta questa funzione"
   },
   "status": {
     "brokerOffline": "Il broker MQTT è offline",

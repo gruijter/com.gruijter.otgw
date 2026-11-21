@@ -28,10 +28,10 @@
     "outOfRange": "Значение выходит за пределы настроек мин./макс.",
     "notConnected": "MQTT не подключён",
     "gatewayOffline": "OTGW не в сети",
-    "boilerSetpoint": "Невозможно задать уставку управления котлом",
     "satDisabled": "SAT не включён в настройках устройства",
     "thermostatInControl": "Управление отоплением установлено на «Термостат»",
-    "satNeedsV2": "Для SAT требуется прошивка OTGW 2 или новее"
+    "satNeedsV2": "Для SAT требуется прошивка OTGW 2 или новее",
+    "boilerNotSupported": "Ваш котёл это не поддерживает"
   },
   "status": {
     "brokerOffline": "MQTT-брокер не в сети",

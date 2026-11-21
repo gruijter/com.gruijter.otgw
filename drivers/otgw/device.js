@@ -65,6 +65,8 @@ const map = {
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/sat/ot_link_lost': (val) => ['alarm_problem.sat', val === 'true'], // no boiler reply for 30 s
   '/sat/sh_rejected': (val) => ['alarm_problem.sat', val === 'true'], // boiler refused SAT's max flow setpoint (SH=)
+  '/sat/room_temp_lost': (val) => ['alarm_problem.sat', val === 'true'], // SAT waits for a room temperature
+  '/sat/outside_temp_missing': (val) => ['alarm_problem.sat', val === 'true'], // no outdoor temp for 1 h: thermostat controls
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
   // device settings
@@ -229,9 +231,6 @@ class MyDevice extends Device {
   }
 
   async setTargetTempRoom(temp, source) {
-    if (!this.settings.room_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
-    if (temp > this.settings.room_target_temp_max
-      || temp < this.settings.room_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
     if (this.satInControl()) {
       // SAT accepts 5-30 °C and ignores the thermostat setpoint (fw 2.0.0 satHandleTargetTemp)
       if (temp > 30 || temp < 5) throw Error(this.homey.__('errors.outOfRange'));
@@ -239,6 +238,9 @@ class MyDevice extends Device {
       this.log(`SAT Target Temperature set by ${source} to ${temp}`);
       return true;
     }
+    if (!this.settings.room_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
+    if (temp > this.settings.room_target_temp_max
+      || temp < this.settings.room_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
     await this.publishCommand(`TT=${temp}`);
     this.log(`Room Target Temperature set by ${source} to ${temp}`);
     return true;
@@ -324,23 +326,15 @@ class MyDevice extends Device {
     this.setHeatingControl('thermostat', 'safety trip').catch((error) => this.error(error));
   }
 
-  // SAT is switched on once when the firmware goes to 2 or higher (e.g. after pairing), and off below 2
+  // the SAT setting is opt-in, and switched off when the firmware goes below 2
   async onFirmwareVersion(version) {
-    const settings = this.getSettings();
-    const v2 = major(version) >= 2;
-    if (!v2 && settings.sat_control) {
+    if (!(major(version) >= 2) && this.getSettings().sat_control) {
       this.log(`firmware ${version} has no SAT: disabling the SAT setting`);
       await this.setSettings({ firmware_otgw: version, sat_control: false });
       await this.restartDevice(1000);
       return;
     }
-    if (major(settings.firmware_otgw) >= 2 || !v2 || settings.sat_control) {
-      this.setSetting('firmware_otgw', version);
-      return;
-    }
-    this.log(`firmware ${version} supports SAT: enabling the SAT setting`);
-    await this.setSettings({ firmware_otgw: version, sat_control: true });
-    await this.restartDevice(1000);
+    this.setSetting('firmware_otgw', version);
   }
 
   // a value set from the device UI is stored before the gateway confirms it, so both paths call this
@@ -360,15 +354,21 @@ class MyDevice extends Device {
     return true;
   }
 
-  async setTargetTempBoiler(temp, source) {
-    this.error('Trying to set the TargetTempBoiler');
-    throw Error(this.homey.__('errors.boilerSetpoint'));
+  // the boiler answered Unknown-DataId to this message, e.g. '57W' for a MaxTSet write (fw 1.7.10+ and 2.x)
+  checkBoilerSupport(msgId) {
+    if (this.boilerUnsupported.has(msgId)) throw Error(this.homey.__('errors.boilerNotSupported'));
   }
 
   async setMaxTargetTempBoiler(temp, source) {
     if (!this.settings.boiler_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
+    this.checkBoilerSupport('57W');
     if (temp > this.settings.boiler_target_temp_max
       || temp < this.settings.boiler_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
+    if (this.settings.sat_control) {
+      // SAT sends its own max as SH= and caps it at 80 °C (fw 2.0.0 satMaxTSetSendStep), so it gets the same value
+      if (this.satInControl() && temp > 80) throw Error(this.homey.__('errors.outOfRange'));
+      await this.publishSet('sat/max_setpoint', String(Math.min(temp, 80)));
+    }
     await this.publishCommand(`SH=${temp}`);
     this.log(`Boiler Target Temperature set by ${source} to ${temp}`);
     return true;
@@ -376,6 +376,7 @@ class MyDevice extends Device {
 
   async setTargetTempDhw(temp, source) {
     if (!this.settings.dhw_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
+    this.checkBoilerSupport('56W');
     if (temp > this.settings.dhw_target_temp_max
       || temp < this.settings.dhw_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
     await this.publishCommand(`SW=${temp}`);
@@ -410,6 +411,7 @@ class MyDevice extends Device {
     await this.endClient();
     this.climateCurrent = false;
     this.satProblems = {};
+    this.boilerUnsupported = new Set();
 
     const handleMessage = (topic, message) => {
       try {
@@ -427,6 +429,10 @@ class MyDevice extends Device {
         }
         if (short === '/sat/pv_boost_enabled') {
           this.satPvBoost = message.toString() === 'true';
+          return;
+        }
+        if (short === '/otgw-firmware/boiler/unsupported_msgids') {
+          this.boilerUnsupported = new Set(message.toString().split(',').map((id) => id.trim()).filter(Boolean));
           return;
         }
         if (short === '/otgw-firmware/command_dropped') {
@@ -508,7 +514,6 @@ class MyDevice extends Device {
 
     this.registerCapabilityListener('target_temperature', (temp) => this.setTargetTempRoom(temp, 'app'));
     this.registerCapabilityListener('target_temperature.dhw', (temp) => this.setTargetTempDhw(temp, 'app'));
-    this.registerCapabilityListener('target_temperature.boiler', (temp) => this.setTargetTempBoiler(temp, 'app'));
     this.registerCapabilityListener('target_temperature.boiler_max', (temp) => this.setMaxTargetTempBoiler(temp, 'app'));
     this.registerCapabilityListener('dhw_block_onoff', (onoff) => this.setDhwBlock(onoff, 'app'));
     this.registerCapabilityListener('heating_control', async (control) => {

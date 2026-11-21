@@ -28,10 +28,10 @@
     "outOfRange": "القيمة خارج إعدادات الحد الأدنى/الأقصى",
     "notConnected": "MQTT غير متصل",
     "gatewayOffline": "OTGW غير متصل",
-    "boilerSetpoint": "لا يمكن ضبط نقطة التحكم في الغلاية",
     "satDisabled": "SAT غير مفعّل في إعدادات الجهاز",
     "thermostatInControl": "التحكم في التدفئة مضبوط على منظم الحرارة",
-    "satNeedsV2": "يتطلب SAT برنامج OTGW الثابت 2 أو أحدث"
+    "satNeedsV2": "يتطلب SAT برنامج OTGW الثابت 2 أو أحدث",
+    "boilerNotSupported": "المرجل الخاص بك لا يدعم ذلك"
   },
   "status": {
     "brokerOffline": "وسيط MQTT غير متصل",

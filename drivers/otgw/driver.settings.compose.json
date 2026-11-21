@@ -271,19 +271,19 @@
           "ar": "فئة الترموستات"
         },
         "hint": {
-          "en": "When enabled the OTGW device will act as a thermostat in Homey.",
-          "nl": "Bij activering gedraagt het OTGW apparaat zich als thermostaat in Homey.",
-          "da": "Når aktiveret, vil OTGW-enheden fungere som en termostat i Homey.",
-          "de": "Wenn aktiviert, fungiert das OTGW-Gerät als Thermostat in Homey.",
-          "es": "Cuando está habilitado, el dispositivo OTGW actuará como un termostato en Homey.",
-          "fr": "Lorsque activé, l'appareil OTGW agira comme un thermostat dans Homey.",
-          "it": "Quando abilitato, il dispositivo OTGW funzionerà come un termostato in Homey.",
-          "no": "Når aktivert, vil OTGW-enheten fungere som en termostat i Homey.",
-          "sv": "När aktiverat kommer OTGW-enheten att fungera som en termostat i Homey.",
-          "pl": "Po włączeniu urządzenie OTGW będzie działać jako termostat w Homey.",
-          "ru": "Когда включено, устройство OTGW будет работать как термостат в Homey.",
-          "ko": "활성화되면 OTGW 장치가 Homey에서 온도 조절기로 작동합니다.",
-          "ar": "عند التفعيل، يعمل جهاز OTGW كترموستات في Homey."
+          "en": "When enabled the OTGW device will act as a thermostat in Homey. With SAT in control it sets the SAT target.",
+          "nl": "Bij activering gedraagt het OTGW apparaat zich als thermostaat in Homey. Als SAT regelt, stelt hij het SAT-doel in.",
+          "da": "Når aktiveret, vil OTGW-enheden fungere som en termostat i Homey. Når SAT styrer, indstiller den SAT-målet.",
+          "de": "Wenn aktiviert, fungiert das OTGW-Gerät als Thermostat in Homey. Wenn SAT regelt, stellt es das SAT-Ziel ein.",
+          "es": "Cuando está habilitado, el dispositivo OTGW actuará como un termostato en Homey. Cuando SAT controla, ajusta el objetivo de SAT.",
+          "fr": "Lorsque activé, l'appareil OTGW agira comme un thermostat dans Homey. Quand SAT régule, il règle la consigne SAT.",
+          "it": "Quando abilitato, il dispositivo OTGW funzionerà come un termostato in Homey. Quando SAT controlla, imposta l'obiettivo SAT.",
+          "no": "Når aktivert, vil OTGW-enheten fungere som en termostat i Homey. Når SAT styrer, stiller den inn SAT-målet.",
+          "sv": "När aktiverat kommer OTGW-enheten att fungera som en termostat i Homey. När SAT styr ställer den in SAT-målet.",
+          "pl": "Po włączeniu urządzenie OTGW będzie działać jako termostat w Homey. Gdy steruje SAT, ustawia cel SAT.",
+          "ru": "Когда включено, устройство OTGW будет работать как термостат в Homey. Когда управляет SAT, он задаёт цель SAT.",
+          "ko": "활성화되면 OTGW 장치가 Homey에서 온도 조절기로 작동합니다. SAT가 제어 중이면 SAT 목표를 설정합니다.",
+          "ar": "عند التفعيل، يعمل جهاز OTGW كترموستات في Homey. عندما يتحكم SAT، يضبط هدف SAT."
         },
         "value": false
       },

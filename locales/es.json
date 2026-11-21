@@ -28,10 +28,10 @@
     "outOfRange": "El valor está fuera de los ajustes mín./máx.",
     "notConnected": "MQTT no está conectado",
     "gatewayOffline": "OTGW está desconectado",
-    "boilerSetpoint": "No se puede ajustar la consigna de control de la caldera",
     "satDisabled": "SAT no está activado en los ajustes del dispositivo",
     "thermostatInControl": "El control de calefacción está en Termostato",
-    "satNeedsV2": "SAT requiere el firmware OTGW 2 o superior"
+    "satNeedsV2": "SAT requiere el firmware OTGW 2 o superior",
+    "boilerNotSupported": "Tu caldera no admite esto"
   },
   "status": {
     "brokerOffline": "El broker MQTT está desconectado",

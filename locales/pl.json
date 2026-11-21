@@ -28,10 +28,10 @@
     "outOfRange": "Wartość jest poza ustawieniami min/maks",
     "notConnected": "MQTT nie jest połączony",
     "gatewayOffline": "OTGW jest offline",
-    "boilerSetpoint": "Nie można ustawić wartości zadanej sterowania kotła",
     "satDisabled": "SAT nie jest włączony w ustawieniach urządzenia",
     "thermostatInControl": "Sterowanie ogrzewaniem ustawiono na Termostat",
-    "satNeedsV2": "SAT wymaga oprogramowania OTGW 2 lub nowszego"
+    "satNeedsV2": "SAT wymaga oprogramowania OTGW 2 lub nowszego",
+    "boilerNotSupported": "Twój kocioł tego nie obsługuje"
   },
   "status": {
     "brokerOffline": "Broker MQTT jest offline",

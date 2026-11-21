@@ -117,7 +117,7 @@
       "min": 10,
       "max": 90,
       "step": 1,
-      "setable": true,
+      "setable": false,
       "insights": true
     },
     "target_temperature.boiler_max": {

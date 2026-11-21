@@ -28,10 +28,10 @@
     "outOfRange": "Värdet ligger utanför min/max-inställningarna",
     "notConnected": "MQTT är inte ansluten",
     "gatewayOffline": "OTGW är offline",
-    "boilerSetpoint": "Pannans styrbörvärde kan inte ställas in",
     "satDisabled": "SAT är inte aktiverat i enhetsinställningarna",
     "thermostatInControl": "Värmestyrning är inställd på Termostat",
-    "satNeedsV2": "SAT kräver OTGW-firmware 2 eller senare"
+    "satNeedsV2": "SAT kräver OTGW-firmware 2 eller senare",
+    "boilerNotSupported": "Din panna stöder inte detta"
   },
   "status": {
     "brokerOffline": "MQTT-broker är offline",
