@@ -1,0 +1,75 @@
+{
+  "id": "set_sat_pv_surplus",
+  "title": {
+    "en": "Send solar surplus to SAT",
+    "nl": "Stuur zonne-overschot naar SAT",
+    "da": "Send solcelleoverskud til SAT",
+    "de": "Solarüberschuss an SAT senden",
+    "es": "Enviar excedente solar a SAT",
+    "fr": "Envoyer le surplus solaire à SAT",
+    "it": "Invia surplus solare a SAT",
+    "no": "Send solcelleoverskudd til SAT",
+    "sv": "Skicka solelsöverskott till SAT",
+    "pl": "Wyślij nadwyżkę solarną do SAT",
+    "ru": "Отправить излишек солнечной энергии в SAT",
+    "ko": "SAT로 태양광 잉여 전력 전송",
+    "ar": "إرسال فائض الطاقة الشمسية إلى SAT"
+  },
+  "titleFormatted": {
+    "en": "Send solar surplus [[watts]] to SAT",
+    "nl": "Stuur zonne-overschot [[watts]] naar SAT",
+    "da": "Send solcelleoverskud [[watts]] til SAT",
+    "de": "Solarüberschuss [[watts]] an SAT senden",
+    "es": "Enviar excedente solar [[watts]] a SAT",
+    "fr": "Envoyer le surplus solaire [[watts]] à SAT",
+    "it": "Invia surplus solare [[watts]] a SAT",
+    "no": "Send solcelleoverskudd [[watts]] til SAT",
+    "sv": "Skicka solelsöverskott [[watts]] till SAT",
+    "pl": "Wyślij nadwyżkę solarną [[watts]] do SAT",
+    "ru": "Отправить излишек солнечной энергии [[watts]] в SAT",
+    "ko": "SAT로 태양광 잉여 전력 [[watts]] 전송",
+    "ar": "إرسال فائض الطاقة الشمسية [[watts]] إلى SAT"
+  },
+  "hint": {
+    "en": "Only useful for a heat pump: with spare solar power SAT heats the house a little extra. Send the power you export, in W.",
+    "nl": "Alleen zinvol bij een warmtepomp: met overschot aan zonnestroom verwarmt SAT het huis iets extra. Stuur het teruggeleverde vermogen in W.",
+    "da": "Kun nyttigt med en varmepumpe: med overskydende solstrøm varmer SAT huset lidt ekstra. Send den eksporterede effekt i W.",
+    "de": "Nur bei einer Wärmepumpe sinnvoll: bei überschüssigem Solarstrom heizt SAT etwas mehr. Die eingespeiste Leistung in W senden.",
+    "es": "Solo útil con bomba de calor: con excedente solar SAT calienta un poco más la casa. Envía la potencia exportada en W.",
+    "fr": "Utile seulement avec une pompe à chaleur : avec un surplus solaire, SAT chauffe un peu plus. Envoyez la puissance injectée en W.",
+    "it": "Utile solo con una pompa di calore: con surplus solare SAT riscalda un po' di più. Invia la potenza immessa in rete in W.",
+    "no": "Bare nyttig med varmepumpe: med overskudd av solstrøm varmer SAT huset litt ekstra. Send eksportert effekt i W.",
+    "sv": "Bara användbart med värmepump: med solelsöverskott värmer SAT huset lite extra. Skicka den exporterade effekten i W.",
+    "pl": "Przydatne tylko z pompą ciepła: przy nadwyżce energii słonecznej SAT grzeje trochę więcej. Wysyłaj moc oddawaną do sieci w W.",
+    "ru": "Полезно только с тепловым насосом: при излишке солнечной энергии SAT немного больше греет дом. Отправляйте отдаваемую мощность в Вт.",
+    "ko": "히트펌프에서만 유용합니다. 태양광 잉여 전력이 있으면 SAT가 집을 조금 더 난방합니다. 송전 전력을 W로 전송하세요.",
+    "ar": "مفيد فقط مع مضخة حرارية: عند وجود فائض شمسي يدفئ SAT المنزل قليلاً أكثر. أرسل القدرة المصدَّرة بالواط."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=heating_control"
+    },
+    {
+      "type": "number",
+      "name": "watts",
+      "step": 1,
+      "placeholder": {
+        "en": "W",
+        "nl": "W",
+        "da": "W",
+        "de": "W",
+        "es": "W",
+        "fr": "W",
+        "it": "W",
+        "no": "W",
+        "sv": "W",
+        "pl": "W",
+        "ru": "W",
+        "ko": "W",
+        "ar": "W"
+      }
+    }
+  ]
+}

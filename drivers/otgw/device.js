@@ -245,7 +245,7 @@ class MyDevice extends Device {
 
   // SAT only uses indoor_temp while its external temp source is on (fw 2.0.0 satGetRoomTemp)
   async setSatRoomTemp(temp, source) {
-    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    this.checkSatInControl();
     if (!this.satExternalTemp) {
       await this.publishSet('sat/external_temp', 'true');
       this.satExternalTemp = true; // the retained sat/external_temp_enable corrects this
@@ -258,9 +258,51 @@ class MyDevice extends Device {
 
   // SAT drops a humidity value after 30 minutes (fw 2.0.0 satUpdateComfort)
   async setSatHumidity(humidity, source) {
-    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    this.checkSatInControl();
     await this.publishSet('sat/humidity', String(Math.round(humidity)));
     this.log(`SAT Room Humidity sent by ${source}: ${humidity}`);
+    return true;
+  }
+
+  // inputs below are only used while SAT controls the boiler
+  checkSatInControl() {
+    if (!this.settings.sat_control) throw Error(this.homey.__('errors.satDisabled'));
+    if (!this.satInControl()) throw Error(this.homey.__('errors.thermostatInControl'));
+  }
+
+  // SAT prefers this over the boiler's outdoor sensor and drops it after 1 hour (fw 2.0.0 satResolveOutsideTemp)
+  async setSatOutdoorTemp(temp, source) {
+    this.checkSatInControl();
+    if (temp <= -50 || temp >= 100) throw Error(this.homey.__('errors.outOfRange'));
+    await this.publishSet('sat/outdoor_temp', String(temp));
+    this.log(`SAT Outdoor Temperature sent by ${source}: ${temp}`);
+    return true;
+  }
+
+  // SAT ignores sat/window while its window detection is off (fw 2.0.0 satHandleWindow)
+  async setSatWindow(window, source) {
+    this.checkSatInControl();
+    if (!this.satWindowDetection) {
+      await this.publishSet('sat/window_detection', 'true');
+      this.satWindowDetection = true; // the retained sat/window_detection_enable corrects this
+      this.log('SAT window detection enabled');
+    }
+    await this.publishSet('sat/window', window === 'open' ? 'open' : 'closed');
+    this.log(`SAT window sent by ${source}: ${window}`);
+    return true;
+  }
+
+  // the surplus only acts while PV boost is on; SAT refuses values outside 0-50000 W (fw 2.0.0 satHandlePvSurplus)
+  async setSatPvSurplus(watts, source) {
+    this.checkSatInControl();
+    if (!this.satPvBoost) {
+      await this.publishSet('sat/pv_boost_enabled', 'true');
+      this.satPvBoost = true; // the retained sat/pv_boost_enabled corrects this
+      this.log('SAT PV boost enabled');
+    }
+    const surplus = Math.round(Math.min(Math.max(watts, 0), 50000));
+    await this.publishSet('sat/pv_surplus_w', String(surplus));
+    this.log(`SAT PV surplus sent by ${source}: ${surplus}`);
     return true;
   }
 
@@ -376,6 +418,14 @@ class MyDevice extends Device {
         if (short === '') short = '/'; // OTGW online/offline
         if (short === '/sat/external_temp_enable') {
           this.satExternalTemp = message.toString() === 'true';
+          return;
+        }
+        if (short === '/sat/window_detection_enable') {
+          this.satWindowDetection = message.toString() === 'true';
+          return;
+        }
+        if (short === '/sat/pv_boost_enabled') {
+          this.satPvBoost = message.toString() === 'true';
           return;
         }
         if (short === '/otgw-firmware/command_dropped') {

@@ -1,0 +1,97 @@
+{
+  "id": "set_sat_window",
+  "title": {
+    "en": "Tell SAT a window is open or closed",
+    "nl": "Meld SAT dat een raam open of dicht is",
+    "da": "Fortæl SAT, at et vindue er åbent eller lukket",
+    "de": "SAT melden, dass ein Fenster offen oder geschlossen ist",
+    "es": "Indicar a SAT que una ventana está abierta o cerrada",
+    "fr": "Indiquer à SAT qu'une fenêtre est ouverte ou fermée",
+    "it": "Comunica a SAT che una finestra è aperta o chiusa",
+    "no": "Fortell SAT at et vindu er åpent eller lukket",
+    "sv": "Meddela SAT att ett fönster är öppet eller stängt",
+    "pl": "Powiadom SAT, że okno jest otwarte lub zamknięte",
+    "ru": "Сообщить SAT, что окно открыто или закрыто",
+    "ko": "SAT에 창문 열림/닫힘 알림",
+    "ar": "إبلاغ SAT بأن نافذة مفتوحة أو مغلقة"
+  },
+  "titleFormatted": {
+    "en": "Tell SAT the window is [[window]]",
+    "nl": "Meld SAT dat het raam [[window]] is",
+    "da": "Fortæl SAT, at vinduet er [[window]]",
+    "de": "SAT melden: Fenster [[window]]",
+    "es": "Indicar a SAT que la ventana está [[window]]",
+    "fr": "Indiquer à SAT que la fenêtre est [[window]]",
+    "it": "Comunica a SAT che la finestra è [[window]]",
+    "no": "Fortell SAT at vinduet er [[window]]",
+    "sv": "Meddela SAT att fönstret är [[window]]",
+    "pl": "Powiadom SAT: okno [[window]]",
+    "ru": "Сообщить SAT: окно [[window]]",
+    "ko": "SAT에 창문 [[window]] 알림",
+    "ar": "إبلاغ SAT بأن النافذة [[window]]"
+  },
+  "hint": {
+    "en": "SAT lowers the heating after the window has been open for a minute, and restores it when closed.",
+    "nl": "SAT verlaagt de verwarming als het raam een minuut open is, en herstelt die als het dicht is.",
+    "da": "SAT sænker varmen, når vinduet har været åbent i et minut, og genopretter den, når det lukkes.",
+    "de": "SAT senkt die Heizung, wenn das Fenster eine Minute offen ist, und stellt sie beim Schließen wieder her.",
+    "es": "SAT baja la calefacción si la ventana lleva un minuto abierta y la restablece al cerrarla.",
+    "fr": "SAT baisse le chauffage quand la fenêtre est ouverte depuis une minute et le rétablit à la fermeture.",
+    "it": "SAT abbassa il riscaldamento dopo un minuto di finestra aperta e lo ripristina alla chiusura.",
+    "no": "SAT senker varmen når vinduet har vært åpent i ett minutt, og gjenoppretter den når det lukkes.",
+    "sv": "SAT sänker värmen när fönstret varit öppet en minut och återställer den när det stängs.",
+    "pl": "SAT obniża ogrzewanie, gdy okno jest otwarte przez minutę, i przywraca je po zamknięciu.",
+    "ru": "SAT снижает отопление, если окно открыто минуту, и восстанавливает его после закрытия.",
+    "ko": "창문이 1분간 열려 있으면 SAT가 난방을 낮추고, 닫으면 복원합니다.",
+    "ar": "يخفض SAT التدفئة عندما تبقى النافذة مفتوحة لمدة دقيقة، ويعيدها عند إغلاقها."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=heating_control"
+    },
+    {
+      "type": "dropdown",
+      "name": "window",
+      "values": [
+        {
+          "id": "open",
+          "label": {
+            "en": "open",
+            "nl": "open",
+            "da": "åben",
+            "de": "offen",
+            "es": "abierta",
+            "fr": "ouverte",
+            "it": "aperta",
+            "no": "åpen",
+            "sv": "öppet",
+            "pl": "otwarte",
+            "ru": "открыто",
+            "ko": "열림",
+            "ar": "مفتوحة"
+          }
+        },
+        {
+          "id": "closed",
+          "label": {
+            "en": "closed",
+            "nl": "dicht",
+            "da": "lukket",
+            "de": "geschlossen",
+            "es": "cerrada",
+            "fr": "fermée",
+            "it": "chiusa",
+            "no": "lukket",
+            "sv": "stängt",
+            "pl": "zamknięte",
+            "ru": "закрыто",
+            "ko": "닫힘",
+            "ar": "مغلقة"
+          }
+        }
+      ]
+    }
+  ]
+}

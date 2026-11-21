@@ -1,0 +1,77 @@
+{
+  "id": "set_sat_outdoor_temp",
+  "title": {
+    "en": "Send outdoor temperature to SAT",
+    "nl": "Stuur buitentemperatuur naar SAT",
+    "da": "Send udetemperatur til SAT",
+    "de": "Außentemperatur an SAT senden",
+    "es": "Enviar temperatura exterior a SAT",
+    "fr": "Envoyer la température extérieure à SAT",
+    "it": "Invia temperatura esterna a SAT",
+    "no": "Send utetemperatur til SAT",
+    "sv": "Skicka utomhustemperatur till SAT",
+    "pl": "Wyślij temperaturę zewnętrzną do SAT",
+    "ru": "Отправить наружную температуру в SAT",
+    "ko": "SAT로 외부 온도 전송",
+    "ar": "إرسال درجة الحرارة الخارجية إلى SAT"
+  },
+  "titleFormatted": {
+    "en": "Send outdoor temperature [[temp]] to SAT",
+    "nl": "Stuur buitentemperatuur [[temp]] naar SAT",
+    "da": "Send udetemperatur [[temp]] til SAT",
+    "de": "Außentemperatur [[temp]] an SAT senden",
+    "es": "Enviar temperatura exterior [[temp]] a SAT",
+    "fr": "Envoyer la température extérieure [[temp]] à SAT",
+    "it": "Invia temperatura esterna [[temp]] a SAT",
+    "no": "Send utetemperatur [[temp]] til SAT",
+    "sv": "Skicka utomhustemperatur [[temp]] till SAT",
+    "pl": "Wyślij temperaturę zewnętrzną [[temp]] do SAT",
+    "ru": "Отправить наружную температуру [[temp]] в SAT",
+    "ko": "SAT로 외부 온도 [[temp]] 전송",
+    "ar": "إرسال درجة الحرارة الخارجية [[temp]] إلى SAT"
+  },
+  "hint": {
+    "en": "SAT uses this instead of the boiler sensor or weather service. Send at least every hour.",
+    "nl": "SAT gebruikt dit in plaats van de ketelvoeler of weerdienst. Minstens elk uur sturen.",
+    "da": "SAT bruger dette i stedet for kedlens føler eller vejrtjenesten. Send mindst hver time.",
+    "de": "SAT nutzt dies statt des Kesselfühlers oder Wetterdienstes. Mindestens stündlich senden.",
+    "es": "SAT usa esto en lugar de la sonda de la caldera o del servicio meteorológico. Enviar al menos cada hora.",
+    "fr": "SAT l'utilise à la place de la sonde de la chaudière ou du service météo. Envoyer au moins toutes les heures.",
+    "it": "SAT lo usa al posto della sonda della caldaia o del servizio meteo. Inviare almeno ogni ora.",
+    "no": "SAT bruker dette i stedet for kjelens føler eller værtjenesten. Send minst hver time.",
+    "sv": "SAT använder detta i stället för pannans givare eller vädertjänsten. Skicka minst varje timme.",
+    "pl": "SAT używa tego zamiast czujnika kotła lub serwisu pogodowego. Wysyłaj co najmniej co godzinę.",
+    "ru": "SAT использует это вместо датчика котла или сервиса погоды. Отправляйте не реже раза в час.",
+    "ko": "SAT는 보일러 센서나 날씨 서비스 대신 이 값을 사용합니다. 최소 1시간마다 전송하세요.",
+    "ar": "يستخدم SAT هذه القيمة بدلاً من حساس المرجل أو خدمة الطقس. أرسل كل ساعة على الأقل."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=otgw&capabilities=heating_control"
+    },
+    {
+      "type": "number",
+      "name": "temp",
+      "min": -49,
+      "max": 99,
+      "step": 0.1,
+      "placeholder": {
+        "en": "°C",
+        "nl": "°C",
+        "da": "°C",
+        "de": "°C",
+        "es": "°C",
+        "fr": "°C",
+        "it": "°C",
+        "no": "°C",
+        "sv": "°C",
+        "pl": "°C",
+        "ru": "°C",
+        "ko": "°C",
+        "ar": "°C"
+      }
+    }
+  ]
+}
