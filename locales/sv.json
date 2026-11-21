@@ -16,7 +16,14 @@
   },
   "repair": {
     "select": "Välj gateway",
-    "save": "Spara"
+    "save": "Spara",
+    "start_title": "Ändra inställningar",
+    "start_question": "Vad vill du ändra?",
+    "start_saved": "Sparat.",
+    "start_gateway": "MQTT-mäklare eller gateway",
+    "nav_next": "Nästa",
+    "nav_previous": "Föregående",
+    "nav_close": "Stäng"
   },
   "migrating": "Enheten migreras. Vänta!",
   "errors": {
@@ -24,17 +31,57 @@
     "timeout": "Anslutningen till MQTT-broker __host__ tog för lång tid",
     "noGateway": "MQTT-broker OK, men ingen OTGW hittades",
     "connectFailed": "Kunde inte ansluta till MQTT-broker: __error__",
-    "controlDisabled": "Styrning är inaktiverad i enhetsinställningarna",
+    "controlDisabled": "Slå på detta via Reparera",
     "outOfRange": "Värdet ligger utanför min/max-inställningarna",
     "notConnected": "MQTT är inte ansluten",
     "gatewayOffline": "OTGW är offline",
-    "satDisabled": "SAT är inte aktiverat i enhetsinställningarna",
+    "satDisabled": "Slå på SAT via Reparera",
     "thermostatInControl": "Värmestyrning är inställd på Termostat",
-    "satNeedsV2": "SAT kräver OTGW-firmware 2 eller senare",
-    "boilerNotSupported": "Din panna stöder inte detta"
+    "boilerNotSupported": "Din panna stöder inte detta",
+    "invalidNumber": "__label__: ange ett värde från __min__ till __max__",
+    "minAboveMax": "Det lägsta värdet är över det högsta"
   },
   "status": {
     "brokerOffline": "MQTT-broker är offline",
     "disconnected": "MQTT frånkopplad"
+  },
+  "setup": {
+    "step_room": "Rumstemperatur",
+    "step_room_text": "Vad Homey får göra med rumstemperaturen.",
+    "step_sat": "SAT",
+    "step_sat_text": "SAT är den smarta termostaten i OTGW. När den är på styr den pannan i stället för din termostat.",
+    "step_dhw": "Varmvatten",
+    "step_dhw_text": "Vad Homey får göra med varmvattnet.",
+    "step_boiler": "Panna",
+    "step_boiler_text": "Vad Homey får göra med pannan.",
+    "room_target_temp_control": "Ställ in rumstemperaturen",
+    "room_target_temp_control_info": "Ersätter din termostats börvärde.",
+    "room_target_temp_control_off": "Inställning av rumstemperaturen erbjuds när din termostat visar att den stöder det.",
+    "room_target_temp_min": "Lägsta rumstemperatur (°C)",
+    "room_target_temp_max": "Högsta rumstemperatur (°C)",
+    "room_target_temp_step": "Temperatursteg (°C)",
+    "room_target_temp_step_info": "Steg för måltemperaturen i Homey.",
+    "class_thermostat": "Visa som termostat",
+    "class_thermostat_info": "Homey behandlar OTGW som en termostat. När SAT styr ställer den in SAT-målet.",
+    "sat_control": "Använd SAT",
+    "sat_control_info": "Visar SAT i Homey. Måltemperaturen ställer då in SAT-målet.",
+    "dhw_target_temp_control": "Ställ in varmvattentemperaturen",
+    "dhw_target_temp_control_info": "Under 60 °C finns risk för legionella.",
+    "dhw_target_temp_control_off": "Din panna stöder inte inställning av varmvattentemperaturen.",
+    "dhw_target_temp_min": "Lägsta varmvattentemperatur (°C)",
+    "dhw_target_temp_max": "Högsta varmvattentemperatur (°C)",
+    "dhw_block_control": "Blockera varmvatten",
+    "dhw_block_control_info": "Inte alla pannor stöder detta.",
+    "boiler_target_temp_control": "Ställ in max. panntemperatur",
+    "boiler_target_temp_control_info": "Den högsta vattentemperatur pannan värmer till.",
+    "boiler_target_temp_control_sat_info": "Din panna accepterar inte detta. Det begränsar då bara SAT.",
+    "boiler_target_temp_control_off": "Din panna stöder inte inställning av max. temperatur.",
+    "boiler_target_temp_min": "Lägsta max. panntemperatur (°C)",
+    "boiler_target_temp_max": "Högsta max. panntemperatur (°C)"
+  },
+  "settings_view": {
+    "on": "På",
+    "off": "Av",
+    "not_available": "Inte tillgänglig"
   }
 }

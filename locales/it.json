@@ -16,7 +16,14 @@
   },
   "repair": {
     "select": "Seleziona gateway",
-    "save": "Salva"
+    "save": "Salva",
+    "start_title": "Modifica impostazioni",
+    "start_question": "Cosa vuoi modificare?",
+    "start_saved": "Salvato.",
+    "start_gateway": "Broker MQTT o gateway",
+    "nav_next": "Avanti",
+    "nav_previous": "Indietro",
+    "nav_close": "Chiudi"
   },
   "migrating": "Migrazione del dispositivo in corso. Attendere!",
   "errors": {
@@ -24,17 +31,57 @@
     "timeout": "Timeout della connessione al broker MQTT __host__",
     "noGateway": "Broker MQTT OK, ma nessun OTGW trovato",
     "connectFailed": "Impossibile connettersi al broker MQTT: __error__",
-    "controlDisabled": "Il controllo è disattivato nelle impostazioni del dispositivo",
+    "controlDisabled": "Attivalo tramite Ripara",
     "outOfRange": "Il valore è fuori dalle impostazioni min/max",
     "notConnected": "MQTT non è connesso",
     "gatewayOffline": "OTGW è offline",
-    "satDisabled": "SAT non è attivato nelle impostazioni del dispositivo",
+    "satDisabled": "Attiva SAT tramite Ripara",
     "thermostatInControl": "Il controllo riscaldamento è impostato su Termostato",
-    "satNeedsV2": "SAT richiede il firmware OTGW 2 o superiore",
-    "boilerNotSupported": "La tua caldaia non supporta questa funzione"
+    "boilerNotSupported": "La tua caldaia non supporta questa funzione",
+    "invalidNumber": "__label__: inserisci un valore da __min__ a __max__",
+    "minAboveMax": "Il valore minimo supera il massimo"
   },
   "status": {
     "brokerOffline": "Il broker MQTT è offline",
     "disconnected": "MQTT disconnesso"
+  },
+  "setup": {
+    "step_room": "Temperatura ambiente",
+    "step_room_text": "Cosa può fare Homey con la temperatura ambiente.",
+    "step_sat": "SAT",
+    "step_sat_text": "SAT è il termostato intelligente dell'OTGW. Se attivo, controlla la caldaia al posto del tuo termostato.",
+    "step_dhw": "Acqua calda",
+    "step_dhw_text": "Cosa può fare Homey con l'acqua calda.",
+    "step_boiler": "Caldaia",
+    "step_boiler_text": "Cosa può fare Homey con la caldaia.",
+    "room_target_temp_control": "Impostare la temperatura ambiente",
+    "room_target_temp_control_info": "Sostituisce il setpoint del tuo termostato.",
+    "room_target_temp_control_off": "L'impostazione della temperatura ambiente sarà disponibile quando il termostato mostra di supportarla.",
+    "room_target_temp_min": "Temperatura ambiente minima (°C)",
+    "room_target_temp_max": "Temperatura ambiente massima (°C)",
+    "room_target_temp_step": "Passo di temperatura (°C)",
+    "room_target_temp_step_info": "Passo della temperatura obiettivo in Homey.",
+    "class_thermostat": "Mostra come termostato",
+    "class_thermostat_info": "Homey tratta l'OTGW come termostato. Quando SAT controlla, imposta l'obiettivo SAT.",
+    "sat_control": "Usa SAT",
+    "sat_control_info": "Mostra SAT in Homey. La temperatura obiettivo imposta allora l'obiettivo SAT.",
+    "dhw_target_temp_control": "Impostare la temperatura dell'acqua calda",
+    "dhw_target_temp_control_info": "Sotto i 60 °C c'è rischio di legionella.",
+    "dhw_target_temp_control_off": "La tua caldaia non permette di impostare la temperatura dell'acqua calda.",
+    "dhw_target_temp_min": "Temperatura minima dell'acqua calda (°C)",
+    "dhw_target_temp_max": "Temperatura massima dell'acqua calda (°C)",
+    "dhw_block_control": "Bloccare l'acqua calda",
+    "dhw_block_control_info": "Non tutte le caldaie lo supportano.",
+    "boiler_target_temp_control": "Impostare la temperatura max. della caldaia",
+    "boiler_target_temp_control_info": "La temperatura massima dell'acqua della caldaia.",
+    "boiler_target_temp_control_sat_info": "La tua caldaia non lo accetta. Limita allora solo SAT.",
+    "boiler_target_temp_control_off": "La tua caldaia non permette di impostare la temperatura massima.",
+    "boiler_target_temp_min": "Minima temperatura max. della caldaia (°C)",
+    "boiler_target_temp_max": "Massima temperatura max. della caldaia (°C)"
+  },
+  "settings_view": {
+    "on": "Attivo",
+    "off": "Disattivo",
+    "not_available": "Non disponibile"
   }
 }

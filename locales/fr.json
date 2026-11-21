@@ -16,7 +16,14 @@
   },
   "repair": {
     "select": "Choisir la passerelle",
-    "save": "Enregistrer"
+    "save": "Enregistrer",
+    "start_title": "Modifier les réglages",
+    "start_question": "Que veux-tu modifier ?",
+    "start_saved": "Enregistré.",
+    "start_gateway": "Broker MQTT ou passerelle",
+    "nav_next": "Suivant",
+    "nav_previous": "Précédent",
+    "nav_close": "Fermer"
   },
   "migrating": "Migration de l'appareil en cours. Veuillez patienter !",
   "errors": {
@@ -24,17 +31,57 @@
     "timeout": "Délai de connexion au broker MQTT __host__ dépassé",
     "noGateway": "Broker MQTT OK, mais aucun OTGW trouvé",
     "connectFailed": "Impossible de se connecter au broker MQTT : __error__",
-    "controlDisabled": "Le contrôle est désactivé dans les paramètres de l'appareil",
+    "controlDisabled": "Active-le via Réparer",
     "outOfRange": "La valeur est en dehors des paramètres min/max",
     "notConnected": "MQTT n'est pas connecté",
     "gatewayOffline": "OTGW est hors ligne",
-    "satDisabled": "SAT n'est pas activé dans les réglages de l'appareil",
+    "satDisabled": "Active SAT via Réparer",
     "thermostatInControl": "La régulation du chauffage est réglée sur Thermostat",
-    "satNeedsV2": "SAT nécessite le firmware OTGW 2 ou supérieur",
-    "boilerNotSupported": "Ta chaudière ne prend pas cela en charge"
+    "boilerNotSupported": "Ta chaudière ne prend pas cela en charge",
+    "invalidNumber": "__label__ : saisis une valeur de __min__ à __max__",
+    "minAboveMax": "La valeur minimale dépasse la maximale"
   },
   "status": {
     "brokerOffline": "Le broker MQTT est hors ligne",
     "disconnected": "MQTT déconnecté"
+  },
+  "setup": {
+    "step_room": "Température ambiante",
+    "step_room_text": "Ce que Homey peut faire avec la température ambiante.",
+    "step_sat": "SAT",
+    "step_sat_text": "SAT est le thermostat intelligent de l'OTGW. Activé, il pilote la chaudière à la place de ton thermostat.",
+    "step_dhw": "Eau chaude",
+    "step_dhw_text": "Ce que Homey peut faire avec l'eau chaude.",
+    "step_boiler": "Chaudière",
+    "step_boiler_text": "Ce que Homey peut faire avec la chaudière.",
+    "room_target_temp_control": "Régler la température ambiante",
+    "room_target_temp_control_info": "Remplace la consigne de ton thermostat.",
+    "room_target_temp_control_off": "Le réglage de la température ambiante sera proposé dès que ton thermostat montre qu'il le prend en charge.",
+    "room_target_temp_min": "Température ambiante minimale (°C)",
+    "room_target_temp_max": "Température ambiante maximale (°C)",
+    "room_target_temp_step": "Pas de température (°C)",
+    "room_target_temp_step_info": "Pas de la température cible dans Homey.",
+    "class_thermostat": "Afficher comme thermostat",
+    "class_thermostat_info": "Homey traite l'OTGW comme un thermostat. Quand SAT régule, il règle la consigne SAT.",
+    "sat_control": "Utiliser SAT",
+    "sat_control_info": "Affiche SAT dans Homey. La température cible règle alors la consigne SAT.",
+    "dhw_target_temp_control": "Régler la température de l'eau chaude",
+    "dhw_target_temp_control_info": "En dessous de 60 °C, risque de légionelle.",
+    "dhw_target_temp_control_off": "Ta chaudière ne permet pas de régler la température de l'eau chaude.",
+    "dhw_target_temp_min": "Température minimale de l'eau chaude (°C)",
+    "dhw_target_temp_max": "Température maximale de l'eau chaude (°C)",
+    "dhw_block_control": "Bloquer l'eau chaude",
+    "dhw_block_control_info": "Toutes les chaudières ne le prennent pas en charge.",
+    "boiler_target_temp_control": "Régler la température max. de la chaudière",
+    "boiler_target_temp_control_info": "La température d'eau maximale de la chaudière.",
+    "boiler_target_temp_control_sat_info": "Ta chaudière ne l'accepte pas. Cela limite alors seulement SAT.",
+    "boiler_target_temp_control_off": "Ta chaudière ne permet pas de régler la température maximale.",
+    "boiler_target_temp_min": "Température max. de chaudière la plus basse (°C)",
+    "boiler_target_temp_max": "Température max. de chaudière la plus haute (°C)"
+  },
+  "settings_view": {
+    "on": "Activé",
+    "off": "Désactivé",
+    "not_available": "Non disponible"
   }
 }

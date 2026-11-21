@@ -314,21 +314,30 @@
     {
       "id": "list_devices",
       "template": "list_devices",
+      "options": {
+        "singular": true
+      },
       "navigation": {
-        "next": "add_devices"
+        "prev": "mqtt_settings",
+        "next": "setup"
       }
     },
     {
-      "id": "add_devices",
-      "template": "add_devices"
+      "id": "setup"
     }
   ],
   "repair": [
+    {
+      "id": "repair_start"
+    },
     {
       "id": "mqtt_settings"
     },
     {
       "id": "select_gateway"
+    },
+    {
+      "id": "setup"
     }
   ]
 }

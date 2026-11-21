@@ -47,7 +47,7 @@
 		button.classList.add('is-loading');
 		try {
 			await Homey.emit('select_gateway', selected.value);
-			Homey.done();
+			Homey.showView('repair_start');
 		} catch (error) {
 			Homey.alert(error.message || error, 'error');
 		} finally {

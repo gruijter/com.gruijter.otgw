@@ -1,0 +1,209 @@
+<form class="homey-form" onsubmit="return false;" data-view="setup">
+	<div data-part="steps"></div>
+	<div class="otgw-nav-space"></div>
+	<div class="otgw-nav">
+		<button class="homey-button-transparent otgw-prev" data-part="back"><span class="homey-icon-arrow-left"></span><span data-part="backText"></span></button>
+		<button class="homey-button-primary otgw-next" data-part="next"><span data-part="nextText"></span><span class="homey-icon-arrow-right"></span></button>
+	</div>
+</form>
+<style>
+	/* Fields of other pages. No Homey class hides with priority over its display. */
+	.setup-page-off { display: none !important; }
+	/* Previous and Next fixed at the bottom, like Homey's own views (no Homey class for it). */
+	.otgw-nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: var(--homey-su-2); background: var(--homey-color-white); }
+	.otgw-prev { padding-left: 0; color: var(--homey-color-mono-60); }
+	.otgw-next { width: 50%; }
+	.otgw-nav-space { height: 88px; }
+</style>
+
+<script>
+	// The same file in pair/ and repair/ (lib/PairSetup.js), as in com.gruijter.powerhour.
+	// One screen per step: its title in Homey's title bar, a short intro, then its settings. A step
+	// that does not fit the screen continues on the next one.
+	// Own scope and parts looked up in its own form: the views of a repair session share one document.
+	(() => {
+		const VIEW = 'setup';
+		const forms = document.querySelectorAll(`form[data-view="${VIEW}"]`);
+		const root = forms[forms.length - 1];
+		const part = (name) => root.querySelector(`[data-part="${name}"]`);
+		const input = (id) => root.querySelector(`#set_${id}`);
+		part('backText').textContent = Homey.__('repair.nav_previous');
+		part('nextText').textContent = Homey.__('repair.nav_next');
+		let settingDefs = [];
+		let steps = [];
+		let backView = 'list_devices';
+
+		const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+		const body = (stepId) => root.querySelector(`[data-step-body="${stepId}"]`);
+
+		// One setting in its step: a checkbox, a number, or a note for an option that is not available.
+		const settingField = (s) => {
+			const box = body(s.step) || body(steps[0].id);
+			if (s.type === 'note') {
+				box.appendChild(el('p', { className: 'homey-subtitle', id: `grp_${s.id}`, textContent: s.label }));
+				return;
+			}
+			if (s.type === 'checkbox') {
+				const set = el('fieldset', { className: 'homey-form-checkbox-set', id: `grp_${s.id}` });
+				const label = el('label', { className: 'homey-form-checkbox' });
+				label.appendChild(el('input', {
+					className: 'homey-form-checkbox-input', type: 'checkbox', id: `set_${s.id}`, checked: !!s.value,
+				}));
+				label.appendChild(el('span', { className: 'homey-form-checkbox-checkmark' }));
+				label.appendChild(el('span', { className: 'homey-form-checkbox-text', textContent: s.label }));
+				set.appendChild(label);
+				if (s.info) set.appendChild(el('p', { className: 'homey-subtitle', textContent: s.info }));
+				box.appendChild(set);
+				return;
+			}
+			const group = el('div', { className: 'homey-form-group', id: `grp_${s.id}` });
+			group.appendChild(el('label', { className: 'homey-form-label', htmlFor: `set_${s.id}`, textContent: s.label }));
+			const field = el('input', {
+				className: 'homey-form-input', type: 'number', id: `set_${s.id}`, value: s.value,
+			});
+			field.step = 'any'; // decimals (e.g. 0.5): step 1 would reject them
+			if (typeof s.min === 'number') field.min = s.min;
+			if (typeof s.max === 'number') field.max = s.max;
+			group.appendChild(field);
+			if (s.info) group.appendChild(el('p', { className: 'homey-subtitle', textContent: s.info }));
+			box.appendChild(group);
+		};
+
+		// A setting with showIf only shows while that checkbox is on.
+		const shown = (s) => {
+			if (!s.showIf) return true;
+			const field = input(s.showIf.id);
+			return !!field && field.checked === s.showIf.value;
+		};
+		const showDependent = () => {
+			settingDefs.filter((s) => s.showIf).forEach((s) => {
+				const group = root.querySelector(`#grp_${s.id}`);
+				if (group) group.style.display = shown(s) ? '' : 'none';
+			});
+		};
+
+		// Pages: per step its shown fields, a new page when the next one no longer fits.
+		let pages = [];
+		let page = 0;
+		const blocks = (st) => [...body(st.id).children].filter((b) => b.style.display !== 'none');
+		const stepEls = () => [...root.querySelectorAll('[data-step]')];
+		const showOnly = (st, list) => {
+			stepEls().forEach((e) => e.classList.toggle('setup-page-off', e.dataset.step !== st.id));
+			[...body(st.id).children].forEach((b) => b.classList.toggle('setup-page-off', !list.includes(b)));
+		};
+		// The height at the start (an open keyboard makes the view smaller); the view's own height can
+		// follow its content, then the screen minus Homey's title bar and the phone's bars is the limit.
+		let viewHeight = null;
+		const maxHeight = () => {
+			if (!viewHeight) viewHeight = window.innerHeight;
+			return Math.min(viewHeight, window.screen && window.screen.availHeight ? window.screen.availHeight - 200 : Infinity);
+		};
+		const fits = () => root.getBoundingClientRect().bottom + window.scrollY + 16 <= maxHeight();
+		const paginate = () => {
+			// Not while typing: hiding the field for a moment closes the keyboard.
+			const active = document.activeElement;
+			if (active && root.contains(active) && active.type !== 'checkbox') return;
+			const anchor = pages[page] && (pages[page].list[0] || pages[page].step);
+			pages = [];
+			steps.forEach((st) => {
+				const all = blocks(st);
+				if (!all.length) return;
+				let i = 0;
+				while (i < all.length) {
+					const list = [all[i]];
+					for (i += 1; i < all.length; i += 1) {
+						showOnly(st, [...list, all[i]]);
+						if (!fits()) break;
+						list.push(all[i]);
+					}
+					pages.push({ step: st, list });
+				}
+			});
+			const at = pages.findIndex((p) => p.list.includes(anchor) || p.step === anchor);
+			page = at > -1 ? at : Math.min(page, pages.length - 1);
+			showPage();
+		};
+		const showPage = () => {
+			const { step, list } = pages[page];
+			showOnly(step, list);
+			Homey.setTitle(step.title);
+			window.scrollTo(0, 0);
+		};
+
+		const formValues = () => {
+			const settings = {};
+			settingDefs.forEach((s) => {
+				const field = input(s.id);
+				if (field) settings[s.id] = s.type === 'checkbox' ? field.checked : field.value;
+			});
+			return settings;
+		};
+
+		async function load() {
+			try {
+				const data = await Homey.emit(`${VIEW}_get`);
+				settingDefs = data.settings || [];
+				steps = data.steps || [];
+				if (data.back) backView = data.back;
+				steps.forEach((st) => {
+					const box = el('div', { className: 'homey-form-group' });
+					box.dataset.step = st.id;
+					if (st.text) box.appendChild(el('p', { className: 'homey-subtitle', textContent: st.text }));
+					const inner = el('div');
+					inner.dataset.stepBody = st.id;
+					box.appendChild(inner);
+					part('steps').appendChild(box);
+				});
+				settingDefs.forEach(settingField);
+				showDependent();
+				root.querySelectorAll('input').forEach((field) => {
+					field.addEventListener('change', () => { showDependent(); paginate(); });
+				});
+			} catch (error) {
+				Homey.alert(error.message || error, 'error');
+			} finally {
+				if (document.fonts) await document.fonts.ready;
+				if (steps.length) paginate();
+				Homey.hideLoadingOverlay();
+			}
+		}
+
+		// A font that loads later makes the text longer.
+		if (document.fonts) document.fonts.addEventListener('loadingdone', () => { if (steps.length) paginate(); });
+		// The first page goes back to the view before (Homey's own Previous is off for this view).
+		part('back').addEventListener('click', () => {
+			if (page === 0) {
+				Homey.showView(backView);
+				return;
+			}
+			page -= 1;
+			showPage();
+		});
+
+		part('next').addEventListener('click', async () => {
+			if (page < pages.length - 1) {
+				page += 1;
+				showPage();
+				return;
+			}
+			const button = part('next');
+			if (button.classList.contains('is-loading')) return;
+			button.classList.add('is-loading');
+			try {
+				// Pairing returns the device to create; repair goes back to its menu.
+				const result = await Homey.emit(`${VIEW}_set`, { settings: formValues() });
+				if (result && result.device) {
+					await Homey.createDevice(result.device);
+					Homey.done();
+					return;
+				}
+				Homey.showView((result && result.next) || 'repair_start');
+			} catch (error) {
+				button.classList.remove('is-loading');
+				Homey.alert(error.message || error, 'error');
+			}
+		});
+
+		load();
+	})();
+</script>

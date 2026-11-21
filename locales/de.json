@@ -16,7 +16,14 @@
   },
   "repair": {
     "select": "Gateway auswählen",
-    "save": "Speichern"
+    "save": "Speichern",
+    "start_title": "Einstellungen ändern",
+    "start_question": "Was möchtest du ändern?",
+    "start_saved": "Gespeichert.",
+    "start_gateway": "MQTT-Broker oder Gateway",
+    "nav_next": "Weiter",
+    "nav_previous": "Zurück",
+    "nav_close": "Schließen"
   },
   "migrating": "Gerät wird migriert. Bitte warten!",
   "errors": {
@@ -24,17 +31,57 @@
     "timeout": "Zeitüberschreitung bei der Verbindung zum MQTT-Broker __host__",
     "noGateway": "MQTT-Broker OK, aber kein OTGW gefunden",
     "connectFailed": "Verbindung zum MQTT-Broker fehlgeschlagen: __error__",
-    "controlDisabled": "Steuerung ist in den Geräteeinstellungen deaktiviert",
+    "controlDisabled": "Schalte das über Reparieren ein",
     "outOfRange": "Wert liegt außerhalb der Min/Max-Einstellungen",
     "notConnected": "MQTT ist nicht verbunden",
     "gatewayOffline": "OTGW ist offline",
-    "satDisabled": "SAT ist in den Geräteeinstellungen nicht aktiviert",
+    "satDisabled": "Schalte SAT über Reparieren ein",
     "thermostatInControl": "Heizungsregelung steht auf Thermostat",
-    "satNeedsV2": "SAT erfordert OTGW-Firmware 2 oder höher",
-    "boilerNotSupported": "Dein Kessel unterstützt das nicht"
+    "boilerNotSupported": "Dein Kessel unterstützt das nicht",
+    "invalidNumber": "__label__: gib einen Wert von __min__ bis __max__ ein",
+    "minAboveMax": "Der niedrigste Wert liegt über dem höchsten"
   },
   "status": {
     "brokerOffline": "MQTT-Broker ist offline",
     "disconnected": "MQTT getrennt"
+  },
+  "setup": {
+    "step_room": "Raumtemperatur",
+    "step_room_text": "Was Homey mit der Raumtemperatur tun darf.",
+    "step_sat": "SAT",
+    "step_sat_text": "SAT ist das smarte Thermostat im OTGW. Wenn es an ist, regelt es den Kessel statt deines Thermostats.",
+    "step_dhw": "Warmwasser",
+    "step_dhw_text": "Was Homey mit dem Warmwasser tun darf.",
+    "step_boiler": "Kessel",
+    "step_boiler_text": "Was Homey mit dem Kessel tun darf.",
+    "room_target_temp_control": "Raumtemperatur einstellen",
+    "room_target_temp_control_info": "Überschreibt den Sollwert deines Thermostats.",
+    "room_target_temp_control_off": "Raumtemperatur einstellen wird angeboten, sobald dein Thermostat zeigt, dass es das unterstützt.",
+    "room_target_temp_min": "Niedrigste Raumtemperatur (°C)",
+    "room_target_temp_max": "Höchste Raumtemperatur (°C)",
+    "room_target_temp_step": "Temperaturschritt (°C)",
+    "room_target_temp_step_info": "Schritt der Zieltemperatur in Homey.",
+    "class_thermostat": "Als Thermostat anzeigen",
+    "class_thermostat_info": "Homey behandelt den OTGW als Thermostat. Wenn SAT regelt, stellt es das SAT-Ziel ein.",
+    "sat_control": "SAT verwenden",
+    "sat_control_info": "Zeigt SAT in Homey. Die Zieltemperatur stellt dann das SAT-Ziel ein.",
+    "dhw_target_temp_control": "Warmwassertemperatur einstellen",
+    "dhw_target_temp_control_info": "Unter 60 °C besteht Legionellengefahr.",
+    "dhw_target_temp_control_off": "Dein Kessel unterstützt das Einstellen der Warmwassertemperatur nicht.",
+    "dhw_target_temp_min": "Niedrigste Warmwassertemperatur (°C)",
+    "dhw_target_temp_max": "Höchste Warmwassertemperatur (°C)",
+    "dhw_block_control": "Warmwasser sperren",
+    "dhw_block_control_info": "Nicht jeder Kessel unterstützt das.",
+    "boiler_target_temp_control": "Max. Kesseltemperatur einstellen",
+    "boiler_target_temp_control_info": "Die höchste Wassertemperatur, auf die der Kessel heizt.",
+    "boiler_target_temp_control_sat_info": "Dein Kessel akzeptiert das nicht. Es begrenzt dann nur SAT.",
+    "boiler_target_temp_control_off": "Dein Kessel unterstützt das Einstellen der Max.-Temperatur nicht.",
+    "boiler_target_temp_min": "Niedrigste Max.-Kesseltemperatur (°C)",
+    "boiler_target_temp_max": "Höchste Max.-Kesseltemperatur (°C)"
+  },
+  "settings_view": {
+    "on": "An",
+    "off": "Aus",
+    "not_available": "Nicht verfügbar"
   }
 }

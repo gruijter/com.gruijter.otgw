@@ -16,7 +16,14 @@
   },
   "repair": {
     "select": "Seleccionar gateway",
-    "save": "Guardar"
+    "save": "Guardar",
+    "start_title": "Cambiar ajustes",
+    "start_question": "¿Qué quieres cambiar?",
+    "start_saved": "Guardado.",
+    "start_gateway": "Broker MQTT o gateway",
+    "nav_next": "Siguiente",
+    "nav_previous": "Anterior",
+    "nav_close": "Cerrar"
   },
   "migrating": "El dispositivo se está migrando. ¡Espere, por favor!",
   "errors": {
@@ -24,17 +31,57 @@
     "timeout": "Tiempo de conexión al broker MQTT __host__ agotado",
     "noGateway": "Broker MQTT OK, pero no se encontró ningún OTGW",
     "connectFailed": "No se pudo conectar al broker MQTT: __error__",
-    "controlDisabled": "El control está desactivado en los ajustes del dispositivo",
+    "controlDisabled": "Actívalo mediante Reparar",
     "outOfRange": "El valor está fuera de los ajustes mín./máx.",
     "notConnected": "MQTT no está conectado",
     "gatewayOffline": "OTGW está desconectado",
-    "satDisabled": "SAT no está activado en los ajustes del dispositivo",
+    "satDisabled": "Activa SAT mediante Reparar",
     "thermostatInControl": "El control de calefacción está en Termostato",
-    "satNeedsV2": "SAT requiere el firmware OTGW 2 o superior",
-    "boilerNotSupported": "Tu caldera no admite esto"
+    "boilerNotSupported": "Tu caldera no admite esto",
+    "invalidNumber": "__label__: introduce un valor de __min__ a __max__",
+    "minAboveMax": "El valor mínimo es mayor que el máximo"
   },
   "status": {
     "brokerOffline": "El broker MQTT está desconectado",
     "disconnected": "MQTT desconectado"
+  },
+  "setup": {
+    "step_room": "Temperatura ambiente",
+    "step_room_text": "Qué puede hacer Homey con la temperatura ambiente.",
+    "step_sat": "SAT",
+    "step_sat_text": "SAT es el termostato inteligente del OTGW. Si está activo, controla la caldera en lugar de tu termostato.",
+    "step_dhw": "Agua caliente",
+    "step_dhw_text": "Qué puede hacer Homey con el agua caliente.",
+    "step_boiler": "Caldera",
+    "step_boiler_text": "Qué puede hacer Homey con la caldera.",
+    "room_target_temp_control": "Ajustar la temperatura ambiente",
+    "room_target_temp_control_info": "Sustituye la consigna de tu termostato.",
+    "room_target_temp_control_off": "Ajustar la temperatura ambiente estará disponible cuando tu termostato muestre que lo admite.",
+    "room_target_temp_min": "Temperatura ambiente mínima (°C)",
+    "room_target_temp_max": "Temperatura ambiente máxima (°C)",
+    "room_target_temp_step": "Paso de temperatura (°C)",
+    "room_target_temp_step_info": "Paso de la temperatura objetivo en Homey.",
+    "class_thermostat": "Mostrar como termostato",
+    "class_thermostat_info": "Homey trata el OTGW como termostato. Cuando SAT controla, ajusta el objetivo de SAT.",
+    "sat_control": "Usar SAT",
+    "sat_control_info": "Muestra SAT en Homey. La temperatura objetivo ajusta entonces el objetivo de SAT.",
+    "dhw_target_temp_control": "Ajustar la temperatura del agua caliente",
+    "dhw_target_temp_control_info": "Por debajo de 60 °C hay riesgo de legionela.",
+    "dhw_target_temp_control_off": "Tu caldera no permite ajustar la temperatura del agua caliente.",
+    "dhw_target_temp_min": "Temperatura mínima del agua caliente (°C)",
+    "dhw_target_temp_max": "Temperatura máxima del agua caliente (°C)",
+    "dhw_block_control": "Bloquear el agua caliente",
+    "dhw_block_control_info": "No todas las calderas lo admiten.",
+    "boiler_target_temp_control": "Ajustar la temperatura máx. de la caldera",
+    "boiler_target_temp_control_info": "La temperatura máxima del agua a la que calienta la caldera.",
+    "boiler_target_temp_control_sat_info": "Tu caldera no lo acepta. Entonces solo limita a SAT.",
+    "boiler_target_temp_control_off": "Tu caldera no permite ajustar la temperatura máxima.",
+    "boiler_target_temp_min": "Mínima temperatura máx. de la caldera (°C)",
+    "boiler_target_temp_max": "Máxima temperatura máx. de la caldera (°C)"
+  },
+  "settings_view": {
+    "on": "Activado",
+    "off": "Desactivado",
+    "not_available": "No disponible"
   }
 }

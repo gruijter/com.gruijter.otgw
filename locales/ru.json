@@ -16,7 +16,14 @@
   },
   "repair": {
     "select": "Выберите шлюз",
-    "save": "Сохранить"
+    "save": "Сохранить",
+    "start_title": "Изменить настройки",
+    "start_question": "Что вы хотите изменить?",
+    "start_saved": "Сохранено.",
+    "start_gateway": "MQTT-брокер или шлюз",
+    "nav_next": "Далее",
+    "nav_previous": "Назад",
+    "nav_close": "Закрыть"
   },
   "migrating": "Выполняется миграция устройства. Пожалуйста, подождите!",
   "errors": {
@@ -24,17 +31,57 @@
     "timeout": "Истекло время подключения к MQTT-брокеру __host__",
     "noGateway": "MQTT-брокер в порядке, но OTGW не найден",
     "connectFailed": "Не удалось подключиться к MQTT-брокеру: __error__",
-    "controlDisabled": "Управление отключено в настройках устройства",
+    "controlDisabled": "Включите это через «Исправить»",
     "outOfRange": "Значение выходит за пределы настроек мин./макс.",
     "notConnected": "MQTT не подключён",
     "gatewayOffline": "OTGW не в сети",
-    "satDisabled": "SAT не включён в настройках устройства",
+    "satDisabled": "Включите SAT через «Исправить»",
     "thermostatInControl": "Управление отоплением установлено на «Термостат»",
-    "satNeedsV2": "Для SAT требуется прошивка OTGW 2 или новее",
-    "boilerNotSupported": "Ваш котёл это не поддерживает"
+    "boilerNotSupported": "Ваш котёл это не поддерживает",
+    "invalidNumber": "__label__: введите значение от __min__ до __max__",
+    "minAboveMax": "Минимальное значение больше максимального"
   },
   "status": {
     "brokerOffline": "MQTT-брокер не в сети",
     "disconnected": "MQTT отключён"
+  },
+  "setup": {
+    "step_room": "Температура в комнате",
+    "step_room_text": "Что Homey может делать с температурой в комнате.",
+    "step_sat": "SAT",
+    "step_sat_text": "SAT — умный термостат в OTGW. Когда он включён, он управляет котлом вместо вашего термостата.",
+    "step_dhw": "Горячая вода",
+    "step_dhw_text": "Что Homey может делать с горячей водой.",
+    "step_boiler": "Котёл",
+    "step_boiler_text": "Что Homey может делать с котлом.",
+    "room_target_temp_control": "Задавать температуру в комнате",
+    "room_target_temp_control_info": "Заменяет уставку вашего термостата.",
+    "room_target_temp_control_off": "Задание температуры станет доступно, когда термостат покажет, что поддерживает это.",
+    "room_target_temp_min": "Минимальная температура (°C)",
+    "room_target_temp_max": "Максимальная температура (°C)",
+    "room_target_temp_step": "Шаг температуры (°C)",
+    "room_target_temp_step_info": "Шаг целевой температуры в Homey.",
+    "class_thermostat": "Показывать как термостат",
+    "class_thermostat_info": "Homey считает OTGW термостатом. Когда управляет SAT, он задаёт цель SAT.",
+    "sat_control": "Использовать SAT",
+    "sat_control_info": "Показывает SAT в Homey. Целевая температура тогда задаёт цель SAT.",
+    "dhw_target_temp_control": "Задавать температуру горячей воды",
+    "dhw_target_temp_control_info": "Ниже 60 °C есть риск легионеллы.",
+    "dhw_target_temp_control_off": "Ваш котёл не поддерживает задание температуры горячей воды.",
+    "dhw_target_temp_min": "Минимальная температура горячей воды (°C)",
+    "dhw_target_temp_max": "Максимальная температура горячей воды (°C)",
+    "dhw_block_control": "Блокировать горячую воду",
+    "dhw_block_control_info": "Не все котлы это поддерживают.",
+    "boiler_target_temp_control": "Задавать макс. температуру котла",
+    "boiler_target_temp_control_info": "Максимальная температура воды, до которой греет котёл.",
+    "boiler_target_temp_control_sat_info": "Ваш котёл это не принимает. Тогда это ограничивает только SAT.",
+    "boiler_target_temp_control_off": "Ваш котёл не поддерживает задание макс. температуры.",
+    "boiler_target_temp_min": "Наименьшая макс. температура котла (°C)",
+    "boiler_target_temp_max": "Наибольшая макс. температура котла (°C)"
+  },
+  "settings_view": {
+    "on": "Вкл",
+    "off": "Выкл",
+    "not_available": "Недоступно"
   }
 }

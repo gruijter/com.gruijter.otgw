@@ -16,7 +16,14 @@
   },
   "repair": {
     "select": "اختر البوابة",
-    "save": "حفظ"
+    "save": "حفظ",
+    "start_title": "تغيير الإعدادات",
+    "start_question": "ما الذي تريد تغييره؟",
+    "start_saved": "تم الحفظ.",
+    "start_gateway": "وسيط MQTT أو البوابة",
+    "nav_next": "التالي",
+    "nav_previous": "السابق",
+    "nav_close": "إغلاق"
   },
   "migrating": "جارٍ ترحيل الجهاز. يرجى الانتظار!",
   "errors": {
@@ -24,17 +31,57 @@
     "timeout": "انتهت مهلة الاتصال بوسيط MQTT __host__",
     "noGateway": "وسيط MQTT يعمل، ولكن لم يتم العثور على OTGW",
     "connectFailed": "تعذر الاتصال بوسيط MQTT: __error__",
-    "controlDisabled": "التحكم معطل في إعدادات الجهاز",
+    "controlDisabled": "فعّل ذلك عبر إصلاح",
     "outOfRange": "القيمة خارج إعدادات الحد الأدنى/الأقصى",
     "notConnected": "MQTT غير متصل",
     "gatewayOffline": "OTGW غير متصل",
-    "satDisabled": "SAT غير مفعّل في إعدادات الجهاز",
+    "satDisabled": "فعّل SAT عبر إصلاح",
     "thermostatInControl": "التحكم في التدفئة مضبوط على منظم الحرارة",
-    "satNeedsV2": "يتطلب SAT برنامج OTGW الثابت 2 أو أحدث",
-    "boilerNotSupported": "المرجل الخاص بك لا يدعم ذلك"
+    "boilerNotSupported": "المرجل الخاص بك لا يدعم ذلك",
+    "invalidNumber": "__label__: أدخل قيمة من __min__ إلى __max__",
+    "minAboveMax": "القيمة الدنيا أعلى من القصوى"
   },
   "status": {
     "brokerOffline": "وسيط MQTT غير متصل",
     "disconnected": "تم قطع اتصال MQTT"
+  },
+  "setup": {
+    "step_room": "درجة حرارة الغرفة",
+    "step_room_text": "ما يمكن لـ Homey فعله بدرجة حرارة الغرفة.",
+    "step_sat": "SAT",
+    "step_sat_text": "SAT هو الترموستات الذكي في OTGW. عند تشغيله يتحكم في المرجل بدلاً من الترموستات.",
+    "step_dhw": "الماء الساخن",
+    "step_dhw_text": "ما يمكن لـ Homey فعله بالماء الساخن.",
+    "step_boiler": "المرجل",
+    "step_boiler_text": "ما يمكن لـ Homey فعله بالمرجل.",
+    "room_target_temp_control": "ضبط درجة حرارة الغرفة",
+    "room_target_temp_control_info": "يستبدل نقطة الضبط في الترموستات.",
+    "room_target_temp_control_off": "سيتوفر ضبط درجة حرارة الغرفة عندما يُظهر الترموستات أنه يدعم ذلك.",
+    "room_target_temp_min": "أدنى درجة حرارة للغرفة (°م)",
+    "room_target_temp_max": "أعلى درجة حرارة للغرفة (°م)",
+    "room_target_temp_step": "خطوة درجة الحرارة (°م)",
+    "room_target_temp_step_info": "خطوة درجة الحرارة المستهدفة في Homey.",
+    "class_thermostat": "عرض كترموستات",
+    "class_thermostat_info": "يتعامل Homey مع OTGW كترموستات. عندما يتحكم SAT، يضبط هدف SAT.",
+    "sat_control": "استخدام SAT",
+    "sat_control_info": "يعرض SAT في Homey. عندها تضبط درجة الحرارة المستهدفة هدف SAT.",
+    "dhw_target_temp_control": "ضبط درجة حرارة الماء الساخن",
+    "dhw_target_temp_control_info": "دون 60 °م هناك خطر الليجيونيلا.",
+    "dhw_target_temp_control_off": "المرجل لا يدعم ضبط درجة حرارة الماء الساخن.",
+    "dhw_target_temp_min": "أدنى درجة حرارة للماء الساخن (°م)",
+    "dhw_target_temp_max": "أعلى درجة حرارة للماء الساخن (°م)",
+    "dhw_block_control": "حظر الماء الساخن",
+    "dhw_block_control_info": "لا تدعم كل المراجل ذلك.",
+    "boiler_target_temp_control": "ضبط أقصى درجة حرارة للمرجل",
+    "boiler_target_temp_control_info": "أعلى درجة حرارة للماء يسخنها المرجل.",
+    "boiler_target_temp_control_sat_info": "المرجل لا يقبل ذلك. عندها يحدّ من SAT فقط.",
+    "boiler_target_temp_control_off": "المرجل لا يدعم ضبط أقصى درجة حرارة.",
+    "boiler_target_temp_min": "أدنى قيمة لأقصى حرارة المرجل (°م)",
+    "boiler_target_temp_max": "أعلى قيمة لأقصى حرارة المرجل (°م)"
+  },
+  "settings_view": {
+    "on": "تشغيل",
+    "off": "إيقاف",
+    "not_available": "غير متاح"
   }
 }

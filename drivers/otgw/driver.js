@@ -24,6 +24,9 @@ const mqtt = require('mqtt');
 const net = require('net');
 const util = require('util');
 const BrokerScanner = require('../../lib/BrokerScanner');
+const PairSetup = require('../../lib/PairSetup');
+const SettingsView = require('../../lib/SettingsView');
+const Support = require('../../lib/Support');
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
@@ -59,19 +62,38 @@ const capabilities = [
   // dhw_block_onoff and the SAT capabilities are added on demand from device settings
 ];
 
+const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat'];
+
+// the capabilities of a device with these settings, in tile order
+const capabilitiesFor = (settings) => [
+  ...capabilities,
+  ...(settings.dhw_block_control ? ['dhw_block_onoff'] : []),
+  ...(settings.sat_control ? SAT_CAPABILITIES : []),
+];
+
+// the support of a discovered gateway, from its retained topics
+const gatewaySupport = (gateway) => {
+  const support = new Support();
+  support.setSat(gateway.sat === true && !(parseInt(gateway.version, 10) < 2));
+  support.setBoilerUnsupported(gateway.unsupported);
+  return support;
+};
+
 class MyDriver extends Driver {
 
   async onInit() {
-    this.ds = {
-      deviceCapabilities: capabilities,
-    };
     this.log('OTGW driver has been initialized');
+  }
+
+  capabilitiesFor(settings) {
+    return capabilitiesFor(settings);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
   async onPair(session) {
-    let settings = null;
+    let mqttSettings = null;
     let discovered = [];
+    let gateway = null;
     // started right away, so the result is ready when the view asks for it
     const brokerScan = this.scanBrokers();
 
@@ -79,37 +101,92 @@ class MyDriver extends Driver {
 
     session.setHandler('get_settings', () => null);
 
-    session.setHandler('mqtt', async (mqttSettings) => {
-      discovered = await this.findGateways(mqttSettings);
-      settings = mqttSettings;
+    session.setHandler('mqtt', async (settings) => {
+      discovered = await this.findGateways(settings);
+      mqttSettings = settings;
       await session.showView('list_devices');
       return discovered;
     });
 
-    session.setHandler('list_devices', async () => {
-      const valueTopic = this.valueTopic(settings);
-      return discovered.map(({ uid, online, version }) => ({
-        name: online ? `OTGW ${uid}` : `OTGW ${uid} (${this.homey.__('pair.offline')})`,
-        data: { id: uid },
-        capabilities,
-        settings: {
-          ...settings,
-          uid,
-          topic: valueTopic + uid,
-          ...(version && { firmware_otgw: version }),
+    session.setHandler('list_devices', async () => discovered.map(({ uid, online }) => ({
+      name: online ? `OTGW ${uid}` : `OTGW ${uid} (${this.homey.__('pair.offline')})`,
+      data: { id: uid },
+    })));
+
+    session.setHandler('list_devices_selection', (devices) => {
+      const uid = devices && devices[0] && devices[0].data.id;
+      gateway = discovered.find((gw) => gw.uid === uid) || null;
+    });
+
+    session.setHandler('setup_get', async () => {
+      if (!gateway) throw Error(this.homey.__('errors.noGateway'));
+      return { ...PairSetup.getSetup(this.homey, { support: gatewaySupport(gateway), settings: PairSetup.defaults() }), back: 'list_devices' };
+    });
+
+    session.setHandler('setup_set', async ({ settings: values } = {}) => {
+      if (!gateway || !mqttSettings) throw Error(this.homey.__('errors.noGateway'));
+      const support = gatewaySupport(gateway);
+      const chosen = PairSetup.parseSetup(this.homey, { support, settings: PairSetup.defaults(), values });
+      const settings = {
+        ...mqttSettings,
+        uid: gateway.uid,
+        topic: this.valueTopic(mqttSettings) + gateway.uid,
+        ...(gateway.version && { firmware_otgw: gateway.version }),
+        ...chosen,
+      };
+      return {
+        device: {
+          name: `OTGW ${gateway.uid}`,
+          data: { id: gateway.uid },
+          capabilities: capabilitiesFor(settings),
+          settings: { ...settings, ...SettingsView.texts(this.homey, settings, support) },
+          store: { support: support.toJSON() },
         },
-      }));
+      };
     });
   }
 
-  // links an existing device to another gateway, e.g. after the OTGW got a new board (new uid).
-  // data.id cannot be changed by an app; the device only uses the uid and topic settings.
+  // a menu: another broker or gateway, or one setup step. data.id cannot be changed by an app;
+  // the device only uses the uid and topic settings.
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
   async onRepair(session, device) {
     this.log('Repairing of device started', device.getName());
-    let settings = null;
+    let mqttSettings = null;
     let discovered = [];
+    let stepIds = null;
+    let saved = false;
     const brokerScan = this.scanBrokers();
+
+    session.setHandler('start_get', () => ({
+      saved,
+      choices: [
+        { id: 'gateway', label: this.homey.__('repair.start_gateway') },
+        ...PairSetup.stepsFor(device.support, device.getSettings())
+          .map((st) => ({ id: st.id, label: this.homey.__(`setup.step_${st.id}`) })),
+      ],
+    }));
+
+    session.setHandler('start_set', (id) => {
+      saved = false;
+      if (id === 'gateway') return 'mqtt_settings';
+      stepIds = [id];
+      return 'setup';
+    });
+
+    session.setHandler('setup_get', () => ({
+      ...PairSetup.getSetup(this.homey, { support: device.support, settings: device.getSettings(), stepIds }),
+      back: 'repair_start',
+    }));
+
+    session.setHandler('setup_set', async ({ settings: values } = {}) => {
+      const chosen = PairSetup.parseSetup(this.homey, {
+        support: device.support, settings: device.getSettings(), stepIds, values,
+      });
+      this.log('new settings:', chosen);
+      await device.applySetup(chosen);
+      saved = true;
+      return { next: 'repair_start' };
+    });
 
     session.setHandler('discover_brokers', () => brokerScan);
 
@@ -122,21 +199,24 @@ class MyDriver extends Driver {
       };
     });
 
-    session.setHandler('mqtt', async (mqttSettings) => {
-      discovered = await this.findGateways(mqttSettings);
-      settings = mqttSettings;
+    session.setHandler('mqtt', async (settings) => {
+      discovered = await this.findGateways(settings);
+      mqttSettings = settings;
       await session.showView('select_gateway');
       return discovered;
     });
 
     session.setHandler('list_gateways', () => ({ gateways: discovered, current: device.getSettings().uid }));
 
+    // another gateway can have other support: its retained facts replace the learned ones
     session.setHandler('select_gateway', async (uid) => {
-      if (!settings || !discovered.some((gw) => gw.uid === uid)) throw Error(this.homey.__('errors.noGateway'));
-      const newSettings = { ...settings, uid, topic: this.valueTopic(settings) + uid };
+      const gateway = discovered.find((gw) => gw.uid === uid);
+      if (!mqttSettings || !gateway) throw Error(this.homey.__('errors.noGateway'));
+      const newSettings = { ...mqttSettings, uid, topic: this.valueTopic(mqttSettings) + uid };
       this.log('new settings:', this.redact(newSettings));
-      await device.setSettings(newSettings);
-      device.restartDevice(1000).catch((error) => this.error(error));
+      const support = uid === device.getSettings().uid ? device.support : gatewaySupport(gateway);
+      await device.applySetup(newSettings, support);
+      saved = true;
       return true;
     });
 
@@ -231,28 +311,35 @@ class MyDriver extends Driver {
 
   async discoverGateways(mqttClient, searchTopic) {
     const gateways = new Map();
-    const versions = new Map();
-    const versionTopic = `${searchTopic}/otgw-firmware/version`;
-    // <top topic>/value/<uid> holds the retained online/offline status, the version is retained in newer firmware
+    const facts = new Map();
+    const fact = (uid, key, value) => facts.set(uid, { ...facts.get(uid), [key]: value });
+    // retained: <top topic>/value/<uid> the online/offline status; version, boiler support and SAT in newer firmware
+    const factTopics = {
+      '/otgw-firmware/version': 'version',
+      '/otgw-firmware/boiler/unsupported_msgids': 'unsupported',
+      '/sat/enabled': 'sat',
+    };
+    const topics = [searchTopic, ...Object.keys(factTopics).map((sub) => `${searchTopic}${sub}`)];
     const messageListener = (topic, message) => {
       this.log(`message received from topic: ${topic}`, message.toString());
-      const parts = topic.split('/');
-      if (topic.endsWith('/otgw-firmware/version')) {
-        versions.set(parts[parts.length - 3], message.toString());
+      const sub = Object.keys(factTopics).find((end) => topic.endsWith(end));
+      if (sub) {
+        const uid = topic.slice(0, -sub.length).split('/').pop();
+        fact(uid, factTopics[sub], sub === '/sat/enabled' ? true : message.toString());
         return;
       }
-      const uid = parts.pop();
+      const uid = topic.split('/').pop();
       if (uid) gateways.set(uid, message.toString() !== 'offline');
     };
     const errorListener = (error) => this.error(error);
     mqttClient.on('error', errorListener);
     mqttClient.on('message', messageListener);
-    await mqttClient.subscribeAsync([searchTopic, versionTopic]);
+    await mqttClient.subscribeAsync(topics);
     await setTimeoutPromise(1500); // the retained messages arrive right after subscribing
-    await mqttClient.unsubscribeAsync([searchTopic, versionTopic]);
+    await mqttClient.unsubscribeAsync(topics);
     mqttClient.removeListener('message', messageListener);
     mqttClient.removeListener('error', errorListener);
-    return [...gateways].map(([uid, online]) => ({ uid, online, version: versions.get(uid) }));
+    return [...gateways].map(([uid, online]) => ({ uid, online, ...facts.get(uid) }));
   }
 
 }

@@ -21,6 +21,8 @@ along with com.gruijter.otgw.  If not, see <http://www.gnu.org/licenses/>.
 
 const { Device } = require('homey');
 const DeviceMigrator = require('../../lib/DeviceMigrator');
+const SettingsView = require('../../lib/SettingsView');
+const Support = require('../../lib/Support');
 
 const major = (version) => parseInt(version, 10);
 
@@ -79,10 +81,12 @@ class MyDevice extends Device {
   async onInit() {
     try {
       this.settings = this.getSettings();
+      this.support = new Support(this.getStoreValue('support'));
       this.gwValueTopic = this.settings.topic; // OTGW/value/otgw-A31F222A38AD
       this.gwSetTopic = this.settings.topic.replace(/\/value\/([^/]+)$/, '/set/$1'); // OTGW/set/otgw-A31F222A38AD
 
       await this.migrate();
+      await SettingsView.update(this).catch((error) => this.error(error));
       await this.connectOTGW();
       this.registerListeners();
 
@@ -101,12 +105,7 @@ class MyDevice extends Device {
   async migrate() {
     try {
       this.log(`checking device migration for ${this.getName()}`);
-      const correctCaps = [...this.driver.ds.deviceCapabilities];
-      if (this.settings.dhw_block_control) correctCaps.push('dhw_block_onoff');
-      if (this.settings.sat_control) {
-        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat');
-      }
-      const rebuilt = await DeviceMigrator.migrateCapabilities(this, correctCaps);
+      const rebuilt = await DeviceMigrator.migrateCapabilities(this, this.driver.capabilitiesFor(this.settings));
 
       const deviceClass = this.settings.class_thermostat ? 'thermostat' : 'other';
       if (this.getClass() !== deviceClass) {
@@ -126,20 +125,24 @@ class MyDevice extends Device {
     this.log('Device added', this.getName());
   }
 
-  async onSettings({ newSettings, changedKeys }) {
-    this.log('Settings changed', changedKeys, this.driver.redact(newSettings));
-    if (changedKeys.includes('sat_control') && newSettings.sat_control
-      && !(major(newSettings.firmware_otgw) >= 2)) throw Error(this.homey.__('errors.satNeedsV2'));
-    const mqttKeys = ['host', 'port', 'tls', 'username', 'password'];
-    if (mqttKeys.some((key) => changedKeys.includes(key))) {
-      try {
-        const testClient = await this.driver.connectMQTT(newSettings);
-        await testClient.endAsync(true);
-      } catch (error) {
-        throw Error(this.homey.__('errors.connectFailed', { error: error.message || error }));
-      }
+  // settings chosen in pair or repair; the settings page only shows them (lib/SettingsView.js)
+  async applySetup(settings, support) {
+    if (support) {
+      this.support = support;
+      await this.setStoreValue('support', support.toJSON());
     }
-    this.restartDevice(1000).catch((error) => this.error(error));
+    await this.setSettings(settings);
+    this.settings = this.getSettings();
+    await SettingsView.update(this);
+    await this.restartDevice(1000);
+  }
+
+  // a learned support fact is kept, and shown on the settings page
+  supportChanged(changed) {
+    if (!changed) return;
+    this.setStoreValue('support', this.support.toJSON())
+      .then(() => SettingsView.update(this))
+      .catch((error) => this.error(error));
   }
 
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
@@ -328,11 +331,14 @@ class MyDevice extends Device {
 
   // the SAT setting is opt-in, and switched off when the firmware goes below 2
   async onFirmwareVersion(version) {
-    if (!(major(version) >= 2) && this.getSettings().sat_control) {
-      this.log(`firmware ${version} has no SAT: disabling the SAT setting`);
-      await this.setSettings({ firmware_otgw: version, sat_control: false });
-      await this.restartDevice(1000);
-      return;
+    if (!(major(version) >= 2)) {
+      // a downgraded gateway can leave its retained sat/enabled on the broker
+      this.supportChanged(this.support.setSat(false));
+      if (this.getSettings().sat_control) {
+        this.log(`firmware ${version} has no SAT: disabling the SAT setting`);
+        await this.applySetup({ firmware_otgw: version, sat_control: false });
+        return;
+      }
     }
     this.setSetting('firmware_otgw', version);
   }
@@ -354,14 +360,16 @@ class MyDevice extends Device {
     return true;
   }
 
-  // the boiler answered Unknown-DataId to this message, e.g. '57W' for a MaxTSet write (fw 1.7.10+ and 2.x)
-  checkBoilerSupport(msgId) {
-    if (this.boilerUnsupported.has(msgId)) throw Error(this.homey.__('errors.boilerNotSupported'));
+  // the boiler answered Unknown-DataId to a write of this MsgID (lib/Support.js)
+  checkBoilerWrite(msgId) {
+    if (this.support.boilerWrite(msgId) === Support.NO) throw Error(this.homey.__('errors.boilerNotSupported'));
   }
 
   async setMaxTargetTempBoiler(temp, source) {
     if (!this.settings.boiler_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
-    this.checkBoilerSupport('57W');
+    // a boiler that refuses SH= (MsgID 57) can still get the limit through SAT's own max
+    const refused = this.support.boilerWrite(57) === Support.NO;
+    if (!this.settings.sat_control) this.checkBoilerWrite(57);
     if (temp > this.settings.boiler_target_temp_max
       || temp < this.settings.boiler_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
     if (this.settings.sat_control) {
@@ -369,14 +377,14 @@ class MyDevice extends Device {
       if (this.satInControl() && temp > 80) throw Error(this.homey.__('errors.outOfRange'));
       await this.publishSet('sat/max_setpoint', String(Math.min(temp, 80)));
     }
-    await this.publishCommand(`SH=${temp}`);
+    if (!refused) await this.publishCommand(`SH=${temp}`);
     this.log(`Boiler Target Temperature set by ${source} to ${temp}`);
     return true;
   }
 
   async setTargetTempDhw(temp, source) {
     if (!this.settings.dhw_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
-    this.checkBoilerSupport('56W');
+    this.checkBoilerWrite(56);
     if (temp > this.settings.dhw_target_temp_max
       || temp < this.settings.dhw_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
     await this.publishCommand(`SW=${temp}`);
@@ -411,7 +419,6 @@ class MyDevice extends Device {
     await this.endClient();
     this.climateCurrent = false;
     this.satProblems = {};
-    this.boilerUnsupported = new Set();
 
     const handleMessage = (topic, message) => {
       try {
@@ -432,9 +439,15 @@ class MyDevice extends Device {
           return;
         }
         if (short === '/otgw-firmware/boiler/unsupported_msgids') {
-          this.boilerUnsupported = new Set(message.toString().split(',').map((id) => id.trim()).filter(Boolean));
+          this.supportChanged(this.support.setBoilerUnsupported(message.toString()));
           return;
         }
+        // MsgID 9 is read by the thermostat: it accepts a room setpoint override (TT=)
+        if (short === '/TrOverride') {
+          this.supportChanged(this.support.noteThermostatRead(9));
+          return;
+        }
+        if (short === '/sat/enabled' && !(major(this.getSettings().firmware_otgw) < 2)) this.supportChanged(this.support.setSat(true));
         if (short === '/otgw-firmware/command_dropped') {
           this.onCommandDropped(message.toString());
           return;

@@ -1,0 +1,61 @@
+<form class="homey-form" onsubmit="return false;" data-view="repair_start">
+	<fieldset class="homey-form-fieldset">
+		<p class="homey-subtitle" id="saved" style="display: none;"></p>
+		<legend class="homey-form-legend" data-i18n="repair.start_question"></legend>
+		<fieldset class="homey-form-radio-set" id="choice"></fieldset>
+	</fieldset>
+	<div class="otgw-nav-space"></div>
+	<div class="otgw-nav">
+		<button class="homey-button-transparent otgw-prev" id="startClose"></button>
+		<button class="homey-button-primary otgw-next" id="startNext"><span id="startNextText"></span><span class="homey-icon-arrow-right"></span></button>
+	</div>
+</form>
+<style>
+	/* Previous and Next fixed at the bottom, like Homey's own views (no Homey class for it). */
+	.otgw-nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: var(--homey-su-2); background: var(--homey-color-white); }
+	.otgw-prev { padding-left: 0; color: var(--homey-color-mono-60); }
+	.otgw-next { width: 50%; }
+	.otgw-nav-space { height: 88px; }
+</style>
+
+<script>
+	// The repair menu (drivers/otgw/driver.js onRepair), as in com.gruijter.powerhour.
+	// Own scope and its own form: the views of a repair session share one document (repair_start can
+	// show twice).
+	(() => {
+		const forms = document.querySelectorAll('form[data-view="repair_start"]');
+		const root = forms[forms.length - 1];
+		Homey.setTitle(Homey.__('repair.start_title'));
+		root.querySelector('[data-i18n]').textContent = Homey.__('repair.start_question');
+		root.querySelector('#startNextText').textContent = Homey.__('repair.nav_next');
+		root.querySelector('#startClose').textContent = Homey.__('repair.nav_close');
+		root.querySelector('#startClose').addEventListener('click', () => Homey.done());
+		const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+		const set = root.querySelector('#choice');
+		// The choices from the driver: broker or gateway, and each setup step.
+		Homey.emit('start_get').then(({ choices, saved }) => {
+			if (saved) {
+				const note = root.querySelector('#saved');
+				note.textContent = Homey.__('repair.start_saved');
+				note.style.display = '';
+			}
+			choices.forEach((c, i) => {
+				const label = el('label', { className: 'homey-form-radio' });
+				label.appendChild(el('input', {
+					className: 'homey-form-radio-input', type: 'radio', name: 'choice', value: c.id, checked: i === 0,
+				}));
+				label.appendChild(el('span', { className: 'homey-form-radio-checkmark' }));
+				label.appendChild(el('span', { className: 'homey-form-radio-text', textContent: c.label }));
+				set.appendChild(label);
+			});
+		}).catch((error) => Homey.alert(error.message || error, 'error'))
+			.finally(() => Homey.hideLoadingOverlay());
+
+		root.querySelector('#startNext').addEventListener('click', () => {
+			const checked = root.querySelector('input[name="choice"]:checked');
+			if (!checked) return;
+			Homey.emit('start_set', checked.value).then((view) => Homey.showView(view))
+				.catch((error) => Homey.alert(error.message || error, 'error'));
+		});
+	})();
+</script>
