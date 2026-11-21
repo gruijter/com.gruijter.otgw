@@ -60,6 +60,7 @@ const map = {
   '/sat/enabled': (val) => ['heating_control', val === 'true' ? 'sat' : 'thermostat'], // true / false
   '/sat/active': (val) => ['sat_active', val === 'true'], // true / false
   '/sat/safety_tripped': (val) => ['alarm_sat_tripped', val === 'true'], // true / false
+  '/sat/mode': (val) => ['sat_mode', val], // off / continuous / pwm: the burner control SAT actually runs
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/sat/ot_link_lost': (val) => ['alarm_problem.sat', val === 'true'], // no boiler reply for 30 s
@@ -101,7 +102,7 @@ class MyDevice extends Device {
       const correctCaps = [...this.driver.ds.deviceCapabilities];
       if (this.settings.dhw_block_control) correctCaps.push('dhw_block_onoff');
       if (this.settings.sat_control) {
-        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'alarm_sat_tripped', 'alarm_problem.sat');
+        correctCaps.push('heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat');
       }
       const rebuilt = await DeviceMigrator.migrateCapabilities(this, correctCaps);
 

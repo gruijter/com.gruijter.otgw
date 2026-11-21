@@ -3886,6 +3886,85 @@
       "uiComponent": "sensor",
       "icon": "./assets/sat.svg"
     },
+    "sat_mode": {
+      "type": "enum",
+      "title": {
+        "en": "SAT mode",
+        "nl": "SAT modus",
+        "da": "SAT-tilstand",
+        "de": "SAT-Modus",
+        "es": "Modo SAT",
+        "fr": "Mode SAT",
+        "it": "Modalità SAT",
+        "no": "SAT-modus",
+        "sv": "SAT-läge",
+        "pl": "Tryb SAT",
+        "ru": "Режим SAT",
+        "ko": "SAT 모드",
+        "ar": "وضع SAT"
+      },
+      "values": [
+        {
+          "id": "off",
+          "title": {
+            "en": "Off",
+            "nl": "Uit",
+            "da": "Fra",
+            "de": "Aus",
+            "es": "Apagado",
+            "fr": "Arrêt",
+            "it": "Spento",
+            "no": "Av",
+            "sv": "Av",
+            "pl": "Wyłączony",
+            "ru": "Выкл",
+            "ko": "꺼짐",
+            "ar": "إيقاف"
+          }
+        },
+        {
+          "id": "continuous",
+          "title": {
+            "en": "Continuous",
+            "nl": "Continu",
+            "da": "Kontinuerlig",
+            "de": "Kontinuierlich",
+            "es": "Continuo",
+            "fr": "Continu",
+            "it": "Continuo",
+            "no": "Kontinuerlig",
+            "sv": "Kontinuerlig",
+            "pl": "Ciągły",
+            "ru": "Непрерывный",
+            "ko": "연속",
+            "ar": "مستمر"
+          }
+        },
+        {
+          "id": "pwm",
+          "title": {
+            "en": "PWM",
+            "nl": "PWM",
+            "da": "PWM",
+            "de": "PWM",
+            "es": "PWM",
+            "fr": "PWM",
+            "it": "PWM",
+            "no": "PWM",
+            "sv": "PWM",
+            "pl": "PWM",
+            "ru": "PWM",
+            "ko": "PWM",
+            "ar": "PWM"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "./assets/sat_mode.svg"
+    },
     "sat_preset": {
       "type": "enum",
       "title": {
