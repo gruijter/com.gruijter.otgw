@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT-broker är offline",
-    "disconnected": "MQTT frånkopplad"
+    "disconnected": "MQTT frånkopplad",
+    "boilerLinkLost": "Ingen anslutning till pannan"
   },
   "setup": {
     "step_room": "Rumstemperatur",
@@ -115,9 +116,11 @@
     "returnAvg": "Medel retur värme"
   },
   "satProblem": {
-    "ot_link_lost": "SAT får inget svar från pannan.",
     "sh_rejected": "Pannan accepterar inte SAT:s maximala framledningstemperatur.",
-    "room_temp_lost": "SAT väntar på en rumstemperatur.",
+    "room_temp_lost": "Ingen rumstemperatur: SAT styr bara efter utetemperaturen.",
     "outside_temp_missing": "Ingen utetemperatur: termostaten styr."
+  },
+  "warning": {
+    "commandDropped": "Kommandot utfördes inte: __command__"
   }
 }

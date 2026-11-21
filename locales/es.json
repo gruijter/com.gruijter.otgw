@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "El broker MQTT está desconectado",
-    "disconnected": "MQTT desconectado"
+    "disconnected": "MQTT desconectado",
+    "boilerLinkLost": "Sin conexión con la caldera"
   },
   "setup": {
     "step_room": "Temperatura ambiente",
@@ -115,9 +116,11 @@
     "returnAvg": "Retorno medio calef."
   },
   "satProblem": {
-    "ot_link_lost": "SAT no recibe respuesta de la caldera.",
     "sh_rejected": "La caldera no acepta la temperatura máxima de impulsión de SAT.",
-    "room_temp_lost": "SAT espera una temperatura ambiente.",
+    "room_temp_lost": "Sin temperatura ambiente: SAT regula solo con la temperatura exterior.",
     "outside_temp_missing": "Sin temperatura exterior: controla el termostato."
+  },
+  "warning": {
+    "commandDropped": "Comando no ejecutado: __command__"
   }
 }

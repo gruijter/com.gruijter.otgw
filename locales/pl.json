@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "Broker MQTT jest offline",
-    "disconnected": "MQTT rozłączony"
+    "disconnected": "MQTT rozłączony",
+    "boilerLinkLost": "Brak połączenia z kotłem"
   },
   "setup": {
     "step_room": "Temperatura pokojowa",
@@ -115,9 +116,11 @@
     "returnAvg": "Śr. powrót CO"
   },
   "satProblem": {
-    "ot_link_lost": "SAT nie otrzymuje odpowiedzi z kotła.",
     "sh_rejected": "Kocioł nie akceptuje maksymalnej temperatury zasilania SAT.",
-    "room_temp_lost": "SAT czeka na temperaturę pokojową.",
+    "room_temp_lost": "Brak temperatury pokojowej: SAT steruje tylko według temperatury zewnętrznej.",
     "outside_temp_missing": "Brak temperatury zewnętrznej: steruje termostat."
+  },
+  "warning": {
+    "commandDropped": "Polecenie niewykonane: __command__"
   }
 }

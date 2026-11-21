@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT-broker er frakoblet",
-    "disconnected": "MQTT frakoblet"
+    "disconnected": "MQTT frakoblet",
+    "boilerLinkLost": "Ingen forbindelse med kjelen"
   },
   "setup": {
     "step_room": "Romtemperatur",
@@ -115,9 +116,11 @@
     "returnAvg": "Snitt retur varme"
   },
   "satProblem": {
-    "ot_link_lost": "SAT får ikke svar fra kjelen.",
     "sh_rejected": "Kjelen godtar ikke SATs maksimale turtemperatur.",
-    "room_temp_lost": "SAT venter på en romtemperatur.",
+    "room_temp_lost": "Ingen romtemperatur: SAT styrer kun etter utetemperaturen.",
     "outside_temp_missing": "Ingen utetemperatur: termostaten styrer."
+  },
+  "warning": {
+    "commandDropped": "Kommando ikke utført: __command__"
   }
 }

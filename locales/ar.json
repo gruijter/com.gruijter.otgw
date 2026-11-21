@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "وسيط MQTT غير متصل",
-    "disconnected": "تم قطع اتصال MQTT"
+    "disconnected": "تم قطع اتصال MQTT",
+    "boilerLinkLost": "لا يوجد اتصال بالغلاية"
   },
   "setup": {
     "step_room": "درجة حرارة الغرفة",
@@ -115,9 +116,11 @@
     "returnAvg": "متوسط العودة للتدفئة"
   },
   "satProblem": {
-    "ot_link_lost": "لا يتلقى SAT ردًا من الغلاية.",
     "sh_rejected": "لا تقبل الغلاية أقصى درجة حرارة تدفق من SAT.",
-    "room_temp_lost": "ينتظر SAT درجة حرارة الغرفة.",
+    "room_temp_lost": "لا توجد درجة حرارة الغرفة: يتحكم SAT حسب درجة الحرارة الخارجية فقط.",
     "outside_temp_missing": "لا توجد درجة حرارة خارجية: يتحكم منظم الحرارة."
+  },
+  "warning": {
+    "commandDropped": "لم يتم تنفيذ الأمر: __command__"
   }
 }

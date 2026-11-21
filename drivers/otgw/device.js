@@ -36,6 +36,7 @@ const HISTORY_MS = 6 * 60 * 60 * 1000;
 const HISTORY_STEP_MS = 2 * 60 * 1000;
 const HISTORY_SAVE_EVERY = 5; // readings, so the store is written every 10 minutes
 const HOUR_MS = 60 * 60 * 1000;
+const COMMAND_DROP_MS = 60 * 1000;
 const RETURN_AVG_MS = 24 * HOUR_MS;
 const RETURN_STEP_MS = 30 * 1000;
 
@@ -85,9 +86,8 @@ const map = {
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/sat/outside_temp': (val) => ['measure_temperature.outside', Number(val)], // SAT's outdoor temp: weather service or boiler sensor
-  '/sat/ot_link_lost': (val) => ['alarm_problem.sat', val === 'true'], // no boiler reply for 30 s
   '/sat/sh_rejected': (val) => ['alarm_problem.sat', val === 'true'], // boiler refused SAT's max flow setpoint (SH=)
-  '/sat/room_temp_lost': (val) => ['alarm_problem.sat', val === 'true'], // SAT waits for a room temperature
+  '/sat/room_temp_lost': (val) => ['alarm_problem.sat', val === 'true'], // SAT heats on its heating curve only (outside temperature), still in control
   '/sat/outside_temp_missing': (val) => ['alarm_problem.sat', val === 'true'], // no outdoor temp for 1 h: thermostat controls
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
@@ -113,7 +113,7 @@ class MyDevice extends Device {
       await this.connectOTGW();
       this.registerListeners();
       this.startHistory();
-      await this.setAvailable();
+      await this.markAvailable();
       this.log('OTGW has been initialized');
     } catch (error) {
       this.error(error);
@@ -281,6 +281,7 @@ class MyDevice extends Device {
     this.homey.clearTimeout(this.historyFirst);
     this.homey.clearInterval(this.returnTimer);
     this.homey.clearTimeout(this.restartTimer);
+    this.homey.clearTimeout(this.commandOkTimer);
     await this.endClient();
   }
 
@@ -301,6 +302,7 @@ class MyDevice extends Device {
     }
     // a waiting retry is replaced, so a settings change does not wait for it
     this.homey.clearTimeout(this.restartTimer);
+    this.homey.clearTimeout(this.commandOkTimer);
     await this.endClient();
     const dly = delay || 1000 * 5;
     this.log(`Device will restart in ${dly / 1000} seconds`);
@@ -344,8 +346,17 @@ class MyDevice extends Device {
     await this.client.publishAsync(`${this.gwSetTopic}/${subTopic}`, payload);
   }
 
+  // the gateway gives no ack: a command counts as carried out when no command_dropped follows within a minute
   async publishCommand(command) {
     await this.publishSet('command', command);
+    const sent = { command, at: Date.now() };
+    this.sentCommands = (this.sentCommands || []).filter((c) => c.at > sent.at - COMMAND_DROP_MS).concat(sent);
+    this.homey.clearTimeout(this.commandOkTimer);
+    this.commandOkTimer = this.homey.setTimeout(() => {
+      if (sent.dropped || !this.commandWarning) return;
+      this.commandWarning = null;
+      this.updateWarning();
+    }, COMMAND_DROP_MS);
   }
 
   async sendCommand(command, source) {
@@ -526,6 +537,12 @@ class MyDevice extends Device {
     return true;
   }
 
+  // available, unless the gateway lost the boiler
+  async markAvailable() {
+    if (this.linkLost) await this.setUnavailable(this.homey.__('status.boilerLinkLost'));
+    else await this.setAvailable();
+  }
+
   // alarm_problem.sat is on while any of its SAT topics reports a problem; the warning says which
   setSatProblem(topic, problem) {
     this.satProblems[topic] = problem;
@@ -534,12 +551,28 @@ class MyDevice extends Device {
     const warning = active.map((k) => this.homey.__(`satProblem.${k.split('/').pop()}`)).join(' ') || null;
     if (warning === this.satWarning) return;
     this.satWarning = warning;
+    this.updateWarning();
+  }
+
+  // one device warning for SAT problems and a command that was not carried out
+  updateWarning() {
+    const warning = [this.satWarning, this.commandWarning].filter(Boolean).join(' ') || null;
+    if (warning === this.warningText) return;
+    this.warningText = warning;
     (warning ? this.setWarning(warning) : this.unsetWarning()).catch((error) => this.error(error));
   }
 
   // fw 1.7.10+ and 2.x publish a command the gateway gave up on or the PIC refused, e.g. 'TT=21' or 'ZZ=1 (NG)'
   onCommandDropped(command) {
     this.error(`Command not carried out: ${command}`);
+    // only commands sent by Homey get a warning, e.g. 'SW=55 (NG)' after SW=55
+    const name = command.split(' ')[0];
+    const sent = (this.sentCommands || []).filter((c) => c.command === name && c.at > Date.now() - COMMAND_DROP_MS).pop();
+    if (sent) {
+      sent.dropped = true;
+      this.commandWarning = this.homey.__('warning.commandDropped', { command: name });
+      this.updateWarning();
+    }
     this.homey.flow.getDeviceTriggerCard('command_dropped')
       .trigger(this, { command })
       .catch((error) => this.error(error));
@@ -551,6 +584,7 @@ class MyDevice extends Device {
     this.climateCurrent = false;
     this.satProblems = {};
     this.satWarning = undefined;
+    this.linkLost = false;
 
     const handleMessage = (topic, message) => {
       try {
@@ -568,6 +602,12 @@ class MyDevice extends Device {
         }
         if (short === '/sat/pv_boost_enabled') {
           this.satPvBoost = message.toString() === 'true';
+          return;
+        }
+        // no boiler reply for 30 s (SAT): the device is unavailable, like a lost connection
+        if (short === '/sat/ot_link_lost') {
+          this.linkLost = message.toString() === 'true';
+          if (!this.initializing) this.markAvailable().catch((error) => this.error(error));
           return;
         }
         if (short === '/otgw-firmware/boiler/unsupported_msgids') {
@@ -616,7 +656,7 @@ class MyDevice extends Device {
       try {
         this.log(`Subscribing to ${this.gwValueTopic}/#`);
         await this.client.subscribeAsync([`${this.gwValueTopic}/#`]);
-        if (!this.initializing) await this.setAvailable();
+        if (!this.initializing) await this.markAvailable();
         this.log('mqtt subscriptions ok');
       } catch (error) {
         this.error(error);

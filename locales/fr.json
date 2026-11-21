@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "Le broker MQTT est hors ligne",
-    "disconnected": "MQTT déconnecté"
+    "disconnected": "MQTT déconnecté",
+    "boilerLinkLost": "Pas de connexion avec la chaudière"
   },
   "setup": {
     "step_room": "Température ambiante",
@@ -115,9 +116,11 @@
     "returnAvg": "Retour moy. chauffage"
   },
   "satProblem": {
-    "ot_link_lost": "SAT ne reçoit pas de réponse de la chaudière.",
     "sh_rejected": "La chaudière n'accepte pas la température de départ maximale de SAT.",
-    "room_temp_lost": "SAT attend une température ambiante.",
+    "room_temp_lost": "Pas de température ambiante : SAT régule uniquement selon la température extérieure.",
     "outside_temp_missing": "Pas de température extérieure : le thermostat régule."
+  },
+  "warning": {
+    "commandDropped": "Commande non exécutée : __command__"
   }
 }

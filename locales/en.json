@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",
-    "disconnected": "MQTT disconnected"
+    "disconnected": "MQTT disconnected",
+    "boilerLinkLost": "No connection with the boiler"
   },
   "setup": {
     "step_room": "Room temperature",
@@ -115,9 +116,11 @@
     "returnAvg": "Avg return heating"
   },
   "satProblem": {
-    "ot_link_lost": "SAT gets no reply from the boiler.",
     "sh_rejected": "The boiler does not accept SAT's maximum flow temperature.",
-    "room_temp_lost": "SAT is waiting for a room temperature.",
+    "room_temp_lost": "No room temperature: SAT controls on the outside temperature only.",
     "outside_temp_missing": "No outside temperature: the thermostat controls."
+  },
+  "warning": {
+    "commandDropped": "Command not carried out: __command__"
   }
 }

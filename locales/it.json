@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "Il broker MQTT è offline",
-    "disconnected": "MQTT disconnesso"
+    "disconnected": "MQTT disconnesso",
+    "boilerLinkLost": "Nessuna connessione con la caldaia"
   },
   "setup": {
     "step_room": "Temperatura ambiente",
@@ -115,9 +116,11 @@
     "returnAvg": "Ritorno medio risc."
   },
   "satProblem": {
-    "ot_link_lost": "SAT non riceve risposta dalla caldaia.",
     "sh_rejected": "La caldaia non accetta la temperatura di mandata massima di SAT.",
-    "room_temp_lost": "SAT attende una temperatura ambiente.",
+    "room_temp_lost": "Nessuna temperatura ambiente: SAT regola solo in base alla temperatura esterna.",
     "outside_temp_missing": "Nessuna temperatura esterna: regola il termostato."
+  },
+  "warning": {
+    "commandDropped": "Comando non eseguito: __command__"
   }
 }

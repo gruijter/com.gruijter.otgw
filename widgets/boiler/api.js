@@ -45,7 +45,12 @@ module.exports = {
       values[cap] = device.hasCapability(cap) ? device.getCapabilityValue(cap) : null;
     });
     return {
-      name: device.getName(), available: device.getAvailable(), values, history: device.history || [], warning: device.satWarning || null,
+      name: device.getName(),
+      available: device.getAvailable(),
+      values,
+      history: device.history || [],
+      warning: device.warningText || null,
+      problem: device.linkLost ? homey.__('status.boilerLinkLost') : null,
     };
   },
 };

@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT-брокер не в сети",
-    "disconnected": "MQTT отключён"
+    "disconnected": "MQTT отключён",
+    "boilerLinkLost": "Нет связи с котлом"
   },
   "setup": {
     "step_room": "Температура в комнате",
@@ -115,9 +116,11 @@
     "returnAvg": "Ср. обратка отопл."
   },
   "satProblem": {
-    "ot_link_lost": "SAT не получает ответа от котла.",
     "sh_rejected": "Котёл не принимает максимальную температуру подачи SAT.",
-    "room_temp_lost": "SAT ждёт температуру в комнате.",
+    "room_temp_lost": "Нет температуры в комнате: SAT регулирует только по наружной температуре.",
     "outside_temp_missing": "Нет наружной температуры: управляет термостат."
+  },
+  "warning": {
+    "commandDropped": "Команда не выполнена: __command__"
   }
 }

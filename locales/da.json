@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT-broker er offline",
-    "disconnected": "MQTT afbrudt"
+    "disconnected": "MQTT afbrudt",
+    "boilerLinkLost": "Ingen forbindelse med kedlen"
   },
   "setup": {
     "step_room": "Rumtemperatur",
@@ -115,9 +116,11 @@
     "returnAvg": "Gns. retur varme"
   },
   "satProblem": {
-    "ot_link_lost": "SAT får intet svar fra kedlen.",
     "sh_rejected": "Kedlen accepterer ikke SAT's maksimale fremløbstemperatur.",
-    "room_temp_lost": "SAT venter på en rumtemperatur.",
+    "room_temp_lost": "Ingen rumtemperatur: SAT styrer kun efter udetemperaturen.",
     "outside_temp_missing": "Ingen udetemperatur: termostaten styrer."
+  },
+  "warning": {
+    "commandDropped": "Kommando ikke udført: __command__"
   }
 }

@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT 브로커가 오프라인입니다",
-    "disconnected": "MQTT 연결이 끊어졌습니다"
+    "disconnected": "MQTT 연결이 끊어졌습니다",
+    "boilerLinkLost": "보일러와 연결되지 않음"
   },
   "setup": {
     "step_room": "실내 온도",
@@ -115,9 +116,11 @@
     "returnAvg": "난방 평균 환수"
   },
   "satProblem": {
-    "ot_link_lost": "SAT가 보일러로부터 응답을 받지 못합니다.",
     "sh_rejected": "보일러가 SAT의 최대 공급 온도를 받아들이지 않습니다.",
-    "room_temp_lost": "SAT가 실내 온도를 기다리고 있습니다.",
+    "room_temp_lost": "실내 온도 없음: SAT가 외부 온도로만 제어합니다.",
     "outside_temp_missing": "외부 온도 없음: 온도조절기가 제어합니다."
+  },
+  "warning": {
+    "commandDropped": "명령이 실행되지 않음: __command__"
   }
 }

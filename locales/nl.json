@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",
-    "disconnected": "MQTT verbinding verbroken"
+    "disconnected": "MQTT verbinding verbroken",
+    "boilerLinkLost": "Geen verbinding met de ketel"
   },
   "setup": {
     "step_room": "Kamertemperatuur",
@@ -115,9 +116,11 @@
     "returnAvg": "Gem. retour CV"
   },
   "satProblem": {
-    "ot_link_lost": "SAT krijgt geen antwoord van de ketel.",
     "sh_rejected": "De ketel accepteert de maximale aanvoertemperatuur van SAT niet.",
-    "room_temp_lost": "SAT wacht op een kamertemperatuur.",
+    "room_temp_lost": "Geen kamertemperatuur: SAT regelt alleen op de buitentemperatuur.",
     "outside_temp_missing": "Geen buitentemperatuur: de thermostaat regelt."
+  },
+  "warning": {
+    "commandDropped": "Opdracht niet uitgevoerd: __command__"
   }
 }

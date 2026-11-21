@@ -43,7 +43,8 @@
   },
   "status": {
     "brokerOffline": "MQTT-Broker ist offline",
-    "disconnected": "MQTT getrennt"
+    "disconnected": "MQTT getrennt",
+    "boilerLinkLost": "Keine Verbindung zum Kessel"
   },
   "setup": {
     "step_room": "Raumtemperatur",
@@ -115,9 +116,11 @@
     "returnAvg": "Ø Rücklauf Heizung"
   },
   "satProblem": {
-    "ot_link_lost": "SAT bekommt keine Antwort vom Kessel.",
     "sh_rejected": "Der Kessel akzeptiert die maximale Vorlauftemperatur von SAT nicht.",
-    "room_temp_lost": "SAT wartet auf eine Raumtemperatur.",
+    "room_temp_lost": "Keine Raumtemperatur: SAT regelt nur nach der Außentemperatur.",
     "outside_temp_missing": "Keine Außentemperatur: der Thermostat regelt."
+  },
+  "warning": {
+    "commandDropped": "Befehl nicht ausgeführt: __command__"
   }
 }
