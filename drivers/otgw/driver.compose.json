@@ -290,6 +290,42 @@
         "ko": "SAT 정상",
         "ar": "SAT سليم"
       }
+    },
+    "measure_temperature.outside": {
+      "title": {
+        "en": "Outside temp",
+        "nl": "Buiten temp",
+        "da": "Udetemp",
+        "de": "Außentemp",
+        "es": "Temp exterior",
+        "fr": "Temp extérieure",
+        "it": "Temp esterna",
+        "no": "Utetemp",
+        "sv": "Utetemp",
+        "pl": "Temp. zewnętrzna",
+        "ru": "Темп снаружи",
+        "ko": "외부 온도",
+        "ar": "درجة الحرارة الخارجية"
+      },
+      "insights": true
+    },
+    "measure_temperature.return_avg": {
+      "title": {
+        "en": "Avg return temp heating",
+        "nl": "Gem. retour temp CV",
+        "da": "Gns. returtemp varme",
+        "de": "Ø Rücklauftemp Heizung",
+        "es": "Temp retorno media calef.",
+        "fr": "Temp retour moy. chauffage",
+        "it": "Temp ritorno media risc.",
+        "no": "Snitt returtemp varme",
+        "sv": "Medel returtemp värme",
+        "pl": "Śr. temp. powrotu CO",
+        "ru": "Ср. темп обратки отопл.",
+        "ko": "난방 평균 환수 온도",
+        "ar": "متوسط حرارة العودة للتدفئة"
+      },
+      "insights": true
     }
   },
   "platforms": [

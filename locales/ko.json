@@ -83,5 +83,41 @@
     "on": "켜짐",
     "off": "꺼짐",
     "not_available": "사용할 수 없음"
+  },
+  "widget": {
+    "lang": "ko",
+    "hotWater": "온수",
+    "pressure": "압력",
+    "heating": "난방",
+    "fault": "고장",
+    "state_fault": "고장",
+    "state_offline": "오프라인",
+    "flow": "공급",
+    "set": "설정",
+    "room": "실내",
+    "outside": "외부",
+    "pres_low": "낮음",
+    "pres_ok": "정상",
+    "pres_high": "높음",
+    "noDevice": "먼저 OTGW 기기를 추가하세요.",
+    "control": "제어",
+    "return": "환수",
+    "on": "켜짐",
+    "off": "꺼짐",
+    "thermostat": "온도조절기",
+    "chartWait": "그래프는 몇 분 안에 채워집니다.",
+    "satWait": "대기",
+    "mode_continuous": "연속",
+    "mode_pwm": "PWM",
+    "modulation": "변조",
+    "roomTarget": "실내 목표",
+    "water": "물",
+    "returnAvg": "난방 평균 환수"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT가 보일러로부터 응답을 받지 못합니다.",
+    "sh_rejected": "보일러가 SAT의 최대 공급 온도를 받아들이지 않습니다.",
+    "room_temp_lost": "SAT가 실내 온도를 기다리고 있습니다.",
+    "outside_temp_missing": "외부 온도 없음: 온도조절기가 제어합니다."
   }
 }

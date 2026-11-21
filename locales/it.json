@@ -83,5 +83,41 @@
     "on": "Attivo",
     "off": "Disattivo",
     "not_available": "Non disponibile"
+  },
+  "widget": {
+    "lang": "it",
+    "hotWater": "Acqua calda",
+    "pressure": "Pressione",
+    "heating": "Riscaldamento",
+    "fault": "Guasto",
+    "state_fault": "Guasto",
+    "state_offline": "Offline",
+    "flow": "Mandata",
+    "set": "obiet.",
+    "room": "Stanza",
+    "outside": "Esterno",
+    "pres_low": "bassa",
+    "pres_ok": "OK",
+    "pres_high": "alta",
+    "noDevice": "Aggiungi prima un dispositivo OTGW.",
+    "control": "Controllo",
+    "return": "Ritorno",
+    "on": "Acceso",
+    "off": "Spento",
+    "thermostat": "Termostato",
+    "chartWait": "Il grafico si riempie nei prossimi minuti.",
+    "satWait": "in attesa",
+    "mode_continuous": "continuo",
+    "mode_pwm": "PWM",
+    "modulation": "Modulazione",
+    "roomTarget": "Obiettivo stanza",
+    "water": "Acqua",
+    "returnAvg": "Ritorno medio risc."
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT non riceve risposta dalla caldaia.",
+    "sh_rejected": "La caldaia non accetta la temperatura di mandata massima di SAT.",
+    "room_temp_lost": "SAT attende una temperatura ambiente.",
+    "outside_temp_missing": "Nessuna temperatura esterna: regola il termostato."
   }
 }

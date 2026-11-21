@@ -83,5 +83,41 @@
     "on": "Activado",
     "off": "Desactivado",
     "not_available": "No disponible"
+  },
+  "widget": {
+    "lang": "es",
+    "hotWater": "Agua caliente",
+    "pressure": "Presión",
+    "heating": "Calefacción",
+    "fault": "Avería",
+    "state_fault": "Avería",
+    "state_offline": "Sin conexión",
+    "flow": "Impulsión",
+    "set": "obj.",
+    "room": "Habitación",
+    "outside": "Exterior",
+    "pres_low": "baja",
+    "pres_ok": "OK",
+    "pres_high": "alta",
+    "noDevice": "Añade primero un dispositivo OTGW.",
+    "control": "Control",
+    "return": "Retorno",
+    "on": "Encendida",
+    "off": "Apagada",
+    "thermostat": "Termostato",
+    "chartWait": "El gráfico se completa en los próximos minutos.",
+    "satWait": "en espera",
+    "mode_continuous": "continuo",
+    "mode_pwm": "PWM",
+    "modulation": "Modulación",
+    "roomTarget": "Objetivo habitación",
+    "water": "Agua",
+    "returnAvg": "Retorno medio calef."
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT no recibe respuesta de la caldera.",
+    "sh_rejected": "La caldera no acepta la temperatura máxima de impulsión de SAT.",
+    "room_temp_lost": "SAT espera una temperatura ambiente.",
+    "outside_temp_missing": "Sin temperatura exterior: controla el termostato."
   }
 }

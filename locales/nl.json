@@ -83,5 +83,41 @@
     "on": "Aan",
     "off": "Uit",
     "not_available": "Niet beschikbaar"
+  },
+  "widget": {
+    "lang": "nl",
+    "hotWater": "Warm water",
+    "pressure": "Waterdruk",
+    "heating": "Verwarming",
+    "fault": "Storing",
+    "state_fault": "Storing",
+    "state_offline": "Offline",
+    "flow": "Aanvoer",
+    "set": "doel",
+    "room": "Kamer",
+    "outside": "Buiten",
+    "pres_low": "laag",
+    "pres_ok": "OK",
+    "pres_high": "hoog",
+    "noDevice": "Voeg eerst een OTGW-apparaat toe.",
+    "control": "Regeling",
+    "return": "Retour",
+    "on": "Aan",
+    "off": "Uit",
+    "thermostat": "Thermostaat",
+    "chartWait": "De grafiek vult zich de komende minuten.",
+    "satWait": "wacht",
+    "mode_continuous": "continu",
+    "mode_pwm": "PWM",
+    "modulation": "Modulatie",
+    "roomTarget": "Kamer doel",
+    "water": "Water",
+    "returnAvg": "Gem. retour CV"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT krijgt geen antwoord van de ketel.",
+    "sh_rejected": "De ketel accepteert de maximale aanvoertemperatuur van SAT niet.",
+    "room_temp_lost": "SAT wacht op een kamertemperatuur.",
+    "outside_temp_missing": "Geen buitentemperatuur: de thermostaat regelt."
   }
 }

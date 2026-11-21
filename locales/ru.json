@@ -83,5 +83,41 @@
     "on": "Вкл",
     "off": "Выкл",
     "not_available": "Недоступно"
+  },
+  "widget": {
+    "lang": "ru",
+    "hotWater": "Горячая вода",
+    "pressure": "Давление",
+    "heating": "Отопление",
+    "fault": "Неисправность",
+    "state_fault": "Неисправность",
+    "state_offline": "Не в сети",
+    "flow": "Подача",
+    "set": "цель",
+    "room": "Комната",
+    "outside": "Улица",
+    "pres_low": "низкое",
+    "pres_ok": "OK",
+    "pres_high": "высокое",
+    "noDevice": "Сначала добавьте устройство OTGW.",
+    "control": "Управление",
+    "return": "Обратка",
+    "on": "Вкл.",
+    "off": "Выкл.",
+    "thermostat": "Термостат",
+    "chartWait": "График заполнится в ближайшие минуты.",
+    "satWait": "ожидание",
+    "mode_continuous": "непрерывно",
+    "mode_pwm": "PWM",
+    "modulation": "Модуляция",
+    "roomTarget": "Цель комнаты",
+    "water": "Вода",
+    "returnAvg": "Ср. обратка отопл."
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT не получает ответа от котла.",
+    "sh_rejected": "Котёл не принимает максимальную температуру подачи SAT.",
+    "room_temp_lost": "SAT ждёт температуру в комнате.",
+    "outside_temp_missing": "Нет наружной температуры: управляет термостат."
   }
 }

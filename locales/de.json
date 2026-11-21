@@ -83,5 +83,41 @@
     "on": "An",
     "off": "Aus",
     "not_available": "Nicht verfügbar"
+  },
+  "widget": {
+    "lang": "de",
+    "hotWater": "Warmwasser",
+    "pressure": "Druck",
+    "heating": "Heizung",
+    "fault": "Störung",
+    "state_fault": "Störung",
+    "state_offline": "Offline",
+    "flow": "Vorlauf",
+    "set": "Soll",
+    "room": "Raum",
+    "outside": "Außen",
+    "pres_low": "niedrig",
+    "pres_ok": "OK",
+    "pres_high": "hoch",
+    "noDevice": "Füge zuerst ein OTGW-Gerät hinzu.",
+    "control": "Regelung",
+    "return": "Rücklauf",
+    "on": "An",
+    "off": "Aus",
+    "thermostat": "Thermostat",
+    "chartWait": "Das Diagramm füllt sich in den nächsten Minuten.",
+    "satWait": "wartet",
+    "mode_continuous": "kontinuierlich",
+    "mode_pwm": "PWM",
+    "modulation": "Modulation",
+    "roomTarget": "Raum Soll",
+    "water": "Wasser",
+    "returnAvg": "Ø Rücklauf Heizung"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT bekommt keine Antwort vom Kessel.",
+    "sh_rejected": "Der Kessel akzeptiert die maximale Vorlauftemperatur von SAT nicht.",
+    "room_temp_lost": "SAT wartet auf eine Raumtemperatur.",
+    "outside_temp_missing": "Keine Außentemperatur: der Thermostat regelt."
   }
 }

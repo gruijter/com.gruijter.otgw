@@ -1,0 +1,28 @@
+{
+  "name": {
+    "en": "Boiler",
+    "nl": "Ketel",
+    "da": "Kedel",
+    "de": "Kessel",
+    "es": "Caldera",
+    "fr": "Chaudière",
+    "it": "Caldaia",
+    "no": "Kjele",
+    "sv": "Panna",
+    "pl": "Kocioł",
+    "ru": "Котёл",
+    "ko": "보일러",
+    "ar": "الغلاية"
+  },
+  "devices": {
+    "type": "app",
+    "singular": true
+  },
+  "height": 620,
+  "api": {
+    "getBoiler": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

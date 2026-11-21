@@ -83,5 +83,41 @@
     "on": "På",
     "off": "Av",
     "not_available": "Inte tillgänglig"
+  },
+  "widget": {
+    "lang": "sv",
+    "hotWater": "Varmvatten",
+    "pressure": "Tryck",
+    "heating": "Värme",
+    "fault": "Fel",
+    "state_fault": "Fel",
+    "state_offline": "Offline",
+    "flow": "Framledning",
+    "set": "mål",
+    "room": "Rum",
+    "outside": "Ute",
+    "pres_low": "lågt",
+    "pres_ok": "OK",
+    "pres_high": "högt",
+    "noDevice": "Lägg till en OTGW-enhet först.",
+    "control": "Styrning",
+    "return": "Retur",
+    "on": "På",
+    "off": "Av",
+    "thermostat": "Termostat",
+    "chartWait": "Diagrammet fylls på under de närmaste minuterna.",
+    "satWait": "väntar",
+    "mode_continuous": "kontinuerlig",
+    "mode_pwm": "PWM",
+    "modulation": "Modulering",
+    "roomTarget": "Rum mål",
+    "water": "Vatten",
+    "returnAvg": "Medel retur värme"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT får inget svar från pannan.",
+    "sh_rejected": "Pannan accepterar inte SAT:s maximala framledningstemperatur.",
+    "room_temp_lost": "SAT väntar på en rumstemperatur.",
+    "outside_temp_missing": "Ingen utetemperatur: termostaten styr."
   }
 }

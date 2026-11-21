@@ -83,5 +83,41 @@
     "on": "On",
     "off": "Off",
     "not_available": "Not available"
+  },
+  "widget": {
+    "lang": "en",
+    "hotWater": "Hot water",
+    "pressure": "Pressure",
+    "heating": "Heating",
+    "fault": "Fault",
+    "state_fault": "Fault",
+    "state_offline": "Offline",
+    "flow": "Flow",
+    "set": "set",
+    "room": "Room",
+    "outside": "Outside",
+    "pres_low": "low",
+    "pres_ok": "OK",
+    "pres_high": "high",
+    "noDevice": "Add an OTGW device first.",
+    "control": "Control",
+    "return": "Return",
+    "on": "On",
+    "off": "Off",
+    "thermostat": "Thermostat",
+    "chartWait": "The chart fills in over the next minutes.",
+    "satWait": "waiting",
+    "mode_continuous": "continuous",
+    "mode_pwm": "PWM",
+    "modulation": "Modulation",
+    "roomTarget": "Room target",
+    "water": "Water",
+    "returnAvg": "Avg return heating"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT gets no reply from the boiler.",
+    "sh_rejected": "The boiler does not accept SAT's maximum flow temperature.",
+    "room_temp_lost": "SAT is waiting for a room temperature.",
+    "outside_temp_missing": "No outside temperature: the thermostat controls."
   }
 }

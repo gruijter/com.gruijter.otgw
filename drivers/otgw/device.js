@@ -32,6 +32,13 @@ const LEGACY_CAPABILITIES = {
   'target_temperature.room': 'target_temperature',
 };
 
+const HISTORY_MS = 6 * 60 * 60 * 1000;
+const HISTORY_STEP_MS = 2 * 60 * 1000;
+const HISTORY_SAVE_EVERY = 5; // readings, so the store is written every 10 minutes
+const HOUR_MS = 60 * 60 * 1000;
+const RETURN_AVG_MS = 24 * HOUR_MS;
+const RETURN_STEP_MS = 30 * 1000;
+
 // deprecated 1.x trigger cards, kept for existing flows
 const LEGACY_TRIGGERS = {
   measure_temperature: 'measure_temperature.room_changed',
@@ -77,6 +84,7 @@ const map = {
   '/sat/mode': (val) => ['sat_mode', val], // off / continuous / pwm: the burner control SAT actually runs
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
+  '/sat/outside_temp': (val) => ['measure_temperature.outside', Number(val)], // SAT's outdoor temp: weather service or boiler sensor
   '/sat/ot_link_lost': (val) => ['alarm_problem.sat', val === 'true'], // no boiler reply for 30 s
   '/sat/sh_rejected': (val) => ['alarm_problem.sat', val === 'true'], // boiler refused SAT's max flow setpoint (SH=)
   '/sat/room_temp_lost': (val) => ['alarm_problem.sat', val === 'true'], // SAT waits for a room temperature
@@ -104,6 +112,7 @@ class MyDevice extends Device {
       await SettingsView.update(this).catch((error) => this.error(error));
       await this.connectOTGW();
       this.registerListeners();
+      this.startHistory();
       await this.setAvailable();
       this.log('OTGW has been initialized');
     } catch (error) {
@@ -201,13 +210,76 @@ class MyDevice extends Device {
   }
 
   async onUninit() {
+    await this.saveHistory();
     await this.stop();
     this.log('Device unInit', this.getName());
+  }
+
+  // flow, return, modulation, room setpoint, room temperature, average return and outside temperature of the last 6 hours for the widget chart, and the
+  // return temperature while burning for heating. Kept over restarts in one store key (~8 kB).
+  startHistory() {
+    if (this.historyTimer) return;
+    const logs = this.getStoreValue('logs') || { history: this.getStoreValue('history') };
+    const since = Date.now() - HISTORY_MS;
+    this.history = (logs.history || []).filter((p) => p[0] >= since);
+    this.returnBuckets = logs.returnBuckets || [];
+    this.updateReturnAvg();
+    let count = 0;
+    const record = () => {
+      const flow = this.getCapabilityValue('measure_temperature.boiler');
+      const ret = this.getCapabilityValue('measure_temperature.return');
+      if (flow === null && ret === null) return;
+      const now = Date.now();
+      this.history.push([now, flow, ret, this.getCapabilityValue('meter_burner_modulation'), this.getCapabilityValue('target_temperature'), this.getCapabilityValue('measure_temperature'),
+        this.getCapabilityValue('measure_temperature.return_avg'), this.getCapabilityValue('measure_temperature.outside')]);
+      while (this.history.length && this.history[0][0] < now - HISTORY_MS) this.history.shift();
+      // saved at once, so a restart soon after start keeps it, then every 10 minutes
+      if (count % HISTORY_SAVE_EVERY === 0) this.saveHistory().catch((error) => this.error(error));
+      count += 1;
+    };
+    // the first reading as soon as the gateway has sent values
+    this.historyFirst = this.homey.setTimeout(record, 30 * 1000);
+    this.historyTimer = this.homey.setInterval(record, HISTORY_STEP_MS);
+    this.returnTimer = this.homey.setInterval(() => this.sampleReturn(), RETURN_STEP_MS);
+  }
+
+  // a low return temperature while heating lets the boiler condense: averaged over burn time only
+  sampleReturn() {
+    const ret = this.getCapabilityValue('measure_temperature.return');
+    const burning = this.getCapabilityValue('ch_onoff') && this.getCapabilityValue('flame_onoff') && !this.getCapabilityValue('dhw_onoff');
+    if (!burning || typeof ret !== 'number') return;
+    const hour = Math.floor(Date.now() / HOUR_MS) * HOUR_MS;
+    const last = this.returnBuckets[this.returnBuckets.length - 1];
+    if (last && last[0] === hour) {
+      last[1] += ret;
+      last[2] += 1;
+    } else this.returnBuckets.push([hour, ret, 1]);
+    this.updateReturnAvg();
+  }
+
+  // hourly buckets [hour, sum, samples] of the last 24 hours
+  updateReturnAvg() {
+    const since = Date.now() - RETURN_AVG_MS;
+    this.returnBuckets = this.returnBuckets.filter((b) => b[0] >= since);
+    const sum = this.returnBuckets.reduce((a, b) => a + b[1], 0);
+    const samples = this.returnBuckets.reduce((a, b) => a + b[2], 0);
+    if (samples) this.setCapability('measure_temperature.return_avg', Math.round((sum / samples) * 10) / 10);
+  }
+
+  // the whole store is sent on every write, so this is saved now and then, not per reading
+  async saveHistory() {
+    if (!this.history || this.stopped) return;
+    await this.setStoreValue('logs', { history: this.history, returnBuckets: this.returnBuckets })
+      .catch((error) => this.error(error));
+    if (this.getStoreValue('history')) await this.unsetStoreValue('history').catch((error) => this.error(error));
   }
 
   // the instance is not used again after delete/uninit, so no restart may run after this
   async stop() {
     this.stopped = true;
+    this.homey.clearInterval(this.historyTimer);
+    this.homey.clearTimeout(this.historyFirst);
+    this.homey.clearInterval(this.returnTimer);
     this.homey.clearTimeout(this.restartTimer);
     await this.endClient();
   }
@@ -454,10 +526,15 @@ class MyDevice extends Device {
     return true;
   }
 
-  // alarm_problem.sat is on while any of its SAT topics reports a problem
+  // alarm_problem.sat is on while any of its SAT topics reports a problem; the warning says which
   setSatProblem(topic, problem) {
     this.satProblems[topic] = problem;
-    this.setCapability('alarm_problem.sat', Object.values(this.satProblems).some((p) => p));
+    const active = Object.keys(this.satProblems).filter((k) => this.satProblems[k]);
+    this.setCapability('alarm_problem.sat', active.length > 0);
+    const warning = active.map((k) => this.homey.__(`satProblem.${k.split('/').pop()}`)).join(' ') || null;
+    if (warning === this.satWarning) return;
+    this.satWarning = warning;
+    (warning ? this.setWarning(warning) : this.unsetWarning()).catch((error) => this.error(error));
   }
 
   // fw 1.7.10+ and 2.x publish a command the gateway gave up on or the PIC refused, e.g. 'TT=21' or 'ZZ=1 (NG)'
@@ -473,6 +550,7 @@ class MyDevice extends Device {
     await this.endClient();
     this.climateCurrent = false;
     this.satProblems = {};
+    this.satWarning = undefined;
 
     const handleMessage = (topic, message) => {
       try {

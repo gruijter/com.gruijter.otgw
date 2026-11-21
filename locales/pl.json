@@ -83,5 +83,41 @@
     "on": "Włączone",
     "off": "Wyłączone",
     "not_available": "Niedostępne"
+  },
+  "widget": {
+    "lang": "pl",
+    "hotWater": "Ciepła woda",
+    "pressure": "Ciśnienie",
+    "heating": "Ogrzewanie",
+    "fault": "Usterka",
+    "state_fault": "Usterka",
+    "state_offline": "Offline",
+    "flow": "Zasilanie",
+    "set": "cel",
+    "room": "Pokój",
+    "outside": "Na zewnątrz",
+    "pres_low": "niskie",
+    "pres_ok": "OK",
+    "pres_high": "wysokie",
+    "noDevice": "Najpierw dodaj urządzenie OTGW.",
+    "control": "Sterowanie",
+    "return": "Powrót",
+    "on": "Wł.",
+    "off": "Wył.",
+    "thermostat": "Termostat",
+    "chartWait": "Wykres wypełni się w ciągu kilku minut.",
+    "satWait": "czeka",
+    "mode_continuous": "ciągły",
+    "mode_pwm": "PWM",
+    "modulation": "Modulacja",
+    "roomTarget": "Cel pokoju",
+    "water": "Woda",
+    "returnAvg": "Śr. powrót CO"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT nie otrzymuje odpowiedzi z kotła.",
+    "sh_rejected": "Kocioł nie akceptuje maksymalnej temperatury zasilania SAT.",
+    "room_temp_lost": "SAT czeka na temperaturę pokojową.",
+    "outside_temp_missing": "Brak temperatury zewnętrznej: steruje termostat."
   }
 }

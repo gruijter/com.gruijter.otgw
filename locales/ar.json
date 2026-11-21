@@ -83,5 +83,41 @@
     "on": "تشغيل",
     "off": "إيقاف",
     "not_available": "غير متاح"
+  },
+  "widget": {
+    "lang": "ar",
+    "hotWater": "الماء الساخن",
+    "pressure": "الضغط",
+    "heating": "التدفئة",
+    "fault": "عطل",
+    "state_fault": "عطل",
+    "state_offline": "غير متصل",
+    "flow": "التدفق",
+    "set": "الهدف",
+    "room": "الغرفة",
+    "outside": "الخارج",
+    "pres_low": "منخفض",
+    "pres_ok": "جيد",
+    "pres_high": "مرتفع",
+    "noDevice": "أضف جهاز OTGW أولاً.",
+    "control": "التحكم",
+    "return": "العودة",
+    "on": "تشغيل",
+    "off": "إيقاف",
+    "thermostat": "منظم الحرارة",
+    "chartWait": "سيمتلئ الرسم البياني خلال الدقائق القادمة.",
+    "satWait": "في الانتظار",
+    "mode_continuous": "مستمر",
+    "mode_pwm": "PWM",
+    "modulation": "التعديل",
+    "roomTarget": "هدف الغرفة",
+    "water": "الماء",
+    "returnAvg": "متوسط العودة للتدفئة"
+  },
+  "satProblem": {
+    "ot_link_lost": "لا يتلقى SAT ردًا من الغلاية.",
+    "sh_rejected": "لا تقبل الغلاية أقصى درجة حرارة تدفق من SAT.",
+    "room_temp_lost": "ينتظر SAT درجة حرارة الغرفة.",
+    "outside_temp_missing": "لا توجد درجة حرارة خارجية: يتحكم منظم الحرارة."
   }
 }

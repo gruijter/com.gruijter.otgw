@@ -83,5 +83,41 @@
     "on": "Til",
     "off": "Fra",
     "not_available": "Ikke tilgængelig"
+  },
+  "widget": {
+    "lang": "da",
+    "hotWater": "Varmt vand",
+    "pressure": "Tryk",
+    "heating": "Varme",
+    "fault": "Fejl",
+    "state_fault": "Fejl",
+    "state_offline": "Offline",
+    "flow": "Fremløb",
+    "set": "mål",
+    "room": "Rum",
+    "outside": "Ude",
+    "pres_low": "lavt",
+    "pres_ok": "OK",
+    "pres_high": "højt",
+    "noDevice": "Tilføj først en OTGW-enhed.",
+    "control": "Styring",
+    "return": "Retur",
+    "on": "Til",
+    "off": "Fra",
+    "thermostat": "Termostat",
+    "chartWait": "Grafen udfyldes i de kommende minutter.",
+    "satWait": "venter",
+    "mode_continuous": "kontinuerlig",
+    "mode_pwm": "PWM",
+    "modulation": "Modulering",
+    "roomTarget": "Rum mål",
+    "water": "Vand",
+    "returnAvg": "Gns. retur varme"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT får intet svar fra kedlen.",
+    "sh_rejected": "Kedlen accepterer ikke SAT's maksimale fremløbstemperatur.",
+    "room_temp_lost": "SAT venter på en rumtemperatur.",
+    "outside_temp_missing": "Ingen udetemperatur: termostaten styrer."
   }
 }

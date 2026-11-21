@@ -62,13 +62,14 @@ const capabilities = [
   // dhw_block_onoff and the SAT capabilities are added on demand from device settings
 ];
 
-const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat'];
+const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_active', 'sat_mode', 'alarm_sat_tripped', 'alarm_problem.sat', 'measure_temperature.outside'];
 
 // the capabilities of a device with these settings, in tile order
 const capabilitiesFor = (settings) => [
   ...capabilities,
   ...(settings.dhw_block_control ? ['dhw_block_onoff'] : []),
   ...(settings.sat_control ? SAT_CAPABILITIES : []),
+  'measure_temperature.return_avg', // last, so existing devices only append it
 ];
 
 // the support of a discovered gateway, from its retained topics

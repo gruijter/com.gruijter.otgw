@@ -83,5 +83,41 @@
     "on": "På",
     "off": "Av",
     "not_available": "Ikke tilgjengelig"
+  },
+  "widget": {
+    "lang": "no",
+    "hotWater": "Varmtvann",
+    "pressure": "Trykk",
+    "heating": "Oppvarming",
+    "fault": "Feil",
+    "state_fault": "Feil",
+    "state_offline": "Frakoblet",
+    "flow": "Turvann",
+    "set": "mål",
+    "room": "Rom",
+    "outside": "Ute",
+    "pres_low": "lavt",
+    "pres_ok": "OK",
+    "pres_high": "høyt",
+    "noDevice": "Legg til en OTGW-enhet først.",
+    "control": "Styring",
+    "return": "Retur",
+    "on": "På",
+    "off": "Av",
+    "thermostat": "Termostat",
+    "chartWait": "Grafen fylles i løpet av de neste minuttene.",
+    "satWait": "venter",
+    "mode_continuous": "kontinuerlig",
+    "mode_pwm": "PWM",
+    "modulation": "Modulering",
+    "roomTarget": "Rom mål",
+    "water": "Vann",
+    "returnAvg": "Snitt retur varme"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT får ikke svar fra kjelen.",
+    "sh_rejected": "Kjelen godtar ikke SATs maksimale turtemperatur.",
+    "room_temp_lost": "SAT venter på en romtemperatur.",
+    "outside_temp_missing": "Ingen utetemperatur: termostaten styrer."
   }
 }

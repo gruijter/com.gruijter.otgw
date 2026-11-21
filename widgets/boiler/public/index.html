@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="hero.js"></script>
+  <style>
+    :root {
+      --text: var(--homey-text-color, #16171a);
+      --muted: var(--homey-text-color-light, #8a8d94);
+      --card: rgba(118, 122, 132, 0.10);
+      --grid: rgba(118, 122, 132, 0.25);
+      --lead: rgba(60, 64, 72, 0.35);
+      --tip-bg: #ffffff;
+      --room: #e0a030;
+      --outside: #7b8594;
+      --target: #8a8d94;
+      --h-front-a: #e8eaee; --h-front-b: #f1f2f5; --h-side-a: #dfe2e7; --h-side-b: #d6d9df;
+      --h-roof-a: #9da3ae; --h-roof-b: #878e9a; --h-edge: rgba(255, 255, 255, 0.55); --h-edge-strong: rgba(255, 255, 255, 0.7);
+      --h-tile: rgba(0, 0, 0, 0.07); --h-ground: #eceef2; --h-path: rgba(0, 0, 0, 0.08); --h-shadow: 0.12;
+      --h-door: #c9cdd4; --h-slat: rgba(0, 0, 0, 0.06); --h-win-a: #bccfe3; --h-win-b: #e2ebf5; --h-mullion: #d6d9df;
+      --h-dark-win: #c9d8e8; --h-attic-floor: #5e636d; --h-attic-back: #4b4f58; --h-cut: #6b707a; --h-pipe: #b5bac3;
+      --flow: #ff6a3d;
+      --ret: #2f8fff;
+      --delta: #30c46c;
+      --dhw: #35c3f0;
+      --flame: #ff9f0a;
+      --bad: #ff3b30;
+      --sat: #8e6cef;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: var(--homey-text-color, #f4f5f7);
+        --muted: var(--homey-text-color-light, #8e9198);
+        --card: rgba(255, 255, 255, 0.06);
+        --grid: rgba(255, 255, 255, 0.10);
+        --lead: rgba(255, 255, 255, 0.35);
+        --tip-bg: #33363d;
+        --room: #ffc25c;
+        --outside: #aab3c0;
+        --target: #c9ccd2;
+        --h-front-a: #2e3039; --h-front-b: #363944; --h-side-a: #30333d; --h-side-b: #2a2c35;
+        --h-roof-a: #2b2d36; --h-roof-b: #22242b; --h-edge: rgba(255, 255, 255, 0.06); --h-edge-strong: rgba(255, 255, 255, 0.12);
+        --h-tile: rgba(0, 0, 0, 0.18); --h-ground: #202229; --h-path: rgba(255, 255, 255, 0.09); --h-shadow: 0.45;
+        --h-door: #25272f; --h-slat: rgba(255, 255, 255, 0.06); --h-win-a: #e9dcb8; --h-win-b: #f6efd9; --h-mullion: #2a2c35;
+        --h-dark-win: #1b1c22; --h-attic-floor: #1a1b20; --h-attic-back: #15161a; --h-cut: #121317; --h-pipe: #4a4d57;
+      }
+    }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text); -webkit-font-smoothing: antialiased; padding: 0 2px 2px;
+    }
+    .heroWrap { position: relative; }
+    .alarm-chip {
+      position: absolute; left: 8px; right: 8px; bottom: 8px; width: fit-content; display: none; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 10px; background: rgba(255, 59, 48, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 59, 48, 0.5);
+      color: var(--bad); font-size: 12px; font-weight: 700;
+    }
+    .alarm-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--bad); box-shadow: 0 0 8px var(--bad); }
+
+    svg { display: block; overflow: visible; }
+    svg text { font-family: inherit; }
+    .hero { width: 100%; height: auto; margin-top: 2px; overflow: hidden; }
+    .hero * { transition: opacity 0.8s; }
+    .sv { font-size: 13px; font-weight: 700; fill: var(--text); }
+    .sl { font-size: 11px; fill: var(--muted); }
+    .lead { stroke: var(--lead); stroke-width: 0.7; }
+    .anchor { fill: var(--text); }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .card { display: flex; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 12px; background: var(--card); min-width: 0; transition: background 0.6s, box-shadow 0.6s; }
+    .card.heat { background: rgba(255, 106, 61, 0.12); box-shadow: inset 0 0 0 1px rgba(255, 106, 61, 0.45), 0 0 18px rgba(255, 106, 61, 0.15); }
+    .card.dhw { background: rgba(53, 195, 240, 0.12); box-shadow: inset 0 0 0 1px rgba(53, 195, 240, 0.45), 0 0 18px rgba(53, 195, 240, 0.15); }
+    .card svg { flex: none; width: 22px; height: 22px; }
+    .card div { min-width: 0; }
+    .k { font-size: 13px; font-weight: 700; }
+    .v { font-size: 12px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v.alarm { color: var(--bad); }
+
+    .chart { min-width: 0; margin-top: 8px; padding: 10px 12px 4px; border-radius: 12px; background: var(--card); }
+    .ch { display: flex; justify-content: space-between; align-items: baseline; }
+    .chart h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .tabs { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--card); }
+    .tabs button { border: 0; border-radius: 7px; padding: 5px 10px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tabs button.on { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15); }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; min-height: 15px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 2px; margin-right: 4px; vertical-align: middle; border-radius: 1px; }
+    .legend i.dash { background: none !important; border-top: 2px dashed; height: 0; }
+    .plotWrap { position: relative; }
+    .tip {
+      position: absolute; top: -22px; display: none; min-width: 120px; padding: 6px 9px; z-index: 2; border-radius: 10px; pointer-events: none;
+      background: var(--tip-bg); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); font-size: 11px; line-height: 16px;
+    }
+    .tip b { display: block; font-size: 12px; margin-bottom: 2px; }
+    .tip .rows { display: grid; grid-template-columns: auto auto; gap: 0 14px; }
+    .tip .rows div { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+    .tip span { color: var(--muted); }
+    .tip i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+    .plot { width: 100%; height: 100px; margin-top: 6px; touch-action: pan-y; cursor: pointer; }
+    .axis { font-size: 10px; fill: var(--muted); }
+    .wait { font-size: 11px; fill: var(--muted); }
+    #empty { display: none; padding: 80px 16px; text-align: center; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div id="main">
+    <div class="heroWrap"><svg class="hero" id="hero" viewBox="0 0 360 222" role="img"></svg><div class="alarm-chip" id="alarm"><i></i><span></span></div></div>
+    <div class="cards">
+      <div class="card" id="cHeat"><svg viewBox="0 0 24 24"><path d="M7 20c-1.6-2.2-1.6-4 0-6s1.6-3.8 0-6M12 20c-1.6-2.2-1.6-4 0-6s1.6-3.8 0-6M17 20c-1.6-2.2-1.6-4 0-6s1.6-3.8 0-6" fill="none" stroke="var(--flow)" stroke-width="2.2" stroke-linecap="round"/></svg><div><div class="k" id="kHeat"></div><div class="v" id="vHeat"></div></div></div>
+      <div class="card" id="cDhw"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="var(--dhw)"/></svg><div><div class="k" id="kDhw"></div><div class="v" id="vDhw"></div></div></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M4.5 16.5a7.5 7.5 0 1 1 15 0" fill="none" stroke="var(--delta)" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16.5l3.2-4.6" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.8" fill="var(--text)"/></svg><div><div class="k" id="kPres"></div><div class="v" id="vPres"></div></div></div>
+      <div class="card"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.6" fill="var(--sat)"/><circle cx="15" cy="17" r="2.6" fill="var(--sat)"/></svg><div><div class="k" id="kCtl"></div><div class="v" id="vCtl"></div></div></div>
+    </div>
+    <div class="chart">
+      <div class="ch"><div class="tabs" id="tabs"><button></button><button></button><button></button></div></div>
+      <div class="legend" id="legend"></div>
+      <div class="plotWrap">
+        <svg class="plot" id="plot"></svg><div class="tip" id="tip"></div></div>
+    </div>
+  </div>
+  <div id="empty"></div>
+  <script>
+    var NS = 'http://www.w3.org/2000/svg';
+    var started = false;
+
+    function onHomeyReady(Homey) {
+      if (started) return;
+      started = true;
+      var t = function (id) { return Homey.__('widget.' + id); };
+      var lang = t('lang');
+      if (!lang || lang.indexOf('.') >= 0) lang = navigator.language || 'en';
+      if (lang === 'ar') document.documentElement.dir = 'rtl';
+      var f1 = new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      var f2 = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      var f0 = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });
+      var num = function (v) { return typeof v === 'number' && isFinite(v); };
+      var deg = function (v) { return num(v) ? f1.format(v) + '°' : '–'; };
+      var $ = function (id) { return document.getElementById(id); };
+      var el = function (name, attrs, parent) {
+        var e = document.createElementNS(NS, name);
+        Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+        if (parent) parent.appendChild(e);
+        return e;
+      };
+
+      ['kHeat:heating', 'kDhw:hotWater', 'kPres:pressure', 'kCtl:control']
+        .forEach(function (p) { var s = p.split(':'); $(s[0]).textContent = t(s[1]); });
+
+      // ---- hero: the house with the heat unit in the attic (hero.js) ----
+      var hero = $('hero');
+      var house = buildHero(hero, '');
+      var stats = {};
+      var stat = function (id, a, x) {
+        var g = el('g', {}, hero);
+        var sx = a ? a[0] : x;
+        stats[id] = { v: el('text', { x: sx, y: 13, class: 'sv' }, g), l: el('text', { x: sx, y: 27, class: 'sl' }, g), g: g };
+        if (a) {
+          el('line', { x1: sx + 0.35, y1: 33, x2: sx + 0.35, y2: a[1], class: 'lead' }, g);
+          el('circle', { cx: sx + 0.35, cy: a[1], r: 1.8, class: 'anchor' }, g);
+        }
+      };
+      stat('outside', null, 8);
+      stat('unit', house.anchors.unit);
+      stat('dhw', house.anchors.dhw);
+      stat('room', house.anchors.room);
+
+      // ---- chart: temperatures or modulation (tabs), with a tap cursor ----
+      var tenths = function (vals, step, minSpan) {
+        var lo = Math.floor(Math.min.apply(null, vals) / step) * step;
+        var hi = Math.ceil(Math.max.apply(null, vals) / step) * step;
+        return [lo, hi - lo < minSpan ? lo + minSpan : hi];
+      };
+      // history points: [time, flow, return, modulation, room target, room temperature, average return, outside]
+      var plots = [
+        {
+          name: 'room', svg: $('plot'), H: 110, series: [[5, 'var(--room)', 0.35], [4, 'var(--target)', 0, true]],
+          range: function (vals) { return tenths(vals, 1, 2); },
+          label: function (v) { return (v % 1 ? f1 : f0).format(v) + '°'; },
+          legend: [['var(--room)', 'room'], ['var(--target)', 'roomTarget', true]],
+        },
+        {
+          name: 'water', svg: $('plot'), H: 110, series: [[7, 'var(--outside)', 0], [2, 'var(--ret)', 0.35], [1, 'var(--flow)', 0.45], [6, 'var(--ret)', 0, true]],
+          range: function (vals) { return tenths(vals, 10, 20); },
+          label: function (v) { return f0.format(v) + '°'; },
+          legend: [['var(--flow)', 'flow'], ['var(--ret)', 'return'], ['var(--ret)', 'returnAvg', true], ['var(--outside)', 'outside']],
+        },
+        {
+          name: 'modulation', svg: $('plot'), H: 110, series: [[3, 'var(--flame)', 0.45]],
+          range: function () { return [0, 100]; },
+          label: function (v) { return f0.format(v) + '%'; },
+          legend: [],
+        },
+      ];
+      var tab = 0;
+      var tabKey = 'otgw-boiler-tab-' + (typeof Homey.getWidgetInstanceId === 'function' ? Homey.getWidgetInstanceId() : '');
+      try { tab = Math.min(plots.length - 1, Math.max(0, Number(localStorage.getItem(tabKey)) || 0)); } catch (e) { /* no storage: first tab */ }
+      function showTab() {
+        tabButtons.forEach(function (b, i) { b.className = tab === i ? 'on' : ''; });
+        showLegend();
+      }
+      var tabButtons = [].slice.call($('tabs').children);
+      tabButtons.forEach(function (b, i) {
+        b.textContent = t(plots[i].name);
+        b.addEventListener('click', function () {
+          tab = i;
+          try { localStorage.setItem(tabKey, String(i)); } catch (e) { /* not remembered */ }
+          showTab();
+          drawCharts();
+          fitHeight();
+        });
+      });
+      showTab();
+      var sel = null;
+      var lastHistory = [];
+      var selTimer = null;
+      var span = null;
+      var timeFmt = new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit' });
+
+      function drawPlot(pl, list) {
+        var svg = pl.svg;
+        svg.innerHTML = '';
+        var W = svg.clientWidth || 320;
+        var H = pl.H;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.style.height = H + 'px';
+        var top = 6;
+        var bottom = H - 18;
+        var left = 26;
+        var vals = [];
+        list.forEach(function (p) { pl.series.forEach(function (s) { if (num(p[s[0]])) vals.push(p[s[0]]); }); });
+        if (list.length < 2 || !vals.length) {
+          el('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', class: 'wait' }, svg).textContent = t('chartWait');
+          return;
+        }
+        var r = pl.range(vals);
+        var X = function (tm) { return left + ((tm - span[0]) / (span[1] - span[0])) * (W - left - 4); };
+        var Y = function (v) { return bottom - ((v - r[0]) / (r[1] - r[0])) * (bottom - top); };
+        pl.X = X;
+        pl.W = W;
+        var defs = el('defs', {}, svg);
+        [r[0], (r[0] + r[1]) / 2, r[1]].forEach(function (v) {
+          el('line', { x1: left, x2: W, y1: Y(v), y2: Y(v), stroke: 'var(--grid)', 'stroke-dasharray': '2 3', 'stroke-width': 0.8 }, svg);
+          el('text', { x: 0, y: Y(v) + 3, class: 'axis' }, svg).textContent = pl.label(v);
+        });
+        [span[0], (span[0] + span[1]) / 2, span[1]].forEach(function (tm, i) {
+          el('text', { x: X(tm), y: H - 4, class: 'axis', 'text-anchor': ['start', 'middle', 'end'][i] }, svg).textContent = timeFmt.format(new Date(tm));
+        });
+        pl.series.forEach(function (s, k) {
+          var gid = 'g' + pl.H + k;
+          defs.innerHTML += '<linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + s[1] + '" stop-opacity="' + s[2] + '"/><stop offset="1" stop-color="' + s[1] + '" stop-opacity="0"/></linearGradient>';
+          // a gap (app not running) breaks the line
+          var segs = [[]];
+          var prev = null;
+          list.forEach(function (p) {
+            if (!num(p[s[0]])) return;
+            if (prev !== null && p[0] - prev > 6 * 60 * 1000) segs.push([]);
+            segs[segs.length - 1].push([X(p[0]), Y(p[s[0]])]);
+            prev = p[0];
+          });
+          segs.forEach(function (line) {
+            if (line.length < 2) return;
+            var str = line.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+            if (s[2]) el('polygon', { points: str + ' ' + line[line.length - 1][0].toFixed(1) + ',' + bottom + ' ' + line[0][0].toFixed(1) + ',' + bottom, fill: 'url(#' + gid + ')' }, svg);
+            el('polyline', { points: str, fill: 'none', stroke: s[1], 'stroke-width': s[3] ? 1.2 : 1.6, 'stroke-dasharray': s[3] ? '4 3' : 'none', 'stroke-linejoin': 'round' }, svg);
+          });
+        });
+        var cur = sel || list[list.length - 1];
+        el('line', { x1: X(cur[0]), x2: X(cur[0]), y1: top, y2: bottom, stroke: sel ? 'var(--text)' : 'var(--grid)', 'stroke-width': 1, opacity: sel ? 0.5 : 1 }, svg);
+        pl.series.forEach(function (s) {
+          if (!s[3] || sel) if (num(cur[s[0]])) el('circle', { cx: X(cur[0]), cy: Y(cur[s[0]]), r: 3.2, fill: s[1], stroke: '#fff', 'stroke-width': 1.2 }, svg);
+        });
+      }
+
+      function drawCharts() {
+        var list = lastHistory.filter(function (p) { return p.slice(1).some(num); });
+        if (list.length >= 2) {
+          var t1 = list[list.length - 1][0];
+          span = [Math.min(list[0][0], t1 - 60 * 60 * 1000), t1];
+        }
+        drawPlot(plots[tab], list);
+        return list;
+      }
+
+      // tapped moment: all values in a card next to the cursor
+      function showTip(p) {
+        var tip = $('tip');
+        if (!p) { tip.style.display = 'none'; return; }
+        var row = function (color, label, val) { return '<div><span><i style="background:' + color + '"></i>' + label + '</span>' + val + '</div>'; };
+        tip.innerHTML = '<b>' + timeFmt.format(new Date(p[0])) + '</b><div class="rows">'
+          + row('var(--room)', t('room'), deg(p[5]))
+          + row('var(--target)', t('roomTarget'), deg(p[4]))
+          + row('var(--flow)', t('flow'), deg(p[1]))
+          + row('var(--ret)', t('return'), deg(p[2]))
+          + row('var(--ret)', t('returnAvg'), deg(p[6]))
+          + row('var(--outside)', t('outside'), deg(p[7]))
+          + row('var(--delta)', 'ΔT', num(p[1]) && num(p[2]) ? f1.format(p[1] - p[2]) + '°' : '–')
+          + row('var(--flame)', t('modulation'), num(p[3]) ? f0.format(p[3]) + ' %' : '–') + '</div>';
+        tip.style.display = 'block';
+        var pl = plots[tab];
+        var x = (pl.X(p[0]) / pl.W) * pl.svg.clientWidth;
+        var w = tip.offsetWidth;
+        var left = x + 10 + w > pl.svg.clientWidth ? x - 10 - w : x + 10;
+        tip.style.left = Math.max(0, Math.min(pl.svg.clientWidth - w, left)) + 'px';
+      }
+      function showLegend() {
+        var item = function (color, label, dash) { return '<span><i class="' + (dash ? 'dash' : '') + '" style="background:' + color + ';border-color:' + color + '"></i>' + label + '</span>'; };
+        $('legend').innerHTML = plots[tab].legend.map(function (l) { return item(l[0], t(l[1]), l[2]); }).join('');
+      }
+
+      // tap or drag on the chart, back to live 5 s after release
+      var pressed = false;
+      function pick(e, pl) {
+        if (!pl.X || !span) return;
+        var r = pl.svg.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width) * pl.W;
+        var best = null;
+        lastHistory.forEach(function (p) { if (!best || Math.abs(pl.X(p[0]) - x) < Math.abs(pl.X(best[0]) - x)) best = p; });
+        if (!best) return;
+        sel = best;
+        clearTimeout(selTimer);
+        drawCharts();
+        showTip(sel);
+      }
+      var release = function () {
+        if (!pressed) return;
+        pressed = false;
+        clearTimeout(selTimer);
+        selTimer = setTimeout(function () {
+          sel = null;
+          showTip(null);
+          drawCharts();
+        }, 5000);
+      };
+      var plotEl = $('plot');
+      plotEl.addEventListener('pointerdown', function (e) { pressed = true; pick(e, plots[tab]); });
+      plotEl.addEventListener('pointermove', function (e) { if (pressed) pick(e, plots[tab]); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { plotEl.addEventListener(ev, release); });
+      // a tap anywhere outside the chart (tabs included) goes back to now
+      document.addEventListener('pointerdown', function (e) {
+        if (!sel || plotEl.contains(e.target)) return;
+        clearTimeout(selTimer);
+        sel = null;
+        showTip(null);
+        drawCharts();
+      });
+
+      // the widget grows with its content instead of scrolling
+      var height = 0;
+      function fitHeight() {
+        var hgt = Math.ceil(document.body.scrollHeight);
+        if (hgt === height || typeof Homey.setHeight !== 'function') return;
+        height = hgt;
+        Homey.setHeight(hgt);
+      }
+
+      function render(data) {
+        if (!data) {
+          $('main').style.display = 'none';
+          $('empty').style.display = 'block';
+          $('empty').textContent = t('noDevice');
+          return;
+        }
+        $('main').style.display = '';
+        $('empty').style.display = 'none';
+        var v = data.values;
+        var offline = !data.available || v.alarm_offline === true;
+        var flameOn = v.flame_onoff === true;
+        var ch = v.ch_onoff === true;
+        var dhw = v.dhw_onoff === true;
+        var fault = v.alarm_fault === true;
+        var sat = v.heating_control === 'sat';
+        var heating = ch && !dhw;
+        var mod = num(v.meter_burner_modulation) ? v.meter_burner_modulation : 0;
+        var flow = v['measure_temperature.boiler'];
+        var ret = v['measure_temperature.return'];
+        // only a problem gets a label; heating and hot water light up their cards
+        var problem = offline ? t('state_offline') : (fault ? t('state_fault') : data.warning);
+        $('alarm').style.display = problem ? 'inline-flex' : 'none';
+        $('alarm').querySelector('span').textContent = problem || '';
+        $('cHeat').className = 'card' + (ch && !offline ? ' heat' : '');
+        $('cDhw').className = 'card' + (dhw && !offline ? ' dhw' : '');
+
+        stats.outside.g.style.display = num(v['measure_temperature.outside']) ? '' : 'none';
+        stats.outside.v.textContent = deg(v['measure_temperature.outside']);
+        stats.outside.l.textContent = t('outside');
+        stats.unit.v.textContent = deg(flow);
+        stats.unit.l.textContent = t('flow');
+        stats.dhw.v.textContent = deg(v['measure_temperature.dhw']);
+        stats.dhw.l.textContent = t('hotWater');
+        stats.room.v.textContent = deg(v.measure_temperature);
+        stats.room.l.textContent = t('room');
+
+        house.update({ heat: heating, dhw: dhw, flame: flameOn, mod: mod });
+
+        $('vHeat').textContent = (ch ? t('on') : t('off')) + (ch && num(v.meter_burner_modulation) ? ' · ' + f0.format(mod) + ' %' : '');
+        $('vDhw').textContent = deg(v['measure_temperature.dhw']) + (num(v['target_temperature.dhw']) ? ' · ' + t('set') + ' ' + deg(v['target_temperature.dhw']) : '');
+        var p = v['measure_pressure.ch'];
+        var pState = !num(p) ? '' : (p < 1 ? 'low' : (p > 2.5 ? 'high' : 'ok'));
+        $('vPres').textContent = num(p) ? f2.format(p) + ' bar · ' + t('pres_' + pState) : '–';
+        $('vPres').className = 'v' + (pState && pState !== 'ok' ? ' alarm' : '');
+        // SAT enabled but not controlling (e.g. waiting for a room temperature) shows as waiting
+        var ctl = t('thermostat');
+        if (sat) ctl = v.sat_active === false ? 'SAT · ' + t('satWait') : 'SAT' + (v.sat_mode && v.sat_mode !== 'off' ? ' · ' + t('mode_' + v.sat_mode) : '');
+        $('vCtl').textContent = ctl;
+
+        lastHistory = data.history || [];
+        drawCharts();
+        fitHeight();
+      }
+
+      function load() {
+        var ids = typeof Homey.getDeviceIds === 'function' ? (Homey.getDeviceIds() || []) : [];
+        Homey.api('GET', '/?deviceId=' + encodeURIComponent(ids[0] || ''), {})
+          .then(render)
+          .catch(function () { /* keep the last values */ });
+      }
+
+      Homey.ready({ height: document.body.scrollHeight });
+      height = Math.ceil(document.body.scrollHeight);
+      load();
+      setInterval(load, 10000);
+    }
+
+    if (typeof Homey !== 'undefined') onHomeyReady(Homey);
+  </script>
+</body>
+</html>

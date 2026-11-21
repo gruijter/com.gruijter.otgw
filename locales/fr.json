@@ -83,5 +83,41 @@
     "on": "Activé",
     "off": "Désactivé",
     "not_available": "Non disponible"
+  },
+  "widget": {
+    "lang": "fr",
+    "hotWater": "Eau chaude",
+    "pressure": "Pression",
+    "heating": "Chauffage",
+    "fault": "Panne",
+    "state_fault": "Panne",
+    "state_offline": "Hors ligne",
+    "flow": "Départ",
+    "set": "cible",
+    "room": "Pièce",
+    "outside": "Extérieur",
+    "pres_low": "basse",
+    "pres_ok": "OK",
+    "pres_high": "haute",
+    "noDevice": "Ajoutez d'abord un appareil OTGW.",
+    "control": "Régulation",
+    "return": "Retour",
+    "on": "Marche",
+    "off": "Arrêt",
+    "thermostat": "Thermostat",
+    "chartWait": "Le graphique se remplit dans les prochaines minutes.",
+    "satWait": "en attente",
+    "mode_continuous": "continu",
+    "mode_pwm": "PWM",
+    "modulation": "Modulation",
+    "roomTarget": "Consigne pièce",
+    "water": "Eau",
+    "returnAvg": "Retour moy. chauffage"
+  },
+  "satProblem": {
+    "ot_link_lost": "SAT ne reçoit pas de réponse de la chaudière.",
+    "sh_rejected": "La chaudière n'accepte pas la température de départ maximale de SAT.",
+    "room_temp_lost": "SAT attend une température ambiante.",
+    "outside_temp_missing": "Pas de température extérieure : le thermostat régule."
   }
 }
