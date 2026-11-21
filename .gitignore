@@ -9,3 +9,5 @@ zzz_*
 .claude/
 .github/
 AGENTS.md
+
+node_modules/
