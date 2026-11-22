@@ -140,5 +140,21 @@
     "gatewayMissing": "OTGW no encontrado",
     "linkMissing": "Termostato o válvula no disponible",
     "notUsed": "SAT no usa esta habitación ahora."
+  },
+  "sensors": {
+    "title": "Sensores de la habitación",
+    "roomTemp": "Temperatura ambiente",
+    "roomTempText": "SAT usa el promedio de los sensores elegidos.",
+    "thermostat": "Incluir el termostato",
+    "humidity": "Humedad",
+    "windows": "Ventanas y puertas",
+    "outdoor": "Temperatura exterior",
+    "weather": "Tiempo de Homey",
+    "pv": "Excedente solar",
+    "pvText": "Contador que mide la energía devuelta a la red y, opcionalmente, la bomba de calor que la usa.",
+    "none": "Ninguno",
+    "noDevices": "No se encontraron dispositivos",
+    "tooMany": "Elige como máximo __max__ sensores.",
+    "pvLoad": "Consumo de la bomba de calor"
   }
 }

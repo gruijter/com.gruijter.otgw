@@ -140,5 +140,21 @@
     "gatewayMissing": "OTGW nicht gefunden",
     "linkMissing": "Thermostat oder Ventil nicht verfügbar",
     "notUsed": "SAT nutzt diesen Raum gerade nicht."
+  },
+  "sensors": {
+    "title": "Raumsensoren",
+    "roomTemp": "Raumtemperatur",
+    "roomTempText": "SAT nutzt den Durchschnitt der gewählten Sensoren.",
+    "thermostat": "Thermostat einbeziehen",
+    "humidity": "Luftfeuchtigkeit",
+    "windows": "Fenster und Türen",
+    "outdoor": "Außentemperatur",
+    "weather": "Homey-Wetter",
+    "pv": "Solarüberschuss",
+    "pvText": "Stromzähler, der die Einspeisung misst, und optional die Wärmepumpe, die sie nutzt.",
+    "none": "Keine",
+    "noDevices": "Keine Geräte gefunden",
+    "tooMany": "Wähle höchstens __max__ Sensoren.",
+    "pvLoad": "Verbrauch Wärmepumpe"
   }
 }

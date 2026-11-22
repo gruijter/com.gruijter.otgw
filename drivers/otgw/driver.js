@@ -24,6 +24,7 @@ const mqtt = require('mqtt');
 const net = require('net');
 const util = require('util');
 const BrokerScanner = require('../../lib/BrokerScanner');
+const MainRoom = require('../../lib/MainRoom');
 const PairSetup = require('../../lib/PairSetup');
 const SettingsView = require('../../lib/SettingsView');
 const Support = require('../../lib/Support');
@@ -58,7 +59,7 @@ const capabilities = [
   // dhw_block_onoff and the SAT capabilities are added on demand from device settings
 ];
 
-const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_mode', 'alarm_problem.sat'];
+const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_mode', 'sat_room_source', 'alarm_problem.sat'];
 
 // the capabilities of a device with these settings, in tile order
 const capabilitiesFor = (settings) => [
@@ -161,12 +162,14 @@ class MyDriver extends Driver {
         { id: 'gateway', label: this.homey.__('repair.start_gateway') },
         ...PairSetup.stepsFor(device.support, device.getSettings())
           .map((st) => ({ id: st.id, label: this.homey.__(`setup.step_${st.id}`) })),
+        ...(device.getSettings().sat_control ? [{ id: 'sensors', label: this.homey.__('sensors.title') }] : []),
       ],
     }));
 
     session.setHandler('start_set', (id) => {
       saved = false;
       if (id === 'gateway') return 'mqtt_settings';
+      if (id === 'sensors') return 'sensors';
       stepIds = [id];
       return 'setup';
     });
@@ -184,6 +187,19 @@ class MyDriver extends Driver {
       await device.applySetup(chosen);
       saved = true;
       return { next: 'repair_start' };
+    });
+
+    // the device's MainRoom is missing when its init failed
+    const mainRoom = () => device.mainRoom || new MainRoom(device);
+    session.setHandler('sensors_get', () => MainRoom.options(this.homey, mainRoom().config));
+
+    session.setHandler('sensors_set', async (values) => {
+      const links = await MainRoom.parse(this.homey, values);
+      this.log('new sensors:', JSON.stringify(links));
+      await device.setStoreValue('links', links);
+      if (device.mainRoom) device.mainRoom.start();
+      saved = true;
+      return true;
     });
 
     session.setHandler('discover_brokers', () => brokerScan);

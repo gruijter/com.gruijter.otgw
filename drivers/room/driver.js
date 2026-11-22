@@ -20,12 +20,10 @@ along with com.gruijter.otgw.  If not, see <http://www.gnu.org/licenses/>.
 'use strict';
 
 const { Driver } = require('homey');
+const DeviceLink = require('../../lib/DeviceLink');
 
 const MAX_ZONES = 4; // SAT_MAX_ZONES (fw 2.0.0)
 const HEATING_CLASSES = ['thermostat', 'heater', 'radiator'];
-
-// the base capability, else its first sub-capability (e.g. target_temperature.local of a zigbee2mqtt valve)
-const pick = (caps, base) => (caps.includes(base) ? base : caps.find((c) => c.startsWith(`${base}.`)));
 
 // A room is a SAT zone: an extra room next to the OTGW's own, with its own target and temperature,
 // both taken from a thermostat or radiator valve in Homey.
@@ -60,7 +58,7 @@ class RoomDriver extends Driver {
     const devices = Object.values(await api.devices.getDevices({ $timeout: 15000 }))
       .filter((d) => !String(d.driverId).includes(this.homey.manifest.id))
       .map((d) => ({
-        device: d, tempCap: pick(d.capabilities || [], 'measure_temperature'), targetCap: pick(d.capabilities || [], 'target_temperature'),
+        device: d, tempCap: DeviceLink.pick(d.capabilities, 'measure_temperature'), targetCap: DeviceLink.pick(d.capabilities, 'target_temperature'),
       }))
       .filter((d) => d.tempCap && d.targetCap);
 

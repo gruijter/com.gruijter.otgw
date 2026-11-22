@@ -20,6 +20,7 @@ along with com.gruijter.otgw.  If not, see <http://www.gnu.org/licenses/>.
 'use strict';
 
 const { Device } = require('homey');
+const MainRoom = require('../../lib/MainRoom');
 const DeviceMigrator = require('../../lib/DeviceMigrator');
 const SettingsView = require('../../lib/SettingsView');
 const Support = require('../../lib/Support');
@@ -51,15 +52,15 @@ const LEGACY_TRIGGERS = {
 };
 
 // SAT problem topics (true / false), each fires the sat_problem trigger; true = it also sets alarm_problem.sat and the warning.
-// The alarm follows the SAT warnings of the OTGW web UI (fw 2.0.0 v2.js), which does not show sh_rejected.
+// Diagnostics that do not change SAT's control (fw 2.0.0 satDiagEventsStep, satPushRefusedDecide) only fire the trigger.
 const SAT_PROBLEMS = {
   '/sat/safety_tripped': true, // no commands to the boiler for 5 control steps: SAT switched itself off
   '/sat/sh_rejected': false, // boiler refused SAT's max flow setpoint (SH=)
   '/sat/room_temp_lost': true, // SAT heats on its heating curve only (outside temperature), still in control
   '/sat/outside_temp_missing': true, // no outdoor temp for 1 h: thermostat controls
-  '/sat/push_refused': true, // the thermostat keeps its own setpoint after SAT's TC=
-  '/sat/no_ignition': true, // heat asked for 3 min, no flame
-  '/sat/heating_failure': true, // 15 min at maximum, room rose < 0.5 °C
+  '/sat/push_refused': false, // the thermostat keeps its own setpoint after SAT's TC=
+  '/sat/no_ignition': false, // heat asked for 3 min, no flame
+  '/sat/heating_failure': false, // 15 min at maximum, room rose < 0.5 °C
   '/sat/fallback_active': true, // SAT took over after 5 min without MQTT
 };
 
@@ -98,6 +99,7 @@ const map = {
   '/sat/mode': (val) => ['sat_mode', val], // off / continuous / pwm: the burner control SAT actually runs
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
+  '/sat/room_temp_source': (val) => ['sat_room_source', val], // thermostat / external / areas / ble / estimate / none / simulation
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
   // device settings
@@ -120,6 +122,8 @@ class MyDevice extends Device {
       await this.migrate();
       await SettingsView.update(this).catch((error) => this.error(error));
       await this.connectOTGW();
+      if (!this.mainRoom) this.mainRoom = new MainRoom(this);
+      this.mainRoom.start();
       this.registerListeners();
       this.startHistory();
       await this.markAvailable();
@@ -326,6 +330,7 @@ class MyDevice extends Device {
     this.homey.clearInterval(this.returnTimer);
     this.homey.clearTimeout(this.restartTimer);
     this.homey.clearTimeout(this.commandOkTimer);
+    if (this.mainRoom) this.mainRoom.stop();
     await this.endClient();
   }
 
@@ -483,22 +488,32 @@ class MyDevice extends Device {
     return true;
   }
 
-  // SAT ignores sat/window while its window detection is off (fw 2.0.0 satHandleWindow)
   async setSatWindow(window, source) {
     this.checkSatInControl();
+    await this.sendSatWindow(window);
+    this.log(`SAT window sent by ${source}: ${window}`);
+    return true;
+  }
+
+  // SAT ignores sat/window while its window detection is off (fw 2.0.0 satHandleWindow)
+  async sendSatWindow(window) {
     if (!this.satWindowDetection) {
       await this.publishSet('sat/window_detection', 'true');
       this.satWindowDetection = true; // the retained sat/window_detection_enable corrects this
       this.log('SAT window detection enabled');
     }
     await this.publishSet('sat/window', window === 'open' ? 'open' : 'closed');
-    this.log(`SAT window sent by ${source}: ${window}`);
+  }
+
+  async setSatPvSurplus(watts, source) {
+    this.checkSatInControl();
+    const surplus = await this.sendSatPvSurplus(watts);
+    this.log(`SAT PV surplus sent by ${source}: ${surplus}`);
     return true;
   }
 
   // the surplus only acts while PV boost is on; SAT refuses values outside 0-50000 W (fw 2.0.0 satHandlePvSurplus)
-  async setSatPvSurplus(watts, source) {
-    this.checkSatInControl();
+  async sendSatPvSurplus(watts) {
     if (!this.satPvBoost) {
       await this.publishSet('sat/pv_boost_enabled', 'true');
       this.satPvBoost = true; // the retained sat/pv_boost_enabled corrects this
@@ -506,8 +521,7 @@ class MyDevice extends Device {
     }
     const surplus = Math.round(Math.min(Math.max(watts, 0), 50000));
     await this.publishSet('sat/pv_surplus_w', String(surplus));
-    this.log(`SAT PV surplus sent by ${source}: ${surplus}`);
-    return true;
+    return surplus;
   }
 
   // 'thermostat' disables SAT; the OTGW then hands the boiler back to the thermostat (fw satDisable, CS=0)
@@ -688,6 +702,7 @@ class MyDevice extends Device {
     this.boilerOutside = null;
     this.zoneActive = {};
     this.zoneCount = undefined;
+    this.satRoomSource = undefined;
     // the shown value stays until a source reports, for at most 1 h (sat/outside_temp is not retained)
     this.outsideSeed = { value: this.getCapabilityValue('measure_temperature.outside'), at: Date.now() };
 
@@ -714,6 +729,10 @@ class MyDevice extends Device {
         if (short === '/sat/pressure_health') { // ON: pressure too low, too high or dropping fast
           this.pressureProblem = message.toString() === 'ON';
           this.updateFault();
+          return;
+        }
+        if (short === '/sat/room_source') {
+          this.satRoomSource = message.toString();
           return;
         }
         if (short === '/sat/window_detection_enable') {
@@ -774,6 +793,7 @@ class MyDevice extends Device {
           return;
         }
         if (short === '/sat/climate_current') this.climateCurrent = true;
+        if (short === '/Tr') this.thermostatTr = { value: Number(message.toString()), at: Date.now() };
         if (short === '/Tr' && this.climateCurrent) return;
         const mapFunc = map[short];
         if (!mapFunc) return;
@@ -802,6 +822,7 @@ class MyDevice extends Device {
         await this.client.subscribeAsync([`${this.gwValueTopic}/#`]);
         this.zoneCount = undefined;
         this.updateZoneCount();
+        if (this.mainRoom) this.mainRoom.scheduleConfigure();
         if (!this.initializing) await this.markAvailable();
         this.log('mqtt subscriptions ok');
       } catch (error) {

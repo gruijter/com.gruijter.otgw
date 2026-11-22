@@ -140,5 +140,21 @@
     "gatewayMissing": "OTGW introuvable",
     "linkMissing": "Thermostat ou vanne indisponible",
     "notUsed": "SAT n'utilise pas cette pièce pour le moment."
+  },
+  "sensors": {
+    "title": "Capteurs de la pièce",
+    "roomTemp": "Température de la pièce",
+    "roomTempText": "SAT utilise la moyenne des capteurs choisis.",
+    "thermostat": "Inclure le thermostat",
+    "humidity": "Humidité",
+    "windows": "Fenêtres et portes",
+    "outdoor": "Température extérieure",
+    "weather": "Météo Homey",
+    "pv": "Surplus solaire",
+    "pvText": "Compteur qui mesure l'énergie réinjectée, et éventuellement la pompe à chaleur qui l'utilise.",
+    "none": "Aucun",
+    "noDevices": "Aucun appareil trouvé",
+    "tooMany": "Choisissez au plus __max__ capteurs.",
+    "pvLoad": "Consommation de la pompe à chaleur"
   }
 }

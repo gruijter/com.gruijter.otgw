@@ -140,5 +140,21 @@
     "gatewayMissing": "Nie znaleziono OTGW",
     "linkMissing": "Termostat lub zawór niedostępny",
     "notUsed": "SAT obecnie nie używa tego pokoju."
+  },
+  "sensors": {
+    "title": "Czujniki pokoju",
+    "roomTemp": "Temperatura pokoju",
+    "roomTempText": "SAT używa średniej z wybranych czujników.",
+    "thermostat": "Uwzględnij termostat",
+    "humidity": "Wilgotność",
+    "windows": "Okna i drzwi",
+    "outdoor": "Temperatura zewnętrzna",
+    "weather": "Pogoda Homey",
+    "pv": "Nadwyżka solarna",
+    "pvText": "Licznik mierzący energię oddawaną do sieci i opcjonalnie pompa ciepła, która ją zużywa.",
+    "none": "Brak",
+    "noDevices": "Nie znaleziono urządzeń",
+    "tooMany": "Wybierz maksymalnie __max__ czujniki.",
+    "pvLoad": "Zużycie pompy ciepła"
   }
 }

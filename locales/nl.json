@@ -140,5 +140,21 @@
     "gatewayMissing": "OTGW niet gevonden",
     "linkMissing": "Thermostaat of radiatorkraan niet beschikbaar",
     "notUsed": "SAT gebruikt deze kamer nu niet."
+  },
+  "sensors": {
+    "title": "Kamersensoren",
+    "roomTemp": "Kamertemperatuur",
+    "roomTempText": "SAT gebruikt het gemiddelde van de gekozen sensoren.",
+    "thermostat": "Thermostaat meetellen",
+    "humidity": "Luchtvochtigheid",
+    "windows": "Ramen en deuren",
+    "outdoor": "Buitentemperatuur",
+    "weather": "Homey-weer",
+    "pv": "Zonne-overschot",
+    "pvText": "Energiemeter die teruglevering meet, en eventueel de warmtepomp die het verbruikt.",
+    "none": "Geen",
+    "noDevices": "Geen apparaten gevonden",
+    "tooMany": "Kies maximaal __max__ sensoren.",
+    "pvLoad": "Verbruik warmtepomp"
   }
 }

@@ -140,5 +140,21 @@
     "gatewayMissing": "OTGW ikke fundet",
     "linkMissing": "Termostat eller ventil ikke tilgængelig",
     "notUsed": "SAT bruger ikke dette rum lige nu."
+  },
+  "sensors": {
+    "title": "Rumsensorer",
+    "roomTemp": "Rumtemperatur",
+    "roomTempText": "SAT bruger gennemsnittet af de valgte sensorer.",
+    "thermostat": "Medtag termostaten",
+    "humidity": "Luftfugtighed",
+    "windows": "Vinduer og døre",
+    "outdoor": "Udetemperatur",
+    "weather": "Homey-vejr",
+    "pv": "Soloverskud",
+    "pvText": "Elmåler, der måler strøm leveret til nettet, og evt. varmepumpen, der bruger den.",
+    "none": "Ingen",
+    "noDevices": "Ingen enheder fundet",
+    "tooMany": "Vælg højst __max__ sensorer.",
+    "pvLoad": "Varmepumpens forbrug"
   }
 }

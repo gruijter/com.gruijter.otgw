@@ -1,0 +1,151 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Room temp from",
+    "nl": "Kamertemp. van",
+    "da": "Rumtemp. fra",
+    "de": "Raumtemp. von",
+    "es": "Temp. ambiente de",
+    "fr": "Temp. pièce de",
+    "it": "Temp. stanza da",
+    "no": "Romtemp. fra",
+    "sv": "Rumstemp. från",
+    "pl": "Temp. pokoju z",
+    "ru": "Темп. комнаты от",
+    "ko": "실내 온도 출처",
+    "ar": "حرارة الغرفة من"
+  },
+  "values": [
+    {
+      "id": "thermostat",
+      "title": {
+        "en": "Thermostat",
+        "nl": "Thermostaat",
+        "da": "Termostat",
+        "de": "Thermostat",
+        "es": "Termostato",
+        "fr": "Thermostat",
+        "it": "Termostato",
+        "no": "Termostat",
+        "sv": "Termostat",
+        "pl": "Termostat",
+        "ru": "Термостат",
+        "ko": "온도조절기",
+        "ar": "منظم الحرارة"
+      }
+    },
+    {
+      "id": "external",
+      "title": {
+        "en": "Homey",
+        "nl": "Homey",
+        "da": "Homey",
+        "de": "Homey",
+        "es": "Homey",
+        "fr": "Homey",
+        "it": "Homey",
+        "no": "Homey",
+        "sv": "Homey",
+        "pl": "Homey",
+        "ru": "Homey",
+        "ko": "Homey",
+        "ar": "Homey"
+      }
+    },
+    {
+      "id": "areas",
+      "title": {
+        "en": "Average",
+        "nl": "Gemiddelde",
+        "da": "Gennemsnit",
+        "de": "Durchschnitt",
+        "es": "Promedio",
+        "fr": "Moyenne",
+        "it": "Media",
+        "no": "Gjennomsnitt",
+        "sv": "Medelvärde",
+        "pl": "Średnia",
+        "ru": "Среднее",
+        "ko": "평균",
+        "ar": "المتوسط"
+      }
+    },
+    {
+      "id": "ble",
+      "title": {
+        "en": "BLE sensor",
+        "nl": "BLE-sensor",
+        "da": "BLE-sensor",
+        "de": "BLE-Sensor",
+        "es": "Sensor BLE",
+        "fr": "Capteur BLE",
+        "it": "Sensore BLE",
+        "no": "BLE-sensor",
+        "sv": "BLE-sensor",
+        "pl": "Czujnik BLE",
+        "ru": "Датчик BLE",
+        "ko": "BLE 센서",
+        "ar": "مستشعر BLE"
+      }
+    },
+    {
+      "id": "estimate",
+      "title": {
+        "en": "Estimate",
+        "nl": "Schatting",
+        "da": "Estimat",
+        "de": "Schätzung",
+        "es": "Estimación",
+        "fr": "Estimation",
+        "it": "Stima",
+        "no": "Estimat",
+        "sv": "Uppskattning",
+        "pl": "Szacunek",
+        "ru": "Оценка",
+        "ko": "추정",
+        "ar": "تقدير"
+      }
+    },
+    {
+      "id": "none",
+      "title": {
+        "en": "None",
+        "nl": "Geen",
+        "da": "Ingen",
+        "de": "Keine",
+        "es": "Ninguna",
+        "fr": "Aucune",
+        "it": "Nessuna",
+        "no": "Ingen",
+        "sv": "Ingen",
+        "pl": "Brak",
+        "ru": "Нет",
+        "ko": "없음",
+        "ar": "لا شيء"
+      }
+    },
+    {
+      "id": "simulation",
+      "title": {
+        "en": "Simulation",
+        "nl": "Simulatie",
+        "da": "Simulering",
+        "de": "Simulation",
+        "es": "Simulación",
+        "fr": "Simulation",
+        "it": "Simulazione",
+        "no": "Simulering",
+        "sv": "Simulering",
+        "pl": "Symulacja",
+        "ru": "Симуляция",
+        "ko": "시뮬레이션",
+        "ar": "محاكاة"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "./assets/sat_room_source.svg"
+}

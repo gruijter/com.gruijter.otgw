@@ -140,5 +140,21 @@
     "gatewayMissing": "OTGW를 찾을 수 없음",
     "linkMissing": "온도조절기 또는 밸브를 사용할 수 없음",
     "notUsed": "SAT가 지금 이 방을 사용하지 않습니다."
+  },
+  "sensors": {
+    "title": "방 센서",
+    "roomTemp": "실내 온도",
+    "roomTempText": "SAT는 선택한 센서의 평균을 사용합니다.",
+    "thermostat": "온도조절기 포함",
+    "humidity": "습도",
+    "windows": "창문 및 문",
+    "outdoor": "외부 온도",
+    "weather": "Homey 날씨",
+    "pv": "태양광 잉여",
+    "pvText": "전력망으로 보내는 전력을 측정하는 계량기와, 선택적으로 이를 사용하는 히트펌프.",
+    "none": "없음",
+    "noDevices": "기기를 찾을 수 없음",
+    "tooMany": "센서는 최대 __max__개까지 선택하세요.",
+    "pvLoad": "히트펌프 소비 전력"
   }
 }
