@@ -37,8 +37,6 @@ const capabilities = [
   'measure_temperature',
   'target_temperature',
   'target_temperature.boiler_max',
-  'measure_temperature.boiler',
-  'target_temperature.boiler',
   'measure_temperature.dhw',
   'target_temperature.dhw',
 
@@ -48,6 +46,8 @@ const capabilities = [
   'meter_burner_modulation',
   'measure_pressure.ch',
   'measure_water.dhw',
+  'measure_temperature.boiler',
+  'measure_temperature.boiler_target',
   'measure_temperature.return',
   'measure_temperature.return_avg',
   'measure_temperature.outside',

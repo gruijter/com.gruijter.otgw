@@ -47,10 +47,11 @@ const SAT_SENSOR_MAX_AGE = 3600; // s, highest age SAT may use a room temperatur
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 const OVERRIDE_CHECK_MS = 5 * 60 * 1000; // as SAT's push_refused test (fw 2.0.0 satPushRefusedDecide)
 
-// deprecated 1.x trigger cards, kept for existing flows
+// trigger cards of renamed capabilities, kept for existing flows: the card and its token
 const LEGACY_TRIGGERS = {
-  measure_temperature: 'measure_temperature.room_changed',
-  target_temperature: 'target_temperature.room_changed',
+  measure_temperature: ['measure_temperature.room_changed', 'measure_temperature.room'], // 1.x
+  target_temperature: ['target_temperature.room_changed', 'target_temperature.room'], // 1.x
+  'measure_temperature.boiler_target': ['target_temperature.boiler_changed', 'target_temperature.boiler'], // a sensor, not a dial
 };
 
 // SAT problem topics (true / false), each fires the sat_problem trigger; true = it also sets alarm_problem.sat and the warning.
@@ -69,7 +70,7 @@ const SAT_PROBLEMS = {
 // map a topic and its value to a capability or setting
 const map = {
   '/Tboiler': (val) => ['measure_temperature.boiler', Number(val)], // 36.68
-  '/TSet': (val) => ['target_temperature.boiler', Number(val)], // 57
+  '/TSet': (val) => ['measure_temperature.boiler_target', Number(val)], // 57, what the boiler is asked to heat to
   '/MaxTSet': (val) => ['target_temperature.boiler_max', Number(val)], // 57
 
   '/Tdhw': (val) => ['measure_temperature.dhw', Number(val)], // 35.31
@@ -381,8 +382,9 @@ class MyDevice extends Device {
   setCapability(capability, value) {
     if (this.hasCapability(capability) && value !== undefined) {
       if (LEGACY_TRIGGERS[capability] && this.getCapabilityValue(capability) !== value) {
-        this.homey.flow.getDeviceTriggerCard(LEGACY_TRIGGERS[capability])
-          .trigger(this, { [`${capability}.room`]: value })
+        const [card, token] = LEGACY_TRIGGERS[capability];
+        this.homey.flow.getDeviceTriggerCard(card)
+          .trigger(this, { [token]: value })
           .catch((error) => this.error(error));
       }
       this.setCapabilityValue(capability, value)

@@ -21,7 +21,7 @@ along with com.gruijter.otgw.  If not, see <http://www.gnu.org/licenses/>.
 
 const CAPABILITIES = [
   'measure_temperature', 'target_temperature',
-  'measure_temperature.boiler', 'target_temperature.boiler', 'measure_temperature.return',
+  'measure_temperature.boiler', 'measure_temperature.boiler_target', 'measure_temperature.return',
   'measure_temperature.dhw', 'target_temperature.dhw', 'measure_water.dhw',
   'measure_pressure.ch', 'meter_burner_modulation',
   'ch_onoff', 'dhw_onoff', 'flame_onoff', 'alarm_fault', 'alarm_offline',
