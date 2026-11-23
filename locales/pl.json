@@ -140,12 +140,17 @@
     "thermostatLink": "Termostat w Homey nie przyjął celu."
   },
   "room": {
+    "introTitle": "Dodatkowa strefa SAT",
+    "introText": "Dodatkowa strefa dodaje pomieszczenie z własnym termostatem lub zaworem grzejnika. Jest zimniejsze niż cel? Wtedy SAT podgrzewa mocniej wodę w kotle i grzeje, aż pomieszczenie będzie ciepłe.",
+    "introNext": "Wybierz termostat lub zawór na następnym ekranie. Każdy OTGW może mieć do 4 stref.",
+    "introNoSat": "Strefy wymagają SAT, który jest w oprogramowaniu OTGW 2.",
+    "satOff": "SAT jest teraz wyłączony. Strefy działają tylko, gdy Sterowanie ogrzewaniem jest ustawione na SAT.",
     "apiNotReady": "Homey wciąż się uruchamia. Spróbuj ponownie za minutę.",
     "noSatGateway": "Najpierw dodaj OTGW z SAT (firmware 2).",
-    "roomsFull": "Każdy OTGW może mieć maksymalnie __max__ pokoje.",
+    "roomsFull": "Każdy OTGW może mieć do __max__ stref.",
     "gatewayMissing": "Nie znaleziono OTGW",
     "linkMissing": "Termostat lub zawór niedostępny",
-    "notUsed": "SAT obecnie nie używa tego pokoju."
+    "notUsed": "SAT nie używa teraz tej strefy."
   },
   "sensors": {
     "roomTemp": "Temperatura pokoju",

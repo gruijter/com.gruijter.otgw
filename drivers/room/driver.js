@@ -46,6 +46,16 @@ class RoomDriver extends Driver {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
+  async onPair(session) {
+    // noSat: no OTGW with SAT (fw 2); satOff: SAT is there, but the thermostat controls the heating now
+    session.setHandler('status', async () => {
+      const gateways = this.satGateways();
+      if (!gateways.length) return 'noSat';
+      return gateways.some((gw) => gw.satInControl()) ? 'ok' : 'satOff';
+    });
+    session.setHandler('list_devices', () => this.onPairListDevices());
+  }
+
   async onPairListDevices() {
     const { api } = this.homey.app;
     if (!api) throw Error(this.homey.__('room.apiNotReady'));
@@ -74,6 +84,7 @@ class RoomDriver extends Driver {
           store: {
             gateway: gatewayId, linked: device.id, zone, tempCap, targetCap,
           },
+          settings: { view_source: device.name, view_gateway: gw.getName(), view_zone: String(zone) },
         }));
     });
     // thermostats and valves first

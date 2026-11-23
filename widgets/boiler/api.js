@@ -44,7 +44,7 @@ module.exports = {
     CAPABILITIES.forEach((cap) => {
       values[cap] = device.hasCapability(cap) ? device.getCapabilityValue(cap) : null;
     });
-    // the Extra rooms (SAT zones) of this boiler
+    // the Extra SAT zones of this boiler
     let rooms = [];
     try {
       rooms = homey.drivers.getDriver('room').getDevices()

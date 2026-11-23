@@ -140,12 +140,17 @@
     "thermostatLink": "Termostaten i Homey tog ikke målet."
   },
   "room": {
+    "introTitle": "Ekstra SAT-zone",
+    "introText": "En ekstra zone tilføjer et rum med egen termostat eller radiatorventil. Er rummet koldere end målet? Så gør SAT kedelvandet varmere og bliver ved med at varme, til rummet er varmt.",
+    "introNext": "Vælg termostaten eller ventilen på næste skærm. Hver OTGW kan have op til 4 zoner.",
+    "introNoSat": "Zoner kræver SAT, som følger med OTGW-firmware 2.",
+    "satOff": "SAT er slået fra nu. Zoner virker kun, når Varmestyring står på SAT.",
     "apiNotReady": "Homey starter stadig. Prøv igen om et minut.",
     "noSatGateway": "Tilføj først en OTGW med SAT (firmware 2).",
-    "roomsFull": "Hver OTGW kan have op til __max__ rum.",
+    "roomsFull": "Hver OTGW kan have op til __max__ zoner.",
     "gatewayMissing": "OTGW ikke fundet",
     "linkMissing": "Termostat eller ventil ikke tilgængelig",
-    "notUsed": "SAT bruger ikke dette rum lige nu."
+    "notUsed": "SAT bruger ikke denne zone lige nu."
   },
   "sensors": {
     "roomTemp": "Rumtemperatur",

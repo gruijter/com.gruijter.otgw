@@ -1,0 +1,32 @@
+<form class="homey-form" onsubmit="return false;">
+	<header class="homey-header">
+		<p class="homey-subtitle" data-i18n="room.introText"></p>
+		<p class="homey-subtitle" id="note"></p>
+		<p class="homey-subtitle" id="next" data-i18n="room.introNext"></p>
+	</header>
+	<button id="continue" class="homey-button-primary-full is-loading"></button>
+</form>
+
+<script>
+	Homey.setTitle(Homey.__('room.introTitle'));
+	document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = Homey.__(el.dataset.i18n); });
+
+	// noSat: nothing to pair, the button closes; satOff: pairing can go on, with a note
+	(async () => {
+		const button = document.getElementById('continue');
+		const status = await Homey.emit('status').catch(() => 'ok');
+		const note = { noSat: 'room.introNoSat', satOff: 'room.satOff' }[status];
+		document.getElementById('note').textContent = note ? Homey.__(note) : '';
+		document.getElementById('note').style.display = note ? '' : 'none';
+		if (status === 'noSat') {
+			document.getElementById('next').style.display = 'none';
+			button.textContent = Homey.__('repair.nav_close');
+			button.onclick = () => Homey.done();
+		} else {
+			button.textContent = Homey.__('pair.continue');
+			button.onclick = () => Homey.showView('list_devices');
+		}
+		button.classList.remove('is-loading');
+		Homey.hideLoadingOverlay();
+	})();
+</script>

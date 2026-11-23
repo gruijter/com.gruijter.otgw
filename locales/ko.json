@@ -140,12 +140,17 @@
     "thermostatLink": "Homey의 온도조절기가 목표를 받지 않았습니다."
   },
   "room": {
+    "introTitle": "추가 SAT 구역",
+    "introText": "추가 구역은 자체 온도조절기나 라디에이터 밸브가 있는 방을 추가합니다. 그 방이 목표보다 추우면 SAT가 보일러 물을 더 데우고 방이 따뜻해질 때까지 계속 난방합니다.",
+    "introNext": "다음 화면에서 온도조절기나 밸브를 선택하세요. 각 OTGW는 최대 4개의 구역을 가질 수 있습니다.",
+    "introNoSat": "구역에는 OTGW 펌웨어 2에 포함된 SAT가 필요합니다.",
+    "satOff": "지금 SAT가 꺼져 있습니다. 난방 제어가 SAT로 설정된 경우에만 구역이 작동합니다.",
     "apiNotReady": "Homey가 아직 시작 중입니다. 1분 후 다시 시도하세요.",
     "noSatGateway": "먼저 SAT가 있는 OTGW를 추가하세요 (펌웨어 2).",
-    "roomsFull": "OTGW당 최대 __max__개의 방을 둘 수 있습니다.",
+    "roomsFull": "각 OTGW는 최대 __max__개의 구역을 가질 수 있습니다.",
     "gatewayMissing": "OTGW를 찾을 수 없음",
     "linkMissing": "온도조절기 또는 밸브를 사용할 수 없음",
-    "notUsed": "SAT가 지금 이 방을 사용하지 않습니다."
+    "notUsed": "SAT가 지금 이 구역을 사용하지 않습니다."
   },
   "sensors": {
     "roomTemp": "실내 온도",

@@ -31,19 +31,19 @@
     "ar": "إرسال درجة حرارة الغرفة [[temp]] إلى SAT"
   },
   "hint": {
-    "en": "SAT then uses this temperature instead of the thermostat's. Send it at least every hour.",
-    "nl": "SAT gebruikt dan deze temperatuur in plaats van die van de thermostaat. Minstens elk uur sturen.",
-    "da": "SAT bruger så denne temperatur i stedet for termostatens. Send den mindst hver time.",
-    "de": "SAT verwendet dann diese Temperatur statt der des Thermostats. Mindestens jede Stunde senden.",
-    "es": "SAT usará esta temperatura en lugar de la del termostato. Envíela al menos cada hora.",
-    "fr": "SAT utilise alors cette température au lieu de celle du thermostat. Envoyez-la au moins toutes les heures.",
-    "it": "SAT userà questa temperatura invece di quella del termostato. Inviala almeno ogni ora.",
-    "no": "SAT bruker da denne temperaturen i stedet for termostatens. Send den minst hver time.",
-    "sv": "SAT använder då denna temperatur i stället för termostatens. Skicka den minst varje timme.",
-    "pl": "SAT użyje wtedy tej temperatury zamiast temperatury z termostatu. Wysyłaj ją co najmniej co godzinę.",
-    "ru": "SAT будет использовать эту температуру вместо температуры термостата. Отправляйте не реже раза в час.",
-    "ko": "SAT는 온도조절기 대신 이 온도를 사용합니다. 최소 1시간마다 전송하세요.",
-    "ar": "يستخدم SAT عندها هذه الحرارة بدلاً من حرارة منظم الحرارة. أرسلها مرة كل ساعة على الأقل."
+    "en": "SAT then uses this temperature instead of the thermostat's. Send it at least every 6 hours.",
+    "nl": "SAT gebruikt dan deze temperatuur in plaats van die van de thermostaat. Minstens elke 6 uur sturen.",
+    "da": "SAT bruger så denne temperatur i stedet for termostatens. Send den mindst hver 6. time.",
+    "de": "SAT verwendet dann diese Temperatur statt der des Thermostats. Mindestens alle 6 Stunden senden.",
+    "es": "SAT usará esta temperatura en lugar de la del termostato. Envíela al menos cada 6 horas.",
+    "fr": "SAT utilise alors cette température au lieu de celle du thermostat. Envoyez-la au moins toutes les 6 heures.",
+    "it": "SAT userà questa temperatura invece di quella del termostato. Inviala almeno ogni 6 ore.",
+    "no": "SAT bruker da denne temperaturen i stedet for termostatens. Send den minst hver 6. time.",
+    "sv": "SAT använder då denna temperatur i stället för termostatens. Skicka den minst var 6:e timme.",
+    "pl": "SAT użyje wtedy tej temperatury zamiast temperatury z termostatu. Wysyłaj ją co najmniej co 6 godzin.",
+    "ru": "SAT будет использовать эту температуру вместо температуры термостата. Отправляйте не реже раза в 6 часов.",
+    "ko": "SAT는 온도조절기 대신 이 온도를 사용합니다. 최소 6시간마다 전송하세요.",
+    "ar": "يستخدم SAT عندها هذه الحرارة بدلاً من حرارة منظم الحرارة. أرسلها مرة كل 6 ساعات على الأقل."
   },
   "args": [
     {

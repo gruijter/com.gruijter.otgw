@@ -140,12 +140,17 @@
     "thermostatLink": "Das Thermostat in Homey hat das Ziel nicht übernommen."
   },
   "room": {
+    "introTitle": "Zusätzliche SAT-Zone",
+    "introText": "Eine zusätzliche Zone fügt einen Raum mit eigenem Thermostat oder Heizkörperventil hinzu. Ist der Raum kälter als das Ziel? Dann macht SAT das Kesselwasser wärmer und heizt weiter, bis der Raum warm ist.",
+    "introNext": "Wähle das Thermostat oder Ventil auf dem nächsten Bildschirm. Jedes OTGW kann bis zu 4 Zonen haben.",
+    "introNoSat": "Zonen brauchen SAT, das mit OTGW-Firmware 2 kommt.",
+    "satOff": "SAT ist gerade aus. Zonen funktionieren nur, wenn Heizungsregelung auf SAT steht.",
     "apiNotReady": "Homey startet noch. Versuche es in einer Minute erneut.",
     "noSatGateway": "Füge zuerst ein OTGW mit SAT hinzu (Firmware 2).",
-    "roomsFull": "Jedes OTGW kann bis zu __max__ Räume haben.",
+    "roomsFull": "Jedes OTGW kann bis zu __max__ Zonen haben.",
     "gatewayMissing": "OTGW nicht gefunden",
     "linkMissing": "Thermostat oder Ventil nicht verfügbar",
-    "notUsed": "SAT nutzt diesen Raum gerade nicht."
+    "notUsed": "SAT nutzt diese Zone gerade nicht."
   },
   "sensors": {
     "roomTemp": "Raumtemperatur",

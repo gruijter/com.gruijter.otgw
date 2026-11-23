@@ -140,12 +140,17 @@
     "thermostatLink": "De thermostaat in Homey nam het doel niet over."
   },
   "room": {
+    "introTitle": "Extra SAT-zone",
+    "introText": "Een extra zone voegt een kamer toe met een eigen thermostaat of radiatorkraan. Is die kamer kouder dan het doel? Dan maakt SAT het ketelwater warmer en blijft verwarmen tot de kamer warm is.",
+    "introNext": "Kies de thermostaat of kraan op het volgende scherm. Elke OTGW kan maximaal 4 zones hebben.",
+    "introNoSat": "Zones hebben SAT nodig, dat zit in OTGW-firmware 2.",
+    "satOff": "SAT staat nu uit. Zones werken alleen als Verwarmingsregeling op SAT staat.",
     "apiNotReady": "Homey is nog aan het opstarten. Probeer het over een minuut opnieuw.",
     "noSatGateway": "Voeg eerst een OTGW met SAT toe (firmware 2).",
-    "roomsFull": "Elke OTGW kan maximaal __max__ kamers hebben.",
+    "roomsFull": "Elke OTGW kan maximaal __max__ zones hebben.",
     "gatewayMissing": "OTGW niet gevonden",
     "linkMissing": "Thermostaat of radiatorkraan niet beschikbaar",
-    "notUsed": "SAT gebruikt deze kamer nu niet."
+    "notUsed": "SAT gebruikt deze zone nu niet."
   },
   "sensors": {
     "roomTemp": "Kamertemperatuur",

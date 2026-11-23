@@ -43,7 +43,6 @@ const RETURN_AVG_MS = 24 * HOUR_MS;
 const RETURN_STEP_MS = 30 * 1000;
 // SAT settings and states the flows check (retained, except ble_temp_valid)
 const SAT_ECHOES = ['/sat/thermal_comfort', '/sat/external_temp_enable', '/sat/multi_area_enable', '/sat/ble_temp_valid', '/sat/dhw_enabled'];
-const SAT_SENSOR_MAX_AGE = 3600; // s, highest age SAT may use a room temperature sent by Homey
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 const OVERRIDE_CHECK_MS = 5 * 60 * 1000; // as SAT's push_refused test (fw 2.0.0 satPushRefusedDecide)
 
@@ -388,6 +387,9 @@ class MyDevice extends Device {
           .catch((error) => this.error(error));
       }
       this.setCapabilityValue(capability, value)
+        .then(() => {
+          if (capability === 'heating_control') this.rooms().forEach((room) => room.updateState());
+        })
         .catch((error) => {
           this.log(error, capability, value);
         });
@@ -505,11 +507,11 @@ class MyDevice extends Device {
       this.satExternalTemp = true; // the retained sat/external_temp_enable corrects this
       this.log('SAT external room temperature source enabled');
     }
-    // SAT keeps a pushed value for 6 h by default: after 1 h it falls back to the thermostat's
-    if (this.satSensorMaxAge > SAT_SENSOR_MAX_AGE) {
-      await this.publishSet('sat/sensor_max_age', String(SAT_SENSOR_MAX_AGE));
-      this.satSensorMaxAge = SAT_SENSOR_MAX_AGE; // the retained sat/sensor_max_age corrects this
-      this.log(`SAT sensor max age set to ${SAT_SENSOR_MAX_AGE} s`);
+    // back to the fw default of 6 h (21600 s), from the 1 h that older app versions set
+    if (this.satSensorMaxAge === 3600) {
+      await this.publishSet('sat/sensor_max_age', '21600');
+      this.satSensorMaxAge = 21600; // the retained sat/sensor_max_age corrects this
+      this.log('SAT sensor max age set back to 21600 s');
     }
     await this.publishSet('sat/indoor_temp', String(temp));
     this.log(`SAT Room Temperature sent by ${source}: ${temp}`);

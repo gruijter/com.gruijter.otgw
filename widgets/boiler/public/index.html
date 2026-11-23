@@ -404,7 +404,7 @@
         if (sat) ctl = v.sat_mode === 'off' ? 'SAT · ' + t('satWait') : 'SAT' + (v.sat_mode && v.sat_mode !== 'off' ? ' · ' + t('mode_' + v.sat_mode) : '');
         $('vCtl').textContent = ctl;
 
-        // the Extra rooms (SAT zones), when there are any
+        // the Extra SAT zones, when there are any
         var rooms = data.rooms || [];
         $('rooms').style.display = rooms.length ? '' : 'none';
         $('rooms').innerHTML = rooms.map(function (r) {

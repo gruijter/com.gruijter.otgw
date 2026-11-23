@@ -41,6 +41,8 @@ class RoomDevice extends Device {
     this.zone = this.getStoreValue('zone');
     this.tempCap = this.getStoreValue('tempCap') || 'measure_temperature';
     this.targetCap = this.getStoreValue('targetCap') || 'target_temperature';
+    // not a thermostat, so Homey Climate does not show the linked valve twice
+    if (this.getClass() !== 'sensor') await this.setClass('sensor');
     this.registerCapabilityListener('target_temperature', (value) => this.setTarget(value));
     this.stateTimer = this.homey.setInterval(() => this.updateState(), STATE_MS);
     await this.start();
@@ -50,6 +52,7 @@ class RoomDevice extends Device {
   async start() {
     this.homey.clearTimeout(this.retryTimer);
     this.stopLinks();
+    this.starting = true;
     try {
       this.tempLink = new DeviceLink(this, {
         deviceId: this.linkedId, capability: this.tempCap, onValue: (value) => this.onRoomTemp(value),
@@ -62,6 +65,7 @@ class RoomDevice extends Device {
       this.started = true;
       const gw = this.gateway();
       if (gw) gw.updateZoneCount();
+      await this.showSource(gw);
     } catch (error) {
       this.error(error.message);
       this.stopLinks();
@@ -69,6 +73,7 @@ class RoomDevice extends Device {
         this.start().catch((err) => this.error(err));
       }, RETRY_MS);
     }
+    this.starting = false;
     this.updateState();
   }
 
@@ -98,6 +103,13 @@ class RoomDevice extends Device {
     this.log('Room deleted', this.getName());
   }
 
+  // read-only settings: the linked device, its OTGW and the zone number
+  async showSource(gw) {
+    const view = { view_source: this.tempLink.name || '', view_gateway: gw ? gw.getName() : '', view_zone: String(this.zone) };
+    const now = this.getSettings();
+    if (Object.keys(view).some((key) => now[key] !== view[key])) await this.setSettings(view).catch((error) => this.error(error));
+  }
+
   gateway() {
     try {
       return this.homey.drivers.getDriver('otgw').getDevices().find((gw) => gw.getData().id === this.gatewayId) || null;
@@ -106,19 +118,22 @@ class RoomDevice extends Device {
     }
   }
 
-  // unavailable without its OTGW, without SAT or without the linked device; a warning while SAT leaves the zone out
+  // unavailable without its OTGW, while SAT is off or without the linked device; a warning while SAT leaves the zone out
   updateState() {
+    if (this.starting) return; // start() checks when done
     const gw = this.gateway();
     let reason = null;
     if (!gw) reason = this.homey.__('room.gatewayMissing');
     else if (!gw.getSettings().sat_control) reason = this.homey.__('errors.satDisabled');
+    else if (!gw.satInControl()) reason = this.homey.__('room.satOff');
     else if (!this.started || this.tempLink.value === null) reason = this.homey.__('room.linkMissing');
     if (reason !== this.unavailableReason) {
       this.unavailableReason = reason;
+      this.log(reason ? `unavailable: ${reason}` : 'available');
       (reason ? this.setUnavailable(reason) : this.setAvailable()).catch((error) => this.error(error));
     }
     // sat/zone/<n>/active only comes with zone count > 1 (fw 2.0.0 satControlLoop)
-    const notUsed = !reason && gw.satInControl() && gw.zoneCount > 1 && (gw.zoneActive || {})[this.zone] === false;
+    const notUsed = !reason && gw.zoneCount > 1 && (gw.zoneActive || {})[this.zone] === false;
     if (notUsed !== this.notUsed) {
       this.notUsed = notUsed;
       (notUsed ? this.setWarning(this.homey.__('room.notUsed')) : this.unsetWarning()).catch((error) => this.error(error));

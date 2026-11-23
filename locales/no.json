@@ -140,12 +140,17 @@
     "thermostatLink": "Termostaten i Homey tok ikke målet."
   },
   "room": {
+    "introTitle": "Ekstra SAT-sone",
+    "introText": "En ekstra sone legger til et rom med egen termostat eller radiatorventil. Er rommet kaldere enn målet? Da gjør SAT kjelevannet varmere og fortsetter å varme til rommet er varmt.",
+    "introNext": "Velg termostaten eller ventilen på neste skjerm. Hver OTGW kan ha opptil 4 soner.",
+    "introNoSat": "Soner trenger SAT, som følger med OTGW-fastvare 2.",
+    "satOff": "SAT er av nå. Soner virker bare når Varmestyring står på SAT.",
     "apiNotReady": "Homey starter fortsatt. Prøv igjen om et minutt.",
     "noSatGateway": "Legg først til en OTGW med SAT (firmware 2).",
-    "roomsFull": "Hver OTGW kan ha opptil __max__ rom.",
+    "roomsFull": "Hver OTGW kan ha opptil __max__ soner.",
     "gatewayMissing": "OTGW ikke funnet",
     "linkMissing": "Termostat eller ventil ikke tilgjengelig",
-    "notUsed": "SAT bruker ikke dette rommet nå."
+    "notUsed": "SAT bruker ikke denne sonen nå."
   },
   "sensors": {
     "roomTemp": "Romtemperatur",
