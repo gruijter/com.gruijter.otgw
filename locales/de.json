@@ -62,7 +62,6 @@
     "step_boiler": "Kessel",
     "step_boiler_text": "Was Homey mit dem Kessel tun darf.",
     "room_target_via": "Thermostat bedienen über",
-    "room_target_via_info_sat": "Wenn SAT die Heizung regelt, folgt dein Thermostat SAT.",
     "via_off": "Nicht",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Niedrigste Zieltemperatur (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Dein Heizkessel nimmt dies nicht an. Es gilt nur für SAT.",
     "boiler_target_temp_control_off": "Dein Kessel unterstützt das Einstellen der Max.-Temperatur nicht.",
     "boiler_target_temp_min": "Niedrigste Max.-Kesseltemperatur (°C)",
-    "boiler_target_temp_max": "Höchste Max.-Kesseltemperatur (°C)"
+    "boiler_target_temp_max": "Höchste Max.-Kesseltemperatur (°C)",
+    "via_off_info": "Homey bedient dein Thermostat nicht.",
+    "via_otgw_info": "Homey stellt dein Thermostat über OTGW ein, bis zum nächsten Schaltpunkt des Thermostats.",
+    "via_device_info": "Homey stellt dein Thermostat über dieses Gerät ein.",
+    "step_sat_text": "SAT ist ein smartes Thermostat im OTGW. Es regelt deinen Kessel statt deines eigenen Thermostats, oft sparsamer.",
+    "sat_enable": "SAT verwenden"
   },
   "settings_view": {
     "on": "An",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Raumtemperatur",
-    "roomTempText": "SAT nutzt den Durchschnitt der gewählten Sensoren.",
+    "roomTempText": "Standardmäßig nutzt SAT nur das Thermostat. Mit zusätzlichen Sensoren nutzt SAT den Durchschnitt.",
     "thermostat": "Am OTGW angeschlossenes Thermostat",
     "windows": "Fenster und Türen",
     "outdoor": "Außentemperatur",
     "weather": "Homey-Wetter",
     "pv": "Solarüberschuss",
-    "pvText": "Stromzähler, der die Einspeisung misst, und optional die Wärmepumpe, die sie nutzt.",
+    "pvText": "Nur für eine Wärmepumpe: Ist genug Solarstrom übrig, heizt SAT etwas mehr. Wähle auch die Wärmepumpe, dann zählt ihr Verbrauch mit.",
     "none": "Keine",
     "noDevices": "Keine Geräte gefunden",
     "tooMany": "Wähle höchstens __max__ Sensoren.",
     "pvLoad": "Verbrauch Wärmepumpe",
     "satText": "SAT ist ein smartes Thermostat im OTGW. Es regelt deinen Kessel statt deines eigenen Thermostats, oft sparsamer.",
     "useSat": "SAT verwenden",
-    "pageOutside": "Außen und Sonne"
+    "pageOutside": "Außen und Sonne",
+    "windowsText": "Ist eines offen, heizt SAT weniger, bis alle geschlossen sind.",
+    "outdoorText": "Homey-Wetter ist der Standard. Wähle OTGW, wenn dein Kessel einen echten Außentemperaturfühler hat.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Thermostat",
+    "thermostatFollows": "Thermostat folgt SAT (über __via__)",
+    "followsThermostat": "SAT folgt Thermostat",
+    "cannotFollow": "Dein Thermostat kann SAT nicht folgen. Wähle dein Thermostat in Homey unter Zieltemperatur."
   }
 }

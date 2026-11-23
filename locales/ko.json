@@ -62,7 +62,6 @@
     "step_boiler": "보일러",
     "step_boiler_text": "Homey가 보일러로 할 수 있는 것.",
     "room_target_via": "온도조절기 제어 방식",
-    "room_target_via_info_sat": "SAT가 난방을 제어하면 온도조절기가 SAT를 따릅니다.",
     "via_off": "안 함",
     "via_otgw": "OTGW",
     "room_target_temp_min": "최저 목표 온도 (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "보일러가 이를 받지 않습니다. SAT에만 적용됩니다.",
     "boiler_target_temp_control_off": "보일러가 최대 온도 설정을 지원하지 않습니다.",
     "boiler_target_temp_min": "최대 보일러 온도의 최저값 (°C)",
-    "boiler_target_temp_max": "최대 보일러 온도의 최고값 (°C)"
+    "boiler_target_temp_max": "최대 보일러 온도의 최고값 (°C)",
+    "via_off_info": "Homey가 온도조절기를 제어하지 않습니다.",
+    "via_otgw_info": "Homey가 OTGW를 통해 온도조절기를 설정하며, 다음 예약 변경까지 유지됩니다.",
+    "via_device_info": "Homey가 이 기기를 통해 온도조절기를 설정합니다.",
+    "step_sat_text": "SAT는 OTGW의 스마트 온도조절기입니다. 기존 온도조절기 대신 보일러를 제어하며, 대개 더 효율적입니다.",
+    "sat_enable": "SAT 사용"
   },
   "settings_view": {
     "on": "켜짐",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "실내 온도",
-    "roomTempText": "SAT는 선택한 센서의 평균을 사용합니다.",
+    "roomTempText": "기본적으로 SAT는 온도조절기만 사용합니다. 추가 센서가 있으면 평균을 사용합니다.",
     "thermostat": "OTGW에 연결된 온도조절기",
     "windows": "창문 및 문",
     "outdoor": "외부 온도",
     "weather": "Homey 날씨",
     "pv": "태양광 잉여",
-    "pvText": "전력망으로 보내는 전력을 측정하는 계량기와, 선택적으로 이를 사용하는 히트펌프.",
+    "pvText": "히트펌프 전용: 남는 태양광 전력이 충분하면 SAT가 조금 더 난방합니다. 히트펌프도 선택하면 그 소비도 반영됩니다.",
     "none": "없음",
     "noDevices": "기기를 찾을 수 없음",
     "tooMany": "센서는 최대 __max__개까지 선택하세요.",
     "pvLoad": "히트펌프 소비 전력",
     "satText": "SAT는 OTGW의 스마트 온도조절기입니다. 기존 온도조절기 대신 보일러를 제어하며, 대개 더 효율적입니다.",
     "useSat": "SAT 사용",
-    "pageOutside": "외부 및 태양"
+    "pageOutside": "외부 및 태양",
+    "windowsText": "하나라도 열려 있으면 모두 닫힐 때까지 SAT가 난방을 줄입니다.",
+    "outdoorText": "기본값은 Homey 날씨입니다. 보일러에 실제 외기 온도 센서가 있으면 OTGW를 선택하세요.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "온도조절기",
+    "thermostatFollows": "온도조절기가 SAT를 따름 (__via__ 경유)",
+    "followsThermostat": "SAT가 온도조절기를 따름",
+    "cannotFollow": "온도조절기가 SAT를 따를 수 없습니다. 목표 온도에서 Homey의 온도조절기를 선택하세요."
   }
 }

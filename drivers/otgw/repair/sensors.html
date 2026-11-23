@@ -3,17 +3,24 @@
 		<p class="homey-subtitle" data-i18n="sensors.satText"></p>
 		<fieldset class="homey-form-checkbox-set" data-part="useSat"></fieldset>
 	</div>
-	<div data-page="1" data-title="sensors.roomTemp">
+	<div class="sensors-page-off" data-page="1" data-title="sensors.pageThermostat">
+		<p class="homey-subtitle" data-part="cannotFollow"></p>
+		<fieldset class="homey-form-checkbox-set" data-part="thermostatFollows"></fieldset>
+		<fieldset class="homey-form-checkbox-set" data-part="followsThermostat"></fieldset>
+	</div>
+	<div class="sensors-page-off" data-page="2" data-title="sensors.roomTemp">
 		<p class="homey-subtitle" data-i18n="sensors.roomTempText"></p>
 		<fieldset class="homey-form-checkbox-set" data-part="thermostat"></fieldset>
 		<fieldset class="homey-form-checkbox-set" data-part="temps"></fieldset>
 	</div>
-	<div data-page="2" data-title="sensors.windows">
+	<div class="sensors-page-off" data-page="3" data-title="sensors.windows">
+		<p class="homey-subtitle" data-i18n="sensors.windowsText"></p>
 		<fieldset class="homey-form-checkbox-set" data-part="windows"></fieldset>
 	</div>
-	<div data-page="3" data-title="sensors.pageOutside">
+	<div class="sensors-page-off" data-page="4" data-title="sensors.pageOutside">
 		<fieldset class="homey-form-fieldset">
 			<legend class="homey-form-legend" data-i18n="sensors.outdoor"></legend>
+			<p class="homey-subtitle" data-i18n="sensors.outdoorText"></p>
 			<div class="homey-form-group"><select class="homey-form-select" data-part="outdoor"></select></div>
 		</fieldset>
 		<fieldset class="homey-form-fieldset">
@@ -79,6 +86,8 @@
 		const pages = [...root.querySelectorAll('[data-page]')];
 		let page = 0;
 		let useSat = null;
+		// the first screen right away, the others are hidden in the markup
+		Homey.setTitle(Homey.__(pages[0].dataset.title));
 		const last = () => page === pages.length - 1 || !useSat.checked;
 		const showPage = () => {
 			pages.forEach((p, i) => p.classList.toggle('sensors-page-off', i !== page));
@@ -89,14 +98,23 @@
 		};
 
 		Homey.emit('sensors_get').then(({
-			satEnabled, config, temps, windows, meters, loads,
+			satEnabled, followVia, thermostatFollows, followsThermostat, config, temps, windows, meters, loads,
 		}) => {
 			useSat = checkbox(part('useSat'), 'useSat', 'on', Homey.__('sensors.useSat'), satEnabled === true);
 			useSat.addEventListener('change', showPage);
+			// the thermostat follows SAT via the Homey device or the OTGW; neither works: a note instead
+			if (followVia) {
+				checkbox(part('thermostatFollows'), 'thermostatFollows', 'on', Homey.__('sensors.thermostatFollows', { via: followVia }), thermostatFollows);
+				part('cannotFollow').style.display = 'none';
+			} else part('cannotFollow').textContent = Homey.__('sensors.cannotFollow');
+			checkbox(part('followsThermostat'), 'followsThermostat', 'on', Homey.__('sensors.followsThermostat'), followsThermostat);
 			checkbox(part('thermostat'), 'thermostat', 'on', Homey.__('sensors.thermostat'), config.thermostat !== false);
 			checkboxes(part('temps'), temps, config.temps || []);
 			checkboxes(part('windows'), windows, config.windows || []);
-			select(part('outdoor'), [none, { id: 'weather', name: Homey.__('sensors.weather') }, ...temps], idOf(config.outdoor));
+			const own = { id: '', name: Homey.__('sensors.outdoorOtgw') };
+			// Homey weather until something was chosen
+			const outdoor = config.outdoor === undefined ? 'weather' : idOf(config.outdoor);
+			select(part('outdoor'), [{ id: 'weather', name: Homey.__('sensors.weather') }, own, ...temps], outdoor);
 			select(part('pv'), [none, ...meters], idOf(config.pv));
 			select(part('pvLoad'), [none, ...loads], idOf(config.pvLoad));
 			showPage();
@@ -126,6 +144,8 @@
 				// with SAT off only that is saved; the chosen devices stay for when SAT is on again
 				await Homey.emit('sensors_set', useSat.checked ? {
 					satEnabled: true,
+					thermostatFollows: checked('thermostatFollows').length > 0,
+					followsThermostat: checked('followsThermostat').length > 0,
 					thermostat: checked('thermostat').length > 0,
 					temps: checked('temps'),
 					windows: checked('windows'),

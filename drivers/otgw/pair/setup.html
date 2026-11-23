@@ -81,7 +81,16 @@
 				const select = el('select', { className: 'homey-form-select', id: `set_${s.id}` });
 				(s.options || []).forEach((o) => select.appendChild(el('option', { value: o.id, textContent: o.label, selected: o.id === s.value })));
 				group.appendChild(select);
-				group.appendChild(satText(s.info, s.infoSat));
+				// what the chosen option does
+				const info = el('p', { className: 'homey-subtitle' });
+				const showInfo = () => {
+					const option = (s.options || []).find((o) => o.id === select.value);
+					info.textContent = (option && option.info) || '';
+					info.style.display = info.textContent ? '' : 'none';
+				};
+				select.addEventListener('change', showInfo);
+				showInfo();
+				group.appendChild(info);
 				box.appendChild(group);
 				return;
 			}

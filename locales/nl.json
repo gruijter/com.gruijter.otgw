@@ -62,7 +62,6 @@
     "step_boiler": "Ketel",
     "step_boiler_text": "Wat Homey met de ketel mag doen.",
     "room_target_via": "Thermostaat bedienen via",
-    "room_target_via_info_sat": "Regelt SAT de verwarming, dan volgt je thermostaat SAT.",
     "via_off": "Niet",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Laagste doeltemperatuur (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Je ketel neemt dit niet aan. Het geldt alleen voor SAT.",
     "boiler_target_temp_control_off": "Je ketel ondersteunt het instellen van de max. temperatuur niet.",
     "boiler_target_temp_min": "Laagste max. keteltemperatuur (°C)",
-    "boiler_target_temp_max": "Hoogste max. keteltemperatuur (°C)"
+    "boiler_target_temp_max": "Hoogste max. keteltemperatuur (°C)",
+    "via_off_info": "Homey bedient je thermostaat niet.",
+    "via_otgw_info": "Homey zet je thermostaat via de OTGW, tot het volgende schakelmoment van je thermostaat.",
+    "via_device_info": "Homey zet je thermostaat via dit apparaat.",
+    "step_sat_text": "SAT is een slimme thermostaat in de OTGW. Hij regelt je ketel in plaats van je eigen thermostaat, en vaak zuiniger.",
+    "sat_enable": "SAT gebruiken"
   },
   "settings_view": {
     "on": "Aan",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Kamertemperatuur",
-    "roomTempText": "SAT gebruikt het gemiddelde van de gekozen sensoren.",
+    "roomTempText": "Standaard gebruikt SAT alleen de thermostaat. Met extra sensoren gebruikt SAT het gemiddelde.",
     "thermostat": "Thermostaat aangesloten op OTGW",
     "windows": "Ramen en deuren",
     "outdoor": "Buitentemperatuur",
     "weather": "Homey-weer",
     "pv": "Zonne-overschot",
-    "pvText": "Energiemeter die teruglevering meet, en eventueel de warmtepomp die het verbruikt.",
+    "pvText": "Alleen voor een warmtepomp: is er genoeg zonnestroom over, dan verwarmt SAT iets extra. Kies ook de warmtepomp, dan telt zijn verbruik mee.",
     "none": "Geen",
     "noDevices": "Geen apparaten gevonden",
     "tooMany": "Kies maximaal __max__ sensoren.",
     "pvLoad": "Verbruik warmtepomp",
     "satText": "SAT is een slimme thermostaat in de OTGW. Hij regelt je ketel in plaats van je eigen thermostaat, en vaak zuiniger.",
     "useSat": "SAT gebruiken",
-    "pageOutside": "Buiten en zon"
+    "pageOutside": "Buiten en zon",
+    "windowsText": "Staat er één open, dan verwarmt SAT minder tot alles dicht is.",
+    "outdoorText": "Homey-weer is de standaard. Kies OTGW als je ketel een echte buitentemperatuursensor heeft.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Thermostaat",
+    "thermostatFollows": "Thermostaat volgt SAT (via __via__)",
+    "followsThermostat": "SAT volgt thermostaat",
+    "cannotFollow": "Je thermostaat kan SAT niet volgen. Kies bij Doeltemperatuur je thermostaat in Homey."
   }
 }

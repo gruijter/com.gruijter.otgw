@@ -62,7 +62,6 @@
     "step_boiler": "Kocioł",
     "step_boiler_text": "Co Homey może robić z kotłem.",
     "room_target_via": "Steruj termostatem przez",
-    "room_target_via_info_sat": "Gdy SAT steruje ogrzewaniem, termostat podąża za SAT.",
     "via_off": "Nie",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Najniższa temperatura docelowa (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Twój kocioł tego nie przyjmuje. Dotyczy tylko SAT.",
     "boiler_target_temp_control_off": "Twój kocioł nie obsługuje ustawiania maks. temperatury.",
     "boiler_target_temp_min": "Najniższa maks. temperatura kotła (°C)",
-    "boiler_target_temp_max": "Najwyższa maks. temperatura kotła (°C)"
+    "boiler_target_temp_max": "Najwyższa maks. temperatura kotła (°C)",
+    "via_off_info": "Homey nie steruje termostatem.",
+    "via_otgw_info": "Homey ustawia termostat przez OTGW, do następnej zmiany w harmonogramie termostatu.",
+    "via_device_info": "Homey ustawia termostat przez to urządzenie.",
+    "step_sat_text": "SAT to inteligentny termostat w OTGW. Steruje kotłem zamiast twojego termostatu, często oszczędniej.",
+    "sat_enable": "Używaj SAT"
   },
   "settings_view": {
     "on": "Włączone",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Temperatura pokoju",
-    "roomTempText": "SAT używa średniej z wybranych czujników.",
+    "roomTempText": "Domyślnie SAT używa tylko termostatu. Z dodatkowymi czujnikami SAT używa średniej.",
     "thermostat": "Termostat podłączony do OTGW",
     "windows": "Okna i drzwi",
     "outdoor": "Temperatura zewnętrzna",
     "weather": "Pogoda Homey",
     "pv": "Nadwyżka solarna",
-    "pvText": "Licznik mierzący energię oddawaną do sieci i opcjonalnie pompa ciepła, która ją zużywa.",
+    "pvText": "Tylko dla pompy ciepła: gdy zostaje dość energii słonecznej, SAT grzeje trochę więcej. Wybierz też pompę ciepła, aby liczyć jej zużycie.",
     "none": "Brak",
     "noDevices": "Nie znaleziono urządzeń",
     "tooMany": "Wybierz maksymalnie __max__ czujniki.",
     "pvLoad": "Zużycie pompy ciepła",
     "satText": "SAT to inteligentny termostat w OTGW. Steruje kotłem zamiast twojego termostatu, często oszczędniej.",
     "useSat": "Używaj SAT",
-    "pageOutside": "Na zewnątrz i słońce"
+    "pageOutside": "Na zewnątrz i słońce",
+    "windowsText": "Gdy jedno jest otwarte, SAT grzeje mniej, aż wszystkie się zamkną.",
+    "outdoorText": "Pogoda Homey jest domyślna. Wybierz OTGW, jeśli kocioł ma fizyczny czujnik temperatury zewnętrznej.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Termostat",
+    "thermostatFollows": "Termostat podąża za SAT (przez __via__)",
+    "followsThermostat": "SAT podąża za termostatem",
+    "cannotFollow": "Termostat nie może podążać za SAT. Wybierz termostat w Homey w Temperatura docelowa."
   }
 }

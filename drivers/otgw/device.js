@@ -102,6 +102,7 @@ const map = {
   '/sat/preset': (val) => ['sat_preset', val], // comfort / eco / away / sleep / activity / home / none
   '/sat/target': (val) => ['target_temperature', Number(val)], // 20.0, only with the sat_control setting
   '/sat/room_temp_source': (val) => ['sat_room_source', val], // thermostat / external / areas / ble / estimate / none / simulation
+  '/sat/window_open': (val) => ['alarm_open', val === 'true'], // true while SAT sees a window open (not retained)
   '/': (val) => ['alarm_offline', val !== 'online'], // online / offline
 
   // device settings
@@ -438,8 +439,8 @@ class MyDevice extends Device {
   // the target limits, within SAT's 5-30 °C when SAT is used (fw 2.0.0 satHandleTargetTemp)
   roomLimits() {
     const s = this.settings;
-    const min = s.room_target_temp_min ?? 1;
-    const max = s.room_target_temp_max ?? 30;
+    const min = s.room_target_temp_min ?? 5;
+    const max = s.room_target_temp_max ?? 25;
     if (!s.sat_control) return { min, max };
     const satMax = Math.min(Math.max(max, 5), 30);
     return { min: Math.min(Math.max(min, 5), satMax), max: satMax };
@@ -794,6 +795,10 @@ class MyDevice extends Device {
         if (short === '/sat/push_refused' && message.toString() === 'true') this.overrideRefused();
         if (short === '/sat/push_setpoint_enable') {
           this.satPushSetpoint = message.toString() === 'true';
+          return;
+        }
+        if (short === '/sat/follow_thermostat_enable') {
+          this.satFollowThermostat = message.toString() === 'true';
           return;
         }
         if (short === '/sat/room_source') {

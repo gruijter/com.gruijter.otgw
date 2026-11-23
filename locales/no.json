@@ -62,7 +62,6 @@
     "step_boiler": "Kjele",
     "step_boiler_text": "Hva Homey kan gjøre med kjelen.",
     "room_target_via": "Styr termostat via",
-    "room_target_via_info_sat": "Når SAT styrer varmen, følger termostaten SAT.",
     "via_off": "Ikke",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Laveste måltemperatur (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Kjelen godtar ikke dette. Det gjelder bare for SAT.",
     "boiler_target_temp_control_off": "Kjelen din støtter ikke innstilling av maks. temperatur.",
     "boiler_target_temp_min": "Laveste maks. kjeletemperatur (°C)",
-    "boiler_target_temp_max": "Høyeste maks. kjeletemperatur (°C)"
+    "boiler_target_temp_max": "Høyeste maks. kjeletemperatur (°C)",
+    "via_off_info": "Homey styrer ikke termostaten.",
+    "via_otgw_info": "Homey stiller termostaten via OTGW, til termostatens neste skift.",
+    "via_device_info": "Homey stiller termostaten via denne enheten.",
+    "step_sat_text": "SAT er en smart termostat i OTGW. Den styrer kjelen i stedet for termostaten din, ofte mer økonomisk.",
+    "sat_enable": "Bruk SAT"
   },
   "settings_view": {
     "on": "På",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Romtemperatur",
-    "roomTempText": "SAT bruker gjennomsnittet av de valgte sensorene.",
+    "roomTempText": "Som standard bruker SAT bare termostaten. Med ekstra sensorer bruker SAT gjennomsnittet.",
     "thermostat": "Termostat koblet til OTGW",
     "windows": "Vinduer og dører",
     "outdoor": "Utetemperatur",
     "weather": "Homey-vær",
     "pv": "Soloverskudd",
-    "pvText": "Strømmåler som måler strøm levert til nettet, og evt. varmepumpen som bruker den.",
+    "pvText": "Bare for en varmepumpe: er det nok solstrøm til overs, varmer SAT litt ekstra. Velg også varmepumpen, så teller forbruket med.",
     "none": "Ingen",
     "noDevices": "Ingen enheter funnet",
     "tooMany": "Velg maks __max__ sensorer.",
     "pvLoad": "Varmepumpens forbruk",
     "satText": "SAT er en smart termostat i OTGW. Den styrer kjelen i stedet for termostaten din, ofte mer økonomisk.",
     "useSat": "Bruk SAT",
-    "pageOutside": "Ute og sol"
+    "pageOutside": "Ute og sol",
+    "windowsText": "Er én åpen, varmer SAT mindre til alle er lukket.",
+    "outdoorText": "Homey-vær er standard. Velg OTGW hvis kjelen har en fysisk utetemperaturføler.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Termostat",
+    "thermostatFollows": "Termostat følger SAT (via __via__)",
+    "followsThermostat": "SAT følger termostat",
+    "cannotFollow": "Termostaten kan ikke følge SAT. Velg termostaten i Homey under Måltemperatur."
   }
 }

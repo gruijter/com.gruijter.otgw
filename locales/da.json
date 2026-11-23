@@ -62,7 +62,6 @@
     "step_boiler": "Kedel",
     "step_boiler_text": "Hvad Homey må gøre med kedlen.",
     "room_target_via": "Betjen termostat via",
-    "room_target_via_info_sat": "Når SAT styrer varmen, følger din termostat SAT.",
     "via_off": "Ikke",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Laveste måltemperatur (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Din kedel accepterer ikke dette. Det gælder kun for SAT.",
     "boiler_target_temp_control_off": "Din kedel understøtter ikke indstilling af maks. temperatur.",
     "boiler_target_temp_min": "Laveste maks. kedeltemperatur (°C)",
-    "boiler_target_temp_max": "Højeste maks. kedeltemperatur (°C)"
+    "boiler_target_temp_max": "Højeste maks. kedeltemperatur (°C)",
+    "via_off_info": "Homey betjener ikke din termostat.",
+    "via_otgw_info": "Homey indstiller termostaten via OTGW, indtil termostatens næste skift.",
+    "via_device_info": "Homey indstiller termostaten via denne enhed.",
+    "step_sat_text": "SAT er en smart termostat i OTGW. Den styrer din kedel i stedet for din egen termostat, ofte mere økonomisk.",
+    "sat_enable": "Brug SAT"
   },
   "settings_view": {
     "on": "Til",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Rumtemperatur",
-    "roomTempText": "SAT bruger gennemsnittet af de valgte sensorer.",
+    "roomTempText": "Som standard bruger SAT kun termostaten. Med ekstra sensorer bruger SAT gennemsnittet.",
     "thermostat": "Termostat tilsluttet OTGW",
     "windows": "Vinduer og døre",
     "outdoor": "Udetemperatur",
     "weather": "Homey-vejr",
     "pv": "Soloverskud",
-    "pvText": "Elmåler, der måler strøm leveret til nettet, og evt. varmepumpen, der bruger den.",
+    "pvText": "Kun for en varmepumpe: er der nok solstrøm tilovers, varmer SAT lidt ekstra. Vælg også varmepumpen, så tæller dens forbrug med.",
     "none": "Ingen",
     "noDevices": "Ingen enheder fundet",
     "tooMany": "Vælg højst __max__ sensorer.",
     "pvLoad": "Varmepumpens forbrug",
     "satText": "SAT er en smart termostat i OTGW. Den styrer din kedel i stedet for din egen termostat, ofte mere økonomisk.",
     "useSat": "Brug SAT",
-    "pageOutside": "Ude og sol"
+    "pageOutside": "Ude og sol",
+    "windowsText": "Er en åben, varmer SAT mindre, til alle er lukket.",
+    "outdoorText": "Homey-vejr er standard. Vælg OTGW, hvis din kedel har en fysisk udetemperaturføler.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Termostat",
+    "thermostatFollows": "Termostat følger SAT (via __via__)",
+    "followsThermostat": "SAT følger termostat",
+    "cannotFollow": "Din termostat kan ikke følge SAT. Vælg din termostat i Homey under Måltemperatur."
   }
 }

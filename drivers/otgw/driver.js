@@ -60,7 +60,7 @@ const capabilities = [
   // dhw_block_onoff and the SAT capabilities are added on demand from device settings
 ];
 
-const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_mode', 'sat_room_source', 'alarm_problem.sat'];
+const SAT_CAPABILITIES = ['heating_control', 'sat_preset', 'sat_mode', 'sat_room_source', 'alarm_open', 'alarm_problem.sat'];
 
 // the capabilities of a device with these settings, in tile order
 const capabilitiesFor = (settings) => [
@@ -108,10 +108,13 @@ class MyDriver extends Driver {
       return discovered;
     });
 
-    session.setHandler('list_devices', async () => discovered.map(({ uid, online }) => ({
-      name: online ? `OTGW ${uid}` : `OTGW ${uid} (${this.homey.__('pair.offline')})`,
-      data: { id: uid },
-    })));
+    // online first, so the active gateway is the one selected; short names, the tile cuts long ones
+    session.setHandler('list_devices', async () => [...discovered]
+      .sort((a, b) => b.online - a.online)
+      .map(({ uid, online }) => ({
+        name: this.gatewayName(uid, online),
+        data: { id: uid },
+      })));
 
     session.setHandler('list_devices_selection', (devices) => {
       const uid = devices && devices[0] && devices[0].data.id;
@@ -122,15 +125,20 @@ class MyDriver extends Driver {
       if (!gateway) throw Error(this.homey.__('errors.noGateway'));
       const thermostats = await this.thermostats();
       const support = gatewaySupport(gateway);
-      const settings = { ...PairSetup.defaults(), sat_control: support.hasSat() };
-      return { ...PairSetup.getSetup(this.homey, { support, settings, thermostats }), back: 'list_devices' };
+      const settings = { ...PairSetup.defaults(), sat_control: support.hasSat(), sat_enable: gateway.satOn === true };
+      return {
+        ...PairSetup.getSetup(this.homey, {
+          support, settings, thermostats, pairing: true,
+        }),
+        back: 'list_devices',
+      };
     });
 
     session.setHandler('setup_set', async ({ settings: values } = {}) => {
       if (!gateway || !mqttSettings) throw Error(this.homey.__('errors.noGateway'));
       const support = gatewaySupport(gateway);
-      const chosen = PairSetup.parseSetup(this.homey, {
-        support, settings: PairSetup.defaults(), values, thermostats: await this.thermostats(),
+      const { sat_enable: satEnable, ...chosen } = PairSetup.parseSetup(this.homey, {
+        support, settings: PairSetup.defaults(), values, thermostats: await this.thermostats(), pairing: true,
       });
       const settings = {
         ...mqttSettings,
@@ -144,9 +152,11 @@ class MyDriver extends Driver {
         device: {
           name: this.manifest.name[this.homey.i18n.getLanguage()] || this.manifest.name.en, // the driver name: Boiler, Ketel, ...
           data: { id: gateway.uid },
+          class: settings.class_thermostat ? 'thermostat' : 'other',
           capabilities: capabilitiesFor(settings),
           settings: { ...settings, ...SettingsView.texts(this.homey, settings, support) },
-          store: { support: support.toJSON() },
+          // SAT on or off as chosen, applied by the device once connected
+          store: { support: support.toJSON(), ...(satEnable !== undefined && satEnable !== (gateway.satOn === true) && { satEnable }) },
         },
       };
     });
@@ -201,8 +211,22 @@ class MyDriver extends Driver {
     // the device's MainRoom is missing when its init failed
     const mainRoom = () => device.mainRoom || new MainRoom(device);
     const satOn = () => device.getCapabilityValue('heating_control') === 'sat';
+    // how the thermostat follows SAT: the thermostat in Homey, else SAT's own push via the OTGW when the thermostat takes it
+    const followVia = () => {
+      const s = device.getSettings();
+      if (s.room_target_device) return s.room_target_device_name || s.room_target_device;
+      return device.support.takesOverride() ? 'OTGW' : null;
+    };
+    const syncValue = (setting, state) => {
+      const value = device.getSettings()[setting];
+      if (value !== undefined) return value;
+      return state !== false;
+    };
     session.setHandler('sensors_get', async () => ({
       satEnabled: satOn(),
+      followVia: followVia(),
+      thermostatFollows: syncValue('sat_thermostat_follows', device.getSettings().room_target_device ? true : device.satPushSetpoint),
+      followsThermostat: syncValue('sat_follows_thermostat', device.satFollowThermostat),
       ...(await MainRoom.options(this.homey, mainRoom().config)),
     }));
 
@@ -213,6 +237,10 @@ class MyDriver extends Driver {
         const links = await MainRoom.parse(this.homey, values);
         this.log('new sensors:', JSON.stringify(links));
         await device.setStoreValue('links', links);
+        const sync = { sat_follows_thermostat: values.followsThermostat !== false };
+        if (followVia()) sync.sat_thermostat_follows = values.thermostatFollows !== false;
+        await device.setSettings(sync);
+        device.settings = device.getSettings();
         if (device.mainRoom) device.mainRoom.start();
       }
       if (on !== satOn()) {
@@ -242,7 +270,10 @@ class MyDriver extends Driver {
       return discovered;
     });
 
-    session.setHandler('list_gateways', () => ({ gateways: discovered, current: device.getSettings().uid }));
+    session.setHandler('list_gateways', () => ({
+      gateways: [...discovered].sort((a, b) => b.online - a.online).map((gw) => ({ ...gw, name: this.gatewayName(gw.uid, gw.online) })),
+      current: device.getSettings().uid,
+    }));
 
     // another gateway can have other support: its retained facts replace the learned ones
     session.setHandler('select_gateway', async (uid) => {
@@ -257,6 +288,13 @@ class MyDriver extends Driver {
     });
 
     session.setHandler('disconnect', () => this.log('Repairing of device ended', device.getName()));
+  }
+
+  // otgw-A0F262F586F8 -> A0F262F586F8, with offline in front
+  gatewayName(uid, online) {
+    const id = String(uid).replace(/^otgw-/i, '');
+    const offline = this.homey.__('pair.offline');
+    return online ? id : `${offline.charAt(0).toUpperCase()}${offline.slice(1)} · ${id}`;
   }
 
   // thermostats of other apps in Homey, [] while the Homey API is not ready. With a device, the one whose setpoint
@@ -391,6 +429,7 @@ class MyDriver extends Driver {
       if (sub) {
         const uid = topic.slice(0, -sub.length).split('/').pop();
         fact(uid, factTopics[sub], sub === '/sat/enabled' ? true : message.toString());
+        if (sub === '/sat/enabled') fact(uid, 'satOn', message.toString() === 'true');
         return;
       }
       const uid = topic.split('/').pop();

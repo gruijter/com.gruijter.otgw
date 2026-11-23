@@ -62,7 +62,6 @@
     "step_boiler": "Caldaia",
     "step_boiler_text": "Cosa può fare Homey con la caldaia.",
     "room_target_via": "Controllare il termostato tramite",
-    "room_target_via_info_sat": "Quando SAT regola il riscaldamento, il termostato segue SAT.",
     "via_off": "No",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Temperatura obiettivo minima (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "La caldaia non lo accetta. Vale solo per SAT.",
     "boiler_target_temp_control_off": "La tua caldaia non permette di impostare la temperatura massima.",
     "boiler_target_temp_min": "Minima temperatura max. della caldaia (°C)",
-    "boiler_target_temp_max": "Massima temperatura max. della caldaia (°C)"
+    "boiler_target_temp_max": "Massima temperatura max. della caldaia (°C)",
+    "via_off_info": "Homey non controlla il termostato.",
+    "via_otgw_info": "Homey imposta il termostato via OTGW, fino al prossimo cambio programmato del termostato.",
+    "via_device_info": "Homey imposta il termostato tramite questo dispositivo.",
+    "step_sat_text": "SAT è un termostato intelligente nell'OTGW. Regola la caldaia al posto del tuo termostato, spesso in modo più efficiente.",
+    "sat_enable": "Usa SAT"
   },
   "settings_view": {
     "on": "Attivo",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Temperatura ambiente",
-    "roomTempText": "SAT usa la media dei sensori scelti.",
+    "roomTempText": "Di default SAT usa solo il termostato. Con sensori extra, SAT usa la media.",
     "thermostat": "Termostato collegato all'OTGW",
     "windows": "Finestre e porte",
     "outdoor": "Temperatura esterna",
     "weather": "Meteo Homey",
     "pv": "Surplus solare",
-    "pvText": "Contatore che misura l'energia immessa in rete e, se vuoi, la pompa di calore che la usa.",
+    "pvText": "Solo per una pompa di calore: se avanza abbastanza energia solare, SAT riscalda un po' di più. Scegli anche la pompa di calore, così conta il suo consumo.",
     "none": "Nessuno",
     "noDevices": "Nessun dispositivo trovato",
     "tooMany": "Scegli al massimo __max__ sensori.",
     "pvLoad": "Consumo della pompa di calore",
     "satText": "SAT è un termostato intelligente nell'OTGW. Regola la caldaia al posto del tuo termostato, spesso in modo più efficiente.",
     "useSat": "Usa SAT",
-    "pageOutside": "Esterno e sole"
+    "pageOutside": "Esterno e sole",
+    "windowsText": "Se una è aperta, SAT riscalda meno finché non sono tutte chiuse.",
+    "outdoorText": "Il meteo Homey è predefinito. Scegli OTGW se la caldaia ha una sonda esterna fisica.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Termostato",
+    "thermostatFollows": "Il termostato segue SAT (via __via__)",
+    "followsThermostat": "SAT segue il termostato",
+    "cannotFollow": "Il termostato non può seguire SAT. Scegli il termostato in Homey in Temperatura obiettivo."
   }
 }

@@ -62,7 +62,6 @@
     "step_boiler": "Chaudière",
     "step_boiler_text": "Ce que Homey peut faire avec la chaudière.",
     "room_target_via": "Commander le thermostat via",
-    "room_target_via_info_sat": "Quand SAT régule le chauffage, votre thermostat suit SAT.",
     "via_off": "Non",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Température cible minimale (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Votre chaudière ne l'accepte pas. Cela ne s'applique qu'à SAT.",
     "boiler_target_temp_control_off": "Ta chaudière ne permet pas de régler la température maximale.",
     "boiler_target_temp_min": "Température max. de chaudière la plus basse (°C)",
-    "boiler_target_temp_max": "Température max. de chaudière la plus haute (°C)"
+    "boiler_target_temp_max": "Température max. de chaudière la plus haute (°C)",
+    "via_off_info": "Homey ne commande pas votre thermostat.",
+    "via_otgw_info": "Homey règle votre thermostat via l'OTGW, jusqu'au prochain changement programmé du thermostat.",
+    "via_device_info": "Homey règle votre thermostat via cet appareil.",
+    "step_sat_text": "SAT est un thermostat intelligent dans l'OTGW. Il pilote votre chaudière à la place de votre thermostat, souvent plus économiquement.",
+    "sat_enable": "Utiliser SAT"
   },
   "settings_view": {
     "on": "Activé",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Température de la pièce",
-    "roomTempText": "SAT utilise la moyenne des capteurs choisis.",
+    "roomTempText": "Par défaut, SAT n'utilise que le thermostat. Avec des capteurs en plus, SAT utilise la moyenne.",
     "thermostat": "Thermostat connecté à l'OTGW",
     "windows": "Fenêtres et portes",
     "outdoor": "Température extérieure",
     "weather": "Météo Homey",
     "pv": "Surplus solaire",
-    "pvText": "Compteur qui mesure l'énergie réinjectée, et éventuellement la pompe à chaleur qui l'utilise.",
+    "pvText": "Uniquement pour une pompe à chaleur : s'il reste assez d'énergie solaire, SAT chauffe un peu plus. Choisissez aussi la pompe à chaleur pour compter sa consommation.",
     "none": "Aucun",
     "noDevices": "Aucun appareil trouvé",
     "tooMany": "Choisissez au plus __max__ capteurs.",
     "pvLoad": "Consommation de la pompe à chaleur",
     "satText": "SAT est un thermostat intelligent dans l'OTGW. Il pilote votre chaudière à la place de votre thermostat, souvent plus économiquement.",
     "useSat": "Utiliser SAT",
-    "pageOutside": "Extérieur et soleil"
+    "pageOutside": "Extérieur et soleil",
+    "windowsText": "Si l'une est ouverte, SAT chauffe moins jusqu'à ce que tout soit fermé.",
+    "outdoorText": "La météo Homey est la valeur par défaut. Choisissez OTGW si votre chaudière a une vraie sonde extérieure.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Thermostat",
+    "thermostatFollows": "Le thermostat suit SAT (via __via__)",
+    "followsThermostat": "SAT suit le thermostat",
+    "cannotFollow": "Votre thermostat ne peut pas suivre SAT. Choisissez votre thermostat dans Homey sous Température cible."
   }
 }

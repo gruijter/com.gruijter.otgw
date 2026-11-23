@@ -62,7 +62,6 @@
     "step_boiler": "Boiler",
     "step_boiler_text": "What Homey may do with the boiler.",
     "room_target_via": "Control thermostat via",
-    "room_target_via_info_sat": "When SAT controls the heating, your thermostat follows SAT.",
     "via_off": "None",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Lowest target temperature (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Your boiler does not accept this. It only applies to SAT.",
     "boiler_target_temp_control_off": "Your boiler does not support setting the max temperature.",
     "boiler_target_temp_min": "Lowest max boiler temperature (°C)",
-    "boiler_target_temp_max": "Highest max boiler temperature (°C)"
+    "boiler_target_temp_max": "Highest max boiler temperature (°C)",
+    "via_off_info": "Homey does not control your thermostat.",
+    "via_otgw_info": "Homey sets your thermostat via the OTGW, until its next scheduled change.",
+    "via_device_info": "Homey sets your thermostat via this device.",
+    "step_sat_text": "SAT is a smart thermostat in the OTGW. It controls your boiler instead of your own thermostat, often more efficiently.",
+    "sat_enable": "Use SAT"
   },
   "settings_view": {
     "on": "On",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Room temperature",
-    "roomTempText": "SAT uses the average of the chosen sensors.",
+    "roomTempText": "By default SAT only uses the thermostat. With extra sensors, SAT uses the average.",
     "thermostat": "Thermostat connected to the OTGW",
     "windows": "Windows and doors",
     "outdoor": "Outdoor temperature",
     "weather": "Homey weather",
     "pv": "Solar surplus",
-    "pvText": "Energy meter that measures power returned to the grid, and optionally the heat pump that uses it.",
+    "pvText": "Only for a heat pump: with enough solar power left over, SAT heats a little extra. Also choose the heat pump, so its use counts too.",
     "none": "None",
     "noDevices": "No devices found",
     "tooMany": "Choose up to __max__ sensors.",
     "pvLoad": "Heat pump power use",
     "satText": "SAT is a smart thermostat in the OTGW. It controls your boiler instead of your own thermostat, often more efficiently.",
     "useSat": "Use SAT",
-    "pageOutside": "Outside and sun"
+    "pageOutside": "Outside and sun",
+    "windowsText": "If one is open, SAT heats less until all are closed.",
+    "outdoorText": "Homey weather is the default. Choose OTGW if your boiler has a physical outdoor temperature sensor.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Thermostat",
+    "thermostatFollows": "Thermostat follows SAT (via __via__)",
+    "followsThermostat": "SAT follows thermostat",
+    "cannotFollow": "Your thermostat cannot follow SAT. Choose your thermostat in Homey under Target temperature."
   }
 }

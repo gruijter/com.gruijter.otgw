@@ -62,7 +62,6 @@
     "step_boiler": "Panna",
     "step_boiler_text": "Vad Homey får göra med pannan.",
     "room_target_via": "Styr termostat via",
-    "room_target_via_info_sat": "När SAT styr värmen följer din termostat SAT.",
     "via_off": "Inte",
     "via_otgw": "OTGW",
     "room_target_temp_min": "Lägsta måltemperatur (°C)",
@@ -84,7 +83,12 @@
     "boiler_target_temp_control_sat_info": "Din panna tar inte emot detta. Det gäller bara för SAT.",
     "boiler_target_temp_control_off": "Din panna stöder inte inställning av max. temperatur.",
     "boiler_target_temp_min": "Lägsta max. panntemperatur (°C)",
-    "boiler_target_temp_max": "Högsta max. panntemperatur (°C)"
+    "boiler_target_temp_max": "Högsta max. panntemperatur (°C)",
+    "via_off_info": "Homey styr inte din termostat.",
+    "via_otgw_info": "Homey ställer in termostaten via OTGW, till termostatens nästa schemalagda ändring.",
+    "via_device_info": "Homey ställer in termostaten via den här enheten.",
+    "step_sat_text": "SAT är en smart termostat i OTGW. Den styr din panna i stället för din egen termostat, ofta snålare.",
+    "sat_enable": "Använd SAT"
   },
   "settings_view": {
     "on": "På",
@@ -145,19 +149,26 @@
   },
   "sensors": {
     "roomTemp": "Rumstemperatur",
-    "roomTempText": "SAT använder medelvärdet av de valda sensorerna.",
+    "roomTempText": "Som standard använder SAT bara termostaten. Med extra sensorer använder SAT medelvärdet.",
     "thermostat": "Termostat ansluten till OTGW",
     "windows": "Fönster och dörrar",
     "outdoor": "Utomhustemperatur",
     "weather": "Homey-väder",
     "pv": "Solöverskott",
-    "pvText": "Elmätare som mäter el som matas ut, och ev. värmepumpen som använder den.",
+    "pvText": "Bara för en värmepump: finns det tillräckligt med solel över värmer SAT lite extra. Välj även värmepumpen så räknas dess förbrukning med.",
     "none": "Ingen",
     "noDevices": "Inga enheter hittades",
     "tooMany": "Välj högst __max__ sensorer.",
     "pvLoad": "Värmepumpens förbrukning",
     "satText": "SAT är en smart termostat i OTGW. Den styr din panna i stället för din egen termostat, ofta snålare.",
     "useSat": "Använd SAT",
-    "pageOutside": "Ute och sol"
+    "pageOutside": "Ute och sol",
+    "windowsText": "Är något öppet värmer SAT mindre tills allt är stängt.",
+    "outdoorText": "Homey-väder är standard. Välj OTGW om pannan har en fysisk utetemperaturgivare.",
+    "outdoorOtgw": "OTGW",
+    "pageThermostat": "Termostat",
+    "thermostatFollows": "Termostat följer SAT (via __via__)",
+    "followsThermostat": "SAT följer termostat",
+    "cannotFollow": "Din termostat kan inte följa SAT. Välj din termostat i Homey under Måltemperatur."
   }
 }
