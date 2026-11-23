@@ -123,7 +123,7 @@
     "modulation": "Modulación",
     "roomTarget": "Objetivo habitación",
     "water": "Agua",
-    "returnAvg": "Retorno medio calef."
+    "returnAvg": "Retorno medio"
   },
   "satProblem": {
     "safety_tripped": "Parada de seguridad: SAT no pudo llegar a la caldera y se apagó.",

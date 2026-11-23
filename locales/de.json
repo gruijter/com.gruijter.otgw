@@ -123,7 +123,7 @@
     "modulation": "Modulation",
     "roomTarget": "Raum Soll",
     "water": "Wasser",
-    "returnAvg": "Ø Rücklauf Heizung"
+    "returnAvg": "Ø Rücklauf"
   },
   "satProblem": {
     "safety_tripped": "Sicherheitsabschaltung: SAT konnte den Kessel nicht erreichen und hat sich abgeschaltet.",

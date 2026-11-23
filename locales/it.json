@@ -123,7 +123,7 @@
     "modulation": "Modulazione",
     "roomTarget": "Obiettivo stanza",
     "water": "Acqua",
-    "returnAvg": "Ritorno medio risc."
+    "returnAvg": "Ritorno medio"
   },
   "satProblem": {
     "safety_tripped": "Arresto di sicurezza: SAT non ha raggiunto la caldaia e si è spento.",

@@ -2464,19 +2464,19 @@
         },
         "measure_temperature.return_avg": {
           "title": {
-            "en": "Avg return temp heating",
-            "nl": "Gem. retour temp CV",
-            "da": "Gns. returtemp varme",
-            "de": "Ø Rücklauftemp Heizung",
-            "es": "Temp retorno media calef.",
-            "fr": "Temp retour moy. chauffage",
-            "it": "Temp ritorno media risc.",
-            "no": "Snitt returtemp varme",
-            "sv": "Medel returtemp värme",
-            "pl": "Śr. temp. powrotu CO",
-            "ru": "Ср. темп обратки отопл.",
-            "ko": "난방 평균 환수 온도",
-            "ar": "متوسط حرارة العودة للتدفئة"
+            "en": "Avg return temp",
+            "nl": "Gem. retour temp",
+            "da": "Gns. returtemp",
+            "de": "Ø Rücklauftemp",
+            "es": "Temp retorno media",
+            "fr": "Temp retour moy.",
+            "it": "Temp ritorno media",
+            "no": "Snitt returtemp",
+            "sv": "Medel returtemp",
+            "pl": "Śr. temp. powrotu",
+            "ru": "Ср. темп обратки",
+            "ko": "평균 환수 온도",
+            "ar": "متوسط حرارة العودة"
           },
           "insights": true
         }

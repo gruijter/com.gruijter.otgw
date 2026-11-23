@@ -111,6 +111,7 @@
       <div class="card"><svg viewBox="0 0 24 24"><path d="M4.5 16.5a7.5 7.5 0 1 1 15 0" fill="none" stroke="var(--delta)" stroke-width="2.4" stroke-linecap="round"/><path d="M12 16.5l3.2-4.6" stroke="var(--text)" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.8" fill="var(--text)"/></svg><div><div class="k" id="kPres"></div><div class="v" id="vPres"></div></div></div>
       <div class="card"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.6" fill="var(--sat)"/><circle cx="15" cy="17" r="2.6" fill="var(--sat)"/></svg><div><div class="k" id="kCtl"></div><div class="v" id="vCtl"></div></div></div>
     </div>
+    <div class="cards" id="rooms"></div>
     <div class="chart">
       <div class="ch"><div class="tabs" id="tabs"><button></button><button></button><button></button></div></div>
       <div class="legend" id="legend"></div>
@@ -402,6 +403,17 @@
         var ctl = t('thermostat');
         if (sat) ctl = v.sat_mode === 'off' ? 'SAT · ' + t('satWait') : 'SAT' + (v.sat_mode && v.sat_mode !== 'off' ? ' · ' + t('mode_' + v.sat_mode) : '');
         $('vCtl').textContent = ctl;
+
+        // the Extra rooms (SAT zones), when there are any
+        var rooms = data.rooms || [];
+        $('rooms').style.display = rooms.length ? '' : 'none';
+        $('rooms').innerHTML = rooms.map(function (r) {
+          var val = r.available ? deg(r.temp) + (num(r.target) ? ' · ' + t('set') + ' ' + deg(r.target) : '') : '–';
+          return '<div class="card"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="none" stroke="var(--room)" stroke-width="2" stroke-linejoin="round"/></svg>'
+            + '<div><div class="k"></div><div class="v">' + val + '</div></div></div>';
+        }).join('');
+        // the names as text, never as HTML
+        [].forEach.call($('rooms').querySelectorAll('.k'), function (k, i) { k.textContent = rooms[i].name; });
 
         lastHistory = data.history || [];
         drawCharts();

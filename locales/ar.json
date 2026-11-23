@@ -123,7 +123,7 @@
     "modulation": "التعديل",
     "roomTarget": "هدف الغرفة",
     "water": "الماء",
-    "returnAvg": "متوسط العودة للتدفئة"
+    "returnAvg": "متوسط العودة"
   },
   "satProblem": {
     "safety_tripped": "إيقاف أمان: تعذر على SAT الوصول إلى الغلاية فأوقف نفسه.",

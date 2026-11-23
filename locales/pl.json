@@ -123,7 +123,7 @@
     "modulation": "Modulacja",
     "roomTarget": "Cel pokoju",
     "water": "Woda",
-    "returnAvg": "Śr. powrót CO"
+    "returnAvg": "Śr. powrót"
   },
   "satProblem": {
     "safety_tripped": "Wyłączenie awaryjne: SAT nie mógł połączyć się z kotłem i wyłączył się.",

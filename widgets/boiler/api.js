@@ -44,8 +44,24 @@ module.exports = {
     CAPABILITIES.forEach((cap) => {
       values[cap] = device.hasCapability(cap) ? device.getCapabilityValue(cap) : null;
     });
+    // the Extra rooms (SAT zones) of this boiler
+    let rooms = [];
+    try {
+      rooms = homey.drivers.getDriver('room').getDevices()
+        .filter((room) => room.getStoreValue('gateway') === device.getData().id)
+        .sort((a, b) => a.getStoreValue('zone') - b.getStoreValue('zone'))
+        .map((room) => ({
+          name: room.getName(),
+          temp: room.getCapabilityValue('measure_temperature'),
+          target: room.getCapabilityValue('target_temperature'),
+          available: room.getAvailable(),
+        }));
+    } catch {
+      rooms = [];
+    }
     return {
       name: device.getName(),
+      rooms,
       available: device.getAvailable(),
       values,
       history: device.history || [],

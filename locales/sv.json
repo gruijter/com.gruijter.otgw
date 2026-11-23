@@ -123,7 +123,7 @@
     "modulation": "Modulering",
     "roomTarget": "Rum mål",
     "water": "Vatten",
-    "returnAvg": "Medel retur värme"
+    "returnAvg": "Medel retur"
   },
   "satProblem": {
     "safety_tripped": "Säkerhetsstopp: SAT nådde inte pannan och stängde av sig.",

@@ -123,7 +123,7 @@
     "modulation": "Modulatie",
     "roomTarget": "Kamer doel",
     "water": "Water",
-    "returnAvg": "Gem. retour CV"
+    "returnAvg": "Gem. retour"
   },
   "satProblem": {
     "safety_tripped": "Veiligheidsstop: SAT kon de ketel niet bereiken en heeft zichzelf uitgezet.",

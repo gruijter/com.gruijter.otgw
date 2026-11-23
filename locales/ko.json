@@ -123,7 +123,7 @@
     "modulation": "변조",
     "roomTarget": "실내 목표",
     "water": "물",
-    "returnAvg": "난방 평균 환수"
+    "returnAvg": "평균 환수"
   },
   "satProblem": {
     "safety_tripped": "안전 정지: SAT가 보일러에 연결하지 못해 스스로 꺼졌습니다.",
