@@ -21,6 +21,7 @@ along with com.gruijter.otgw.  If not, see <http://www.gnu.org/licenses/>.
 
 const { Device } = require('homey');
 const MainRoom = require('../../lib/MainRoom');
+const ThermostatLink = require('../../lib/ThermostatLink');
 const DeviceMigrator = require('../../lib/DeviceMigrator');
 const SettingsView = require('../../lib/SettingsView');
 const Support = require('../../lib/Support');
@@ -44,6 +45,7 @@ const RETURN_STEP_MS = 30 * 1000;
 const SAT_ECHOES = ['/sat/thermal_comfort', '/sat/external_temp_enable', '/sat/multi_area_enable', '/sat/ble_temp_valid', '/sat/dhw_enabled'];
 const SAT_SENSOR_MAX_AGE = 3600; // s, highest age SAT may use a room temperature sent by Homey
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
+const OVERRIDE_CHECK_MS = 5 * 60 * 1000; // as SAT's push_refused test (fw 2.0.0 satPushRefusedDecide)
 
 // deprecated 1.x trigger cards, kept for existing flows
 const LEGACY_TRIGGERS = {
@@ -119,11 +121,14 @@ class MyDevice extends Device {
       this.gwValueTopic = this.settings.topic; // OTGW/value/otgw-A31F222A38AD
       this.gwSetTopic = this.settings.topic.replace(/\/value\/([^/]+)$/, '/set/$1'); // OTGW/set/otgw-A31F222A38AD
 
+      await this.syncSat();
       await this.migrate();
       await SettingsView.update(this).catch((error) => this.error(error));
       await this.connectOTGW();
       if (!this.mainRoom) this.mainRoom = new MainRoom(this);
       this.mainRoom.start();
+      if (!this.thermostatLink) this.thermostatLink = new ThermostatLink(this);
+      this.thermostatLink.start();
       this.registerListeners();
       this.startHistory();
       await this.markAvailable();
@@ -162,6 +167,15 @@ class MyDevice extends Device {
     }
   }
 
+  // a gateway with SAT (fw 2) always shows SAT; the heating_control tile switches it (sat/enabled)
+  async syncSat() {
+    if (!this.support.hasSat() || this.settings.sat_control) return;
+    this.log('gateway has SAT: showing SAT');
+    await this.setSettings({ sat_control: true });
+    this.settings = this.getSettings();
+    await SettingsView.update(this).catch((error) => this.error(error));
+  }
+
   // values of the 1.x capabilities, renamed in 2.0.0
   legacyValues() {
     return Object.entries(LEGACY_CAPABILITIES)
@@ -182,11 +196,11 @@ class MyDevice extends Device {
   targetOptions() {
     const s = this.settings;
     let room = { setable: false };
-    if (s.room_target_temp_control) room = { setable: true, min: s.room_target_temp_min, max: s.room_target_temp_max };
-    else if (s.sat_control) room = { setable: true, min: 5, max: 30 }; // SAT's range (fw 2.0.0 satHandleTargetTemp)
+    const thermostat = s.room_target_device || (s.room_target_temp_control && this.support.takesOverride());
+    if (thermostat || s.sat_control) room = { setable: true, ...this.roomLimits() };
     const limits = (enabled, min, max) => (enabled ? { setable: true, min, max } : { setable: false });
     return {
-      target_temperature: { step: s.room_target_temp_step || 0.1, ...room },
+      target_temperature: { step: s.room_target_temp_step || 0.5, ...room },
       'target_temperature.dhw': limits(s.dhw_target_temp_control, s.dhw_target_temp_min, s.dhw_target_temp_max),
       'target_temperature.boiler_max': limits(s.boiler_target_temp_control, s.boiler_target_temp_min, s.boiler_target_temp_max),
     };
@@ -331,6 +345,8 @@ class MyDevice extends Device {
     this.homey.clearTimeout(this.restartTimer);
     this.homey.clearTimeout(this.commandOkTimer);
     if (this.mainRoom) this.mainRoom.stop();
+    if (this.thermostatLink) this.thermostatLink.stop();
+    this.homey.clearTimeout(this.overrideTimer);
     await this.endClient();
   }
 
@@ -419,20 +435,62 @@ class MyDevice extends Device {
     return !!this.settings.sat_control && this.getCapabilityValue('heating_control') !== 'thermostat';
   }
 
+  // the target limits, within SAT's 5-30 °C when SAT is used (fw 2.0.0 satHandleTargetTemp)
+  roomLimits() {
+    const s = this.settings;
+    const min = s.room_target_temp_min ?? 1;
+    const max = s.room_target_temp_max ?? 30;
+    if (!s.sat_control) return { min, max };
+    const satMax = Math.min(Math.max(max, 5), 30);
+    return { min: Math.min(Math.max(min, 5), satMax), max: satMax };
+  }
+
   async setTargetTempRoom(temp, source) {
     if (this.satInControl()) {
-      // SAT accepts 5-30 °C and ignores the thermostat setpoint (fw 2.0.0 satHandleTargetTemp)
-      if (temp > 30 || temp < 5) throw Error(this.homey.__('errors.outOfRange'));
+      // SAT ignores the thermostat setpoint
+      const { min, max } = this.roomLimits();
+      if (temp > max || temp < min) throw Error(this.homey.__('errors.outOfRange'));
       await this.publishSet('sat/target', String(temp));
       this.log(`SAT Target Temperature set by ${source} to ${temp}`);
       return true;
     }
-    if (!this.settings.room_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
     if (temp > this.settings.room_target_temp_max
       || temp < this.settings.room_target_temp_min) throw Error(this.homey.__('errors.outOfRange'));
+    if (this.settings.room_target_device) {
+      await this.thermostatLink.set(temp);
+      this.log(`Room Target Temperature set by ${source} to ${temp} via ${this.settings.room_target_device_name}`);
+      return true;
+    }
+    if (!this.settings.room_target_temp_control) throw Error(this.homey.__('errors.controlDisabled'));
+    if (!this.support.takesOverride()) throw Error(this.homey.__('errors.thermostatRefuses'));
     await this.publishCommand(`TT=${temp}`);
+    this.checkOverride(temp);
     this.log(`Room Target Temperature set by ${source} to ${temp}`);
     return true;
+  }
+
+  // a thermostat that reads MsgID 9 can still ignore it: its own setpoint (MsgID 16) must follow within 5 minutes
+  checkOverride(temp) {
+    this.homey.clearTimeout(this.overrideTimer);
+    this.overrideTimer = this.homey.setTimeout(() => {
+      const own = this.thermostatSetpoint;
+      if (typeof own !== 'number' || Math.abs(own - temp) <= 0.25) return;
+      this.log(`thermostat kept ${own} after TT=${temp}: it does not take a setpoint from the OTGW`);
+      this.overrideRefused();
+    }, OVERRIDE_CHECK_MS);
+  }
+
+  overrideRefused() {
+    if (!this.support.setOverrideRefused(true)) return;
+    this.supportChanged(true);
+    DeviceMigrator.syncCapabilityOptions(this, this.targetOptions()).catch((error) => this.error(error));
+  }
+
+  // a problem with the thermostat in Homey (lib/ThermostatLink.js), shown as device warning
+  setLinkWarning(warning) {
+    if (warning === (this.linkWarning || null)) return;
+    this.linkWarning = warning;
+    this.updateWarning();
   }
 
   // SAT only uses indoor_temp while its external temp source is on (fw 2.0.0 satGetRoomTemp)
@@ -664,7 +722,7 @@ class MyDevice extends Device {
 
   // one device warning for SAT problems and a command that was not carried out
   updateWarning() {
-    const warning = [this.satWarning, this.commandWarning].filter(Boolean).join(' ') || null;
+    const warning = [this.satWarning, this.commandWarning, this.linkWarning].filter(Boolean).join(' ') || null;
     if (warning === this.warningText) return;
     this.warningText = warning;
     (warning ? this.setWarning(warning) : this.unsetWarning()).catch((error) => this.error(error));
@@ -731,6 +789,13 @@ class MyDevice extends Device {
           this.updateFault();
           return;
         }
+        if (short === '/TrSet') this.thermostatSetpoint = Number(message.toString());
+        if (short === '/sat/target' && this.thermostatLink) this.thermostatLink.onSatTarget(Number(message.toString()));
+        if (short === '/sat/push_refused' && message.toString() === 'true') this.overrideRefused();
+        if (short === '/sat/push_setpoint_enable') {
+          this.satPushSetpoint = message.toString() === 'true';
+          return;
+        }
         if (short === '/sat/room_source') {
           this.satRoomSource = message.toString();
           return;
@@ -772,7 +837,14 @@ class MyDevice extends Device {
           this.supportChanged(this.support.noteThermostatRead(9));
           return;
         }
-        if (short === '/sat/enabled' && !(major(this.getSettings().firmware_otgw) < 2)) this.supportChanged(this.support.setSat(true));
+        if (short === '/sat/enabled' && !(major(this.getSettings().firmware_otgw) < 2)) {
+          const changed = this.support.setSat(true);
+          if (!this.settings.sat_control && !this.initializing) {
+            this.setStoreValue('support', this.support.toJSON())
+              .then(() => this.restartDevice(1000))
+              .catch((error) => this.error(error));
+          } else this.supportChanged(changed);
+        }
         if (short === '/otgw-firmware/command_dropped') {
           this.onCommandDropped(message.toString());
           return;

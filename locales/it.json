@@ -23,6 +23,7 @@
     "start_gateway": "Broker MQTT o gateway",
     "nav_next": "Avanti",
     "nav_previous": "Indietro",
+    "nav_done": "Fatto",
     "nav_close": "Chiudi"
   },
   "migrating": "Migrazione del dispositivo in corso. Attendere!",
@@ -35,7 +36,7 @@
     "outOfRange": "Il valore è fuori dalle impostazioni min/max",
     "notConnected": "MQTT non è connesso",
     "gatewayOffline": "OTGW è offline",
-    "satDisabled": "Attiva SAT tramite Ripara",
+    "satDisabled": "Il tuo OTGW non ha SAT (serve firmware 2)",
     "thermostatInControl": "Il controllo riscaldamento è impostato su Termostato",
     "boilerNotSupported": "La tua caldaia non supporta questa funzione",
     "invalidNumber": "__label__: inserisci un valore da __min__ a __max__",
@@ -44,7 +45,9 @@
     "externalTempOn": "MQTT/REST come fonte di temperatura interna è attivo nell'OTGW",
     "bleRoomTemp": "Un sensore BLE fornisce la temperatura ambiente nell'OTGW",
     "multiAreaOn": "Multi-area è attivo nell'OTGW",
-    "satDhwOn": "Standalone DHW control è attivo nell'OTGW"
+    "satDhwOn": "Standalone DHW control è attivo nell'OTGW",
+    "thermostatLink": "Termostato in Homey non disponibile",
+    "thermostatRefuses": "Il termostato non lo accetta via OTGW"
   },
   "status": {
     "brokerOffline": "Il broker MQTT è offline",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "Nessuna connessione con la caldaia"
   },
   "setup": {
-    "step_room": "Temperatura ambiente",
-    "step_room_text": "Cosa può fare Homey con la temperatura ambiente.",
+    "step_room": "Temperatura obiettivo",
     "step_sat": "SAT",
-    "step_sat_text": "SAT è il termostato intelligente dell'OTGW. Se attivo, controlla la caldaia al posto del tuo termostato.",
     "step_dhw": "Acqua calda",
     "step_dhw_text": "Cosa può fare Homey con l'acqua calda.",
     "step_boiler": "Caldaia",
     "step_boiler_text": "Cosa può fare Homey con la caldaia.",
-    "room_target_temp_control": "Impostare la temperatura ambiente",
-    "room_target_temp_control_info": "Sostituisce il setpoint del tuo termostato.",
-    "room_target_temp_control_off": "L'impostazione della temperatura ambiente sarà disponibile quando il termostato mostra di supportarla.",
-    "room_target_temp_min": "Temperatura ambiente minima (°C)",
-    "room_target_temp_max": "Temperatura ambiente massima (°C)",
+    "room_target_via": "Controllare il termostato tramite",
+    "room_target_via_info_sat": "Quando SAT regola il riscaldamento, il termostato segue SAT.",
+    "via_off": "No",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "Temperatura obiettivo minima (°C)",
+    "room_target_temp_max": "Temperatura obiettivo massima (°C)",
     "room_target_temp_step": "Passo di temperatura (°C)",
     "room_target_temp_step_info": "Passo della temperatura obiettivo in Homey.",
     "class_thermostat": "Mostra come termostato",
     "class_thermostat_info": "Homey tratta l'OTGW come termostato. Quando SAT controlla, imposta l'obiettivo SAT.",
-    "sat_control": "Usa SAT",
-    "sat_control_info": "Mostra SAT in Homey. La temperatura obiettivo imposta allora l'obiettivo SAT.",
     "dhw_target_temp_control": "Impostare la temperatura dell'acqua calda",
     "dhw_target_temp_control_info": "Sotto i 60 °C c'è rischio di legionella.",
     "dhw_target_temp_control_off": "La tua caldaia non permette di impostare la temperatura dell'acqua calda.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "Non tutte le caldaie lo supportano.",
     "boiler_target_temp_control": "Impostare la temperatura max. della caldaia",
     "boiler_target_temp_control_info": "La temperatura massima dell'acqua della caldaia.",
-    "boiler_target_temp_control_sat_info": "La tua caldaia non lo accetta. Limita allora solo SAT.",
+    "boiler_target_temp_control_sat": "Temperatura max dell'acqua per SAT",
+    "boiler_target_temp_control_sat_info": "La caldaia non lo accetta. Vale solo per SAT.",
     "boiler_target_temp_control_off": "La tua caldaia non permette di impostare la temperatura massima.",
     "boiler_target_temp_min": "Minima temperatura max. della caldaia (°C)",
     "boiler_target_temp_max": "Massima temperatura max. della caldaia (°C)"
@@ -131,22 +132,21 @@
     "fallback_active": "SAT ha preso il controllo perché MQTT è stato perso."
   },
   "warning": {
-    "commandDropped": "Comando non eseguito: __command__"
+    "commandDropped": "Comando non eseguito: __command__",
+    "thermostatLink": "Il termostato in Homey non ha preso l'obiettivo."
   },
   "room": {
     "apiNotReady": "Homey si sta ancora avviando. Riprova tra un minuto.",
-    "noSatGateway": "Aggiungi prima un OTGW e attiva SAT.",
+    "noSatGateway": "Aggiungi prima un OTGW con SAT (firmware 2).",
     "roomsFull": "Ogni OTGW può avere fino a __max__ stanze.",
     "gatewayMissing": "OTGW non trovato",
     "linkMissing": "Termostato o valvola non disponibile",
     "notUsed": "SAT non usa questa stanza al momento."
   },
   "sensors": {
-    "title": "Sensori della stanza",
     "roomTemp": "Temperatura ambiente",
     "roomTempText": "SAT usa la media dei sensori scelti.",
-    "thermostat": "Includi il termostato",
-    "humidity": "Umidità",
+    "thermostat": "Termostato collegato all'OTGW",
     "windows": "Finestre e porte",
     "outdoor": "Temperatura esterna",
     "weather": "Meteo Homey",
@@ -155,6 +155,9 @@
     "none": "Nessuno",
     "noDevices": "Nessun dispositivo trovato",
     "tooMany": "Scegli al massimo __max__ sensori.",
-    "pvLoad": "Consumo della pompa di calore"
+    "pvLoad": "Consumo della pompa di calore",
+    "satText": "SAT è un termostato intelligente nell'OTGW. Regola la caldaia al posto del tuo termostato, spesso in modo più efficiente.",
+    "useSat": "Usa SAT",
+    "pageOutside": "Esterno e sole"
   }
 }

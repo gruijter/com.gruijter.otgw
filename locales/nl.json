@@ -23,6 +23,7 @@
     "start_gateway": "MQTT-broker of gateway",
     "nav_next": "Volgende",
     "nav_previous": "Vorige",
+    "nav_done": "Klaar",
     "nav_close": "Sluiten"
   },
   "migrating": "Apparaat wordt gemigreerd. Even geduld!",
@@ -35,7 +36,7 @@
     "outOfRange": "Waarde valt buiten de min/max instellingen",
     "notConnected": "MQTT is niet verbonden",
     "gatewayOffline": "OTGW is offline",
-    "satDisabled": "Zet SAT aan via Repareren",
+    "satDisabled": "Je OTGW heeft geen SAT (firmware 2 nodig)",
     "thermostatInControl": "Verwarmingsregeling staat op Thermostaat",
     "boilerNotSupported": "Je ketel ondersteunt dit niet",
     "invalidNumber": "__label__: vul een waarde van __min__ tot __max__ in",
@@ -44,7 +45,9 @@
     "externalTempOn": "MQTT/REST als binnentemperatuurbron staat aan in de OTGW",
     "bleRoomTemp": "Een BLE-sensor levert de kamertemperatuur in de OTGW",
     "multiAreaOn": "Multi-area staat aan in de OTGW",
-    "satDhwOn": "Standalone DHW control staat aan in de OTGW"
+    "satDhwOn": "Standalone DHW control staat aan in de OTGW",
+    "thermostatLink": "Thermostaat in Homey niet beschikbaar",
+    "thermostatRefuses": "Je thermostaat neemt dit niet aan via de OTGW"
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "Geen verbinding met de ketel"
   },
   "setup": {
-    "step_room": "Kamertemperatuur",
-    "step_room_text": "Wat Homey met de kamertemperatuur mag doen.",
+    "step_room": "Doeltemperatuur",
     "step_sat": "SAT",
-    "step_sat_text": "SAT is de slimme thermostaat in de OTGW. Als die aan staat, regelt SAT de ketel in plaats van je thermostaat.",
     "step_dhw": "Warm water",
     "step_dhw_text": "Wat Homey met het warme water mag doen.",
     "step_boiler": "Ketel",
     "step_boiler_text": "Wat Homey met de ketel mag doen.",
-    "room_target_temp_control": "Kamertemperatuur instellen",
-    "room_target_temp_control_info": "Overschrijft het setpoint van je thermostaat.",
-    "room_target_temp_control_off": "Kamertemperatuur instellen komt beschikbaar zodra je thermostaat laat zien dat hij dit ondersteunt.",
-    "room_target_temp_min": "Laagste kamertemperatuur (°C)",
-    "room_target_temp_max": "Hoogste kamertemperatuur (°C)",
+    "room_target_via": "Thermostaat bedienen via",
+    "room_target_via_info_sat": "Regelt SAT de verwarming, dan volgt je thermostaat SAT.",
+    "via_off": "Niet",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "Laagste doeltemperatuur (°C)",
+    "room_target_temp_max": "Hoogste doeltemperatuur (°C)",
     "room_target_temp_step": "Temperatuurstap (°C)",
     "room_target_temp_step_info": "Stap van de doeltemperatuur in Homey.",
     "class_thermostat": "Tonen als thermostaat",
     "class_thermostat_info": "Homey behandelt de OTGW als thermostaat. Als SAT regelt, stelt hij het SAT-doel in.",
-    "sat_control": "SAT gebruiken",
-    "sat_control_info": "Toont SAT in Homey. De doeltemperatuur stelt dan het SAT-doel in.",
     "dhw_target_temp_control": "Warmwatertemperatuur instellen",
     "dhw_target_temp_control_info": "Onder 60 °C is er kans op legionella.",
     "dhw_target_temp_control_off": "Je ketel ondersteunt het instellen van de warmwatertemperatuur niet.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "Niet elke ketel ondersteunt dit.",
     "boiler_target_temp_control": "Max. keteltemperatuur instellen",
     "boiler_target_temp_control_info": "De hoogste watertemperatuur waartoe de ketel stookt.",
-    "boiler_target_temp_control_sat_info": "Je ketel accepteert dit niet. Het begrenst dan alleen SAT.",
+    "boiler_target_temp_control_sat": "Max watertemperatuur voor SAT",
+    "boiler_target_temp_control_sat_info": "Je ketel neemt dit niet aan. Het geldt alleen voor SAT.",
     "boiler_target_temp_control_off": "Je ketel ondersteunt het instellen van de max. temperatuur niet.",
     "boiler_target_temp_min": "Laagste max. keteltemperatuur (°C)",
     "boiler_target_temp_max": "Hoogste max. keteltemperatuur (°C)"
@@ -131,22 +132,21 @@
     "fallback_active": "SAT heeft het overgenomen omdat MQTT wegviel."
   },
   "warning": {
-    "commandDropped": "Opdracht niet uitgevoerd: __command__"
+    "commandDropped": "Opdracht niet uitgevoerd: __command__",
+    "thermostatLink": "De thermostaat in Homey nam het doel niet over."
   },
   "room": {
     "apiNotReady": "Homey is nog aan het opstarten. Probeer het over een minuut opnieuw.",
-    "noSatGateway": "Voeg eerst een OTGW toe en zet SAT aan.",
+    "noSatGateway": "Voeg eerst een OTGW met SAT toe (firmware 2).",
     "roomsFull": "Elke OTGW kan maximaal __max__ kamers hebben.",
     "gatewayMissing": "OTGW niet gevonden",
     "linkMissing": "Thermostaat of radiatorkraan niet beschikbaar",
     "notUsed": "SAT gebruikt deze kamer nu niet."
   },
   "sensors": {
-    "title": "Kamersensoren",
     "roomTemp": "Kamertemperatuur",
     "roomTempText": "SAT gebruikt het gemiddelde van de gekozen sensoren.",
-    "thermostat": "Thermostaat meetellen",
-    "humidity": "Luchtvochtigheid",
+    "thermostat": "Thermostaat aangesloten op OTGW",
     "windows": "Ramen en deuren",
     "outdoor": "Buitentemperatuur",
     "weather": "Homey-weer",
@@ -155,6 +155,9 @@
     "none": "Geen",
     "noDevices": "Geen apparaten gevonden",
     "tooMany": "Kies maximaal __max__ sensoren.",
-    "pvLoad": "Verbruik warmtepomp"
+    "pvLoad": "Verbruik warmtepomp",
+    "satText": "SAT is een slimme thermostaat in de OTGW. Hij regelt je ketel in plaats van je eigen thermostaat, en vaak zuiniger.",
+    "useSat": "SAT gebruiken",
+    "pageOutside": "Buiten en zon"
   }
 }

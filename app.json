@@ -2251,7 +2251,7 @@
           "insights": true
         },
         "target_temperature": {
-          "step": 0.1
+          "step": 0.5
         },
         "target_temperature.boiler": {
           "type": "number",
@@ -2796,73 +2796,58 @@
         {
           "type": "group",
           "label": {
-            "en": "Room temperature",
-            "nl": "Kamertemperatuur",
-            "da": "Rumtemperatur",
-            "de": "Raumtemperatur",
-            "es": "Temperatura ambiente",
-            "fr": "Température ambiante",
-            "it": "Temperatura ambiente",
-            "no": "Romtemperatur",
-            "sv": "Rumstemperatur",
-            "pl": "Temperatura pokojowa",
-            "ru": "Температура в комнате",
-            "ko": "실내 온도",
-            "ar": "درجة حرارة الغرفة"
+            "en": "Target temperature",
+            "nl": "Doeltemperatuur",
+            "da": "Måltemperatur",
+            "de": "Zieltemperatur",
+            "es": "Temperatura objetivo",
+            "fr": "Température cible",
+            "it": "Temperatura obiettivo",
+            "no": "Måltemperatur",
+            "sv": "Måltemperatur",
+            "pl": "Temperatura docelowa",
+            "ru": "Целевая температура",
+            "ko": "목표 온도",
+            "ar": "درجة الحرارة المستهدفة"
           },
           "children": [
             {
-              "id": "view_room_target_temp_control",
+              "id": "view_room_target_via",
               "type": "label",
               "label": {
-                "en": "Set the room temperature",
-                "nl": "Kamertemperatuur instellen",
-                "da": "Indstil rumtemperaturen",
-                "de": "Raumtemperatur einstellen",
-                "es": "Ajustar la temperatura ambiente",
-                "fr": "Régler la température ambiante",
-                "it": "Impostare la temperatura ambiente",
-                "no": "Still inn romtemperaturen",
-                "sv": "Ställ in rumstemperaturen",
-                "pl": "Ustawiaj temperaturę pokojową",
-                "ru": "Задавать температуру в комнате",
-                "ko": "실내 온도 설정",
-                "ar": "ضبط درجة حرارة الغرفة"
+                "en": "Control thermostat via",
+                "nl": "Thermostaat bedienen via",
+                "da": "Betjen termostat via",
+                "de": "Thermostat bedienen über",
+                "es": "Controlar termostato vía",
+                "fr": "Commander le thermostat via",
+                "it": "Controllare il termostato tramite",
+                "no": "Styr termostat via",
+                "sv": "Styr termostat via",
+                "pl": "Steruj termostatem przez",
+                "ru": "Управлять термостатом через",
+                "ko": "온도조절기 제어 방식",
+                "ar": "التحكم في منظم الحرارة عبر"
               },
-              "value": "",
-              "hint": {
-                "en": "Overrides the setpoint of your thermostat.",
-                "nl": "Overschrijft het setpoint van je thermostaat.",
-                "da": "Overskriver din termostats setpunkt.",
-                "de": "Überschreibt den Sollwert deines Thermostats.",
-                "es": "Sustituye la consigna de tu termostato.",
-                "fr": "Remplace la consigne de ton thermostat.",
-                "it": "Sostituisce il setpoint del tuo termostato.",
-                "no": "Overstyrer settpunktet til termostaten din.",
-                "sv": "Ersätter din termostats börvärde.",
-                "pl": "Zastępuje nastawę twojego termostatu.",
-                "ru": "Заменяет уставку вашего термостата.",
-                "ko": "온도조절기의 설정값을 덮어씁니다.",
-                "ar": "يستبدل نقطة الضبط في الترموستات."
-              }
+              "value": ""
             },
             {
               "id": "view_room_target_temp_min",
               "type": "label",
               "label": {
-                "en": "Lowest room temperature (°C)",
-                "nl": "Laagste kamertemperatuur (°C)",
-                "da": "Laveste rumtemperatur (°C)",
-                "de": "Niedrigste Raumtemperatur (°C)",
-                "es": "Temperatura ambiente mínima (°C)",
-                "fr": "Température ambiante minimale (°C)",
-                "it": "Temperatura ambiente minima (°C)",
-                "no": "Laveste romtemperatur (°C)",
-                "sv": "Lägsta rumstemperatur (°C)",
-                "pl": "Najniższa temperatura pokojowa (°C)",
-                "ru": "Минимальная температура (°C)",
-                "ko": "최저 실내 온도 (°C)",
-                "ar": "أدنى درجة حرارة للغرفة (°م)"
+                "en": "Lowest target temperature (°C)",
+                "nl": "Laagste doeltemperatuur (°C)",
+                "da": "Laveste måltemperatur (°C)",
+                "de": "Niedrigste Zieltemperatur (°C)",
+                "es": "Temperatura objetivo mínima (°C)",
+                "fr": "Température cible minimale (°C)",
+                "it": "Temperatura obiettivo minima (°C)",
+                "no": "Laveste måltemperatur (°C)",
+                "sv": "Lägsta måltemperatur (°C)",
+                "pl": "Najniższa temperatura docelowa (°C)",
+                "ru": "Минимальная целевая температура (°C)",
+                "ko": "최저 목표 온도 (°C)",
+                "ar": "أدنى درجة حرارة مستهدفة (°C)"
               },
               "value": ""
             },
@@ -2870,19 +2855,19 @@
               "id": "view_room_target_temp_max",
               "type": "label",
               "label": {
-                "en": "Highest room temperature (°C)",
-                "nl": "Hoogste kamertemperatuur (°C)",
-                "da": "Højeste rumtemperatur (°C)",
-                "de": "Höchste Raumtemperatur (°C)",
-                "es": "Temperatura ambiente máxima (°C)",
-                "fr": "Température ambiante maximale (°C)",
-                "it": "Temperatura ambiente massima (°C)",
-                "no": "Høyeste romtemperatur (°C)",
-                "sv": "Högsta rumstemperatur (°C)",
-                "pl": "Najwyższa temperatura pokojowa (°C)",
-                "ru": "Максимальная температура (°C)",
-                "ko": "최고 실내 온도 (°C)",
-                "ar": "أعلى درجة حرارة للغرفة (°م)"
+                "en": "Highest target temperature (°C)",
+                "nl": "Hoogste doeltemperatuur (°C)",
+                "da": "Højeste måltemperatur (°C)",
+                "de": "Höchste Zieltemperatur (°C)",
+                "es": "Temperatura objetivo máxima (°C)",
+                "fr": "Température cible maximale (°C)",
+                "it": "Temperatura obiettivo massima (°C)",
+                "no": "Høyeste måltemperatur (°C)",
+                "sv": "Högsta måltemperatur (°C)",
+                "pl": "Najwyższa temperatura docelowa (°C)",
+                "ru": "Максимальная целевая температура (°C)",
+                "ko": "최고 목표 온도 (°C)",
+                "ar": "أعلى درجة حرارة مستهدفة (°C)"
               },
               "value": ""
             },
@@ -2954,61 +2939,6 @@
                 "ru": "Homey считает OTGW термостатом. Когда управляет SAT, он задаёт цель SAT.",
                 "ko": "Homey가 OTGW를 온도조절기로 취급합니다. SAT가 제어 중이면 SAT 목표를 설정합니다.",
                 "ar": "يتعامل Homey مع OTGW كترموستات. عندما يتحكم SAT، يضبط هدف SAT."
-              }
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "label": {
-            "en": "SAT",
-            "nl": "SAT",
-            "da": "SAT",
-            "de": "SAT",
-            "es": "SAT",
-            "fr": "SAT",
-            "it": "SAT",
-            "no": "SAT",
-            "sv": "SAT",
-            "pl": "SAT",
-            "ru": "SAT",
-            "ko": "SAT",
-            "ar": "SAT"
-          },
-          "children": [
-            {
-              "id": "view_sat_control",
-              "type": "label",
-              "label": {
-                "en": "Use SAT",
-                "nl": "SAT gebruiken",
-                "da": "Brug SAT",
-                "de": "SAT verwenden",
-                "es": "Usar SAT",
-                "fr": "Utiliser SAT",
-                "it": "Usa SAT",
-                "no": "Bruk SAT",
-                "sv": "Använd SAT",
-                "pl": "Używaj SAT",
-                "ru": "Использовать SAT",
-                "ko": "SAT 사용",
-                "ar": "استخدام SAT"
-              },
-              "value": "",
-              "hint": {
-                "en": "Shows SAT in Homey. The target temperature then sets the SAT target.",
-                "nl": "Toont SAT in Homey. De doeltemperatuur stelt dan het SAT-doel in.",
-                "da": "Viser SAT i Homey. Måltemperaturen indstiller så SAT-målet.",
-                "de": "Zeigt SAT in Homey. Die Zieltemperatur stellt dann das SAT-Ziel ein.",
-                "es": "Muestra SAT en Homey. La temperatura objetivo ajusta entonces el objetivo de SAT.",
-                "fr": "Affiche SAT dans Homey. La température cible règle alors la consigne SAT.",
-                "it": "Mostra SAT in Homey. La temperatura obiettivo imposta allora l'obiettivo SAT.",
-                "no": "Viser SAT i Homey. Måltemperaturen stiller da inn SAT-målet.",
-                "sv": "Visar SAT i Homey. Måltemperaturen ställer då in SAT-målet.",
-                "pl": "Pokazuje SAT w Homey. Temperatura docelowa ustawia wtedy cel SAT.",
-                "ru": "Показывает SAT в Homey. Целевая температура тогда задаёт цель SAT.",
-                "ko": "Homey에 SAT를 표시합니다. 그러면 목표 온도가 SAT 목표를 설정합니다.",
-                "ar": "يعرض SAT في Homey. عندها تضبط درجة الحرارة المستهدفة هدف SAT."
               }
             }
           ]

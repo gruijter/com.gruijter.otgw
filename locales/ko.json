@@ -23,6 +23,7 @@
     "start_gateway": "MQTT 브로커 또는 게이트웨이",
     "nav_next": "다음",
     "nav_previous": "이전",
+    "nav_done": "완료",
     "nav_close": "닫기"
   },
   "migrating": "기기를 마이그레이션하는 중입니다. 잠시 기다려 주세요!",
@@ -35,7 +36,7 @@
     "outOfRange": "값이 최소/최대 설정을 벗어났습니다",
     "notConnected": "MQTT가 연결되지 않았습니다",
     "gatewayOffline": "OTGW가 오프라인입니다",
-    "satDisabled": "수리에서 SAT를 켜세요",
+    "satDisabled": "OTGW에 SAT가 없습니다 (펌웨어 2 필요)",
     "thermostatInControl": "난방 제어가 온도조절기로 설정되어 있습니다",
     "boilerNotSupported": "보일러가 이 기능을 지원하지 않습니다",
     "invalidNumber": "__label__: __min__에서 __max__ 사이의 값을 입력하세요",
@@ -44,7 +45,9 @@
     "externalTempOn": "OTGW에서 MQTT/REST 실내 온도 소스가 켜져 있습니다",
     "bleRoomTemp": "OTGW에서 BLE 센서가 실내 온도를 제공합니다",
     "multiAreaOn": "OTGW에서 Multi-area가 켜져 있습니다",
-    "satDhwOn": "OTGW에서 Standalone DHW control이 켜져 있습니다"
+    "satDhwOn": "OTGW에서 Standalone DHW control이 켜져 있습니다",
+    "thermostatLink": "Homey의 온도조절기를 사용할 수 없음",
+    "thermostatRefuses": "온도조절기가 OTGW를 통한 설정을 받지 않습니다"
   },
   "status": {
     "brokerOffline": "MQTT 브로커가 오프라인입니다",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "보일러와 연결되지 않음"
   },
   "setup": {
-    "step_room": "실내 온도",
-    "step_room_text": "Homey가 실내 온도로 할 수 있는 것.",
+    "step_room": "목표 온도",
     "step_sat": "SAT",
-    "step_sat_text": "SAT는 OTGW의 스마트 온도조절기입니다. 켜져 있으면 온도조절기 대신 보일러를 제어합니다.",
     "step_dhw": "온수",
     "step_dhw_text": "Homey가 온수로 할 수 있는 것.",
     "step_boiler": "보일러",
     "step_boiler_text": "Homey가 보일러로 할 수 있는 것.",
-    "room_target_temp_control": "실내 온도 설정",
-    "room_target_temp_control_info": "온도조절기의 설정값을 덮어씁니다.",
-    "room_target_temp_control_off": "온도조절기가 지원하는 것으로 확인되면 실내 온도 설정이 제공됩니다.",
-    "room_target_temp_min": "최저 실내 온도 (°C)",
-    "room_target_temp_max": "최고 실내 온도 (°C)",
+    "room_target_via": "온도조절기 제어 방식",
+    "room_target_via_info_sat": "SAT가 난방을 제어하면 온도조절기가 SAT를 따릅니다.",
+    "via_off": "안 함",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "최저 목표 온도 (°C)",
+    "room_target_temp_max": "최고 목표 온도 (°C)",
     "room_target_temp_step": "온도 단계 (°C)",
     "room_target_temp_step_info": "Homey에서 목표 온도의 단계입니다.",
     "class_thermostat": "온도조절기로 표시",
     "class_thermostat_info": "Homey가 OTGW를 온도조절기로 취급합니다. SAT가 제어 중이면 SAT 목표를 설정합니다.",
-    "sat_control": "SAT 사용",
-    "sat_control_info": "Homey에 SAT를 표시합니다. 그러면 목표 온도가 SAT 목표를 설정합니다.",
     "dhw_target_temp_control": "온수 온도 설정",
     "dhw_target_temp_control_info": "60 °C 미만에서는 레지오넬라 위험이 있습니다.",
     "dhw_target_temp_control_off": "보일러가 온수 온도 설정을 지원하지 않습니다.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "모든 보일러가 지원하지는 않습니다.",
     "boiler_target_temp_control": "최대 보일러 온도 설정",
     "boiler_target_temp_control_info": "보일러가 가열하는 최고 수온입니다.",
-    "boiler_target_temp_control_sat_info": "보일러가 이를 받아들이지 않습니다. 그러면 SAT만 제한합니다.",
+    "boiler_target_temp_control_sat": "SAT 최대 수온",
+    "boiler_target_temp_control_sat_info": "보일러가 이를 받지 않습니다. SAT에만 적용됩니다.",
     "boiler_target_temp_control_off": "보일러가 최대 온도 설정을 지원하지 않습니다.",
     "boiler_target_temp_min": "최대 보일러 온도의 최저값 (°C)",
     "boiler_target_temp_max": "최대 보일러 온도의 최고값 (°C)"
@@ -131,22 +132,21 @@
     "fallback_active": "MQTT 연결이 끊겨 SAT가 제어를 넘겨받았습니다."
   },
   "warning": {
-    "commandDropped": "명령이 실행되지 않음: __command__"
+    "commandDropped": "명령이 실행되지 않음: __command__",
+    "thermostatLink": "Homey의 온도조절기가 목표를 받지 않았습니다."
   },
   "room": {
     "apiNotReady": "Homey가 아직 시작 중입니다. 1분 후 다시 시도하세요.",
-    "noSatGateway": "먼저 OTGW를 추가하고 SAT를 켜세요.",
+    "noSatGateway": "먼저 SAT가 있는 OTGW를 추가하세요 (펌웨어 2).",
     "roomsFull": "OTGW당 최대 __max__개의 방을 둘 수 있습니다.",
     "gatewayMissing": "OTGW를 찾을 수 없음",
     "linkMissing": "온도조절기 또는 밸브를 사용할 수 없음",
     "notUsed": "SAT가 지금 이 방을 사용하지 않습니다."
   },
   "sensors": {
-    "title": "방 센서",
     "roomTemp": "실내 온도",
     "roomTempText": "SAT는 선택한 센서의 평균을 사용합니다.",
-    "thermostat": "온도조절기 포함",
-    "humidity": "습도",
+    "thermostat": "OTGW에 연결된 온도조절기",
     "windows": "창문 및 문",
     "outdoor": "외부 온도",
     "weather": "Homey 날씨",
@@ -155,6 +155,9 @@
     "none": "없음",
     "noDevices": "기기를 찾을 수 없음",
     "tooMany": "센서는 최대 __max__개까지 선택하세요.",
-    "pvLoad": "히트펌프 소비 전력"
+    "pvLoad": "히트펌프 소비 전력",
+    "satText": "SAT는 OTGW의 스마트 온도조절기입니다. 기존 온도조절기 대신 보일러를 제어하며, 대개 더 효율적입니다.",
+    "useSat": "SAT 사용",
+    "pageOutside": "외부 및 태양"
   }
 }

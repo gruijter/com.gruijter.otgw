@@ -24,6 +24,7 @@ const mqtt = require('mqtt');
 const net = require('net');
 const util = require('util');
 const BrokerScanner = require('../../lib/BrokerScanner');
+const DeviceLink = require('../../lib/DeviceLink');
 const MainRoom = require('../../lib/MainRoom');
 const PairSetup = require('../../lib/PairSetup');
 const SettingsView = require('../../lib/SettingsView');
@@ -119,19 +120,25 @@ class MyDriver extends Driver {
 
     session.setHandler('setup_get', async () => {
       if (!gateway) throw Error(this.homey.__('errors.noGateway'));
-      return { ...PairSetup.getSetup(this.homey, { support: gatewaySupport(gateway), settings: PairSetup.defaults() }), back: 'list_devices' };
+      const thermostats = await this.thermostats();
+      const support = gatewaySupport(gateway);
+      const settings = { ...PairSetup.defaults(), sat_control: support.hasSat() };
+      return { ...PairSetup.getSetup(this.homey, { support, settings, thermostats }), back: 'list_devices' };
     });
 
     session.setHandler('setup_set', async ({ settings: values } = {}) => {
       if (!gateway || !mqttSettings) throw Error(this.homey.__('errors.noGateway'));
       const support = gatewaySupport(gateway);
-      const chosen = PairSetup.parseSetup(this.homey, { support, settings: PairSetup.defaults(), values });
+      const chosen = PairSetup.parseSetup(this.homey, {
+        support, settings: PairSetup.defaults(), values, thermostats: await this.thermostats(),
+      });
       const settings = {
         ...mqttSettings,
         uid: gateway.uid,
         topic: this.valueTopic(mqttSettings) + gateway.uid,
         ...(gateway.version && { firmware_otgw: gateway.version }),
         ...chosen,
+        sat_control: support.hasSat(),
       };
       return {
         device: {
@@ -160,28 +167,30 @@ class MyDriver extends Driver {
       saved,
       choices: [
         { id: 'gateway', label: this.homey.__('repair.start_gateway') },
+        ...(device.getSettings().sat_control ? [{ id: 'sat', label: this.homey.__('setup.step_sat') }] : []),
         ...PairSetup.stepsFor(device.support, device.getSettings())
           .map((st) => ({ id: st.id, label: this.homey.__(`setup.step_${st.id}`) })),
-        ...(device.getSettings().sat_control ? [{ id: 'sensors', label: this.homey.__('sensors.title') }] : []),
       ],
     }));
 
     session.setHandler('start_set', (id) => {
       saved = false;
       if (id === 'gateway') return 'mqtt_settings';
-      if (id === 'sensors') return 'sensors';
+      if (id === 'sat') return 'sensors';
       stepIds = [id];
       return 'setup';
     });
 
-    session.setHandler('setup_get', () => ({
-      ...PairSetup.getSetup(this.homey, { support: device.support, settings: device.getSettings(), stepIds }),
+    session.setHandler('setup_get', async () => ({
+      ...PairSetup.getSetup(this.homey, {
+        support: device.support, settings: device.getSettings(), stepIds, thermostats: await this.thermostats(device),
+      }),
       back: 'repair_start',
     }));
 
     session.setHandler('setup_set', async ({ settings: values } = {}) => {
       const chosen = PairSetup.parseSetup(this.homey, {
-        support: device.support, settings: device.getSettings(), stepIds, values,
+        support: device.support, settings: device.getSettings(), stepIds, values, thermostats: await this.thermostats(),
       });
       this.log('new settings:', chosen);
       await device.applySetup(chosen);
@@ -191,13 +200,26 @@ class MyDriver extends Driver {
 
     // the device's MainRoom is missing when its init failed
     const mainRoom = () => device.mainRoom || new MainRoom(device);
-    session.setHandler('sensors_get', () => MainRoom.options(this.homey, mainRoom().config));
+    const satOn = () => device.getCapabilityValue('heating_control') === 'sat';
+    session.setHandler('sensors_get', async () => ({
+      satEnabled: satOn(),
+      ...(await MainRoom.options(this.homey, mainRoom().config)),
+    }));
 
-    session.setHandler('sensors_set', async (values) => {
-      const links = await MainRoom.parse(this.homey, values);
-      this.log('new sensors:', JSON.stringify(links));
-      await device.setStoreValue('links', links);
-      if (device.mainRoom) device.mainRoom.start();
+    // SAT on or off as the heating_control tile does (sat/enabled); the devices only while on
+    session.setHandler('sensors_set', async (values = {}) => {
+      const on = values.satEnabled === true;
+      if (on) {
+        const links = await MainRoom.parse(this.homey, values);
+        this.log('new sensors:', JSON.stringify(links));
+        await device.setStoreValue('links', links);
+        if (device.mainRoom) device.mainRoom.start();
+      }
+      if (on !== satOn()) {
+        const control = on ? 'sat' : 'thermostat';
+        await device.setHeatingControl(control, 'repair');
+        device.heatingControlSwitched(control);
+      }
       saved = true;
       return true;
     });
@@ -235,6 +257,33 @@ class MyDriver extends Driver {
     });
 
     session.setHandler('disconnect', () => this.log('Repairing of device ended', device.getName()));
+  }
+
+  // thermostats of other apps in Homey, [] while the Homey API is not ready. With a device, the one whose setpoint
+  // and room temperature match the OTGW's (MsgID 16 and 24) comes first and is marked found, when only one matches.
+  async thermostats(device) {
+    try {
+      const list = (await DeviceLink.findDevices(this.homey, 'target_temperature', (d) => d.class === 'thermostat'))
+        .map(({ id, name, device: d }) => ({ id, name, d }));
+      const value = (d, base) => {
+        const cap = DeviceLink.pick(d.capabilities, base);
+        return cap && d.capabilitiesObj && d.capabilitiesObj[cap] ? d.capabilitiesObj[cap].value : null;
+      };
+      const setpoint = device && device.thermostatSetpoint;
+      const tr = device && device.thermostatTr && device.thermostatTr.value;
+      const near = (a, b, max) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= max;
+      const matches = list.filter(({ d }) => near(value(d, 'target_temperature'), setpoint, 0.25) && near(value(d, 'measure_temperature'), tr, 0.5));
+      if (matches.length === 1) {
+        const found = matches[0];
+        found.found = true;
+        list.splice(list.indexOf(found), 1);
+        list.unshift(found);
+      }
+      return list.map(({ id, name, found }) => ({ id, name, found }));
+    } catch (error) {
+      this.error('thermostats:', error.message);
+      return [];
+    }
   }
 
   // gateways announced under <top topic>/value/ on the broker, rejects when there are none

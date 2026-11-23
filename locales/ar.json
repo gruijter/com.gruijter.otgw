@@ -23,6 +23,7 @@
     "start_gateway": "وسيط MQTT أو البوابة",
     "nav_next": "التالي",
     "nav_previous": "السابق",
+    "nav_done": "تم",
     "nav_close": "إغلاق"
   },
   "migrating": "جارٍ ترحيل الجهاز. يرجى الانتظار!",
@@ -35,7 +36,7 @@
     "outOfRange": "القيمة خارج إعدادات الحد الأدنى/الأقصى",
     "notConnected": "MQTT غير متصل",
     "gatewayOffline": "OTGW غير متصل",
-    "satDisabled": "فعّل SAT عبر إصلاح",
+    "satDisabled": "لا يحتوي OTGW على SAT (يلزم البرنامج الثابت 2)",
     "thermostatInControl": "التحكم في التدفئة مضبوط على منظم الحرارة",
     "boilerNotSupported": "المرجل الخاص بك لا يدعم ذلك",
     "invalidNumber": "__label__: أدخل قيمة من __min__ إلى __max__",
@@ -44,7 +45,9 @@
     "externalTempOn": "مصدر حرارة الداخل MQTT/REST مفعّل في OTGW",
     "bleRoomTemp": "مستشعر BLE يوفّر حرارة الغرفة في OTGW",
     "multiAreaOn": "Multi-area مفعّل في OTGW",
-    "satDhwOn": "Standalone DHW control مفعّل في OTGW"
+    "satDhwOn": "Standalone DHW control مفعّل في OTGW",
+    "thermostatLink": "منظم الحرارة في Homey غير متاح",
+    "thermostatRefuses": "منظم الحرارة لا يقبل ذلك عبر OTGW"
   },
   "status": {
     "brokerOffline": "وسيط MQTT غير متصل",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "لا يوجد اتصال بالغلاية"
   },
   "setup": {
-    "step_room": "درجة حرارة الغرفة",
-    "step_room_text": "ما يمكن لـ Homey فعله بدرجة حرارة الغرفة.",
+    "step_room": "درجة الحرارة المستهدفة",
     "step_sat": "SAT",
-    "step_sat_text": "SAT هو الترموستات الذكي في OTGW. عند تشغيله يتحكم في المرجل بدلاً من الترموستات.",
     "step_dhw": "الماء الساخن",
     "step_dhw_text": "ما يمكن لـ Homey فعله بالماء الساخن.",
     "step_boiler": "المرجل",
     "step_boiler_text": "ما يمكن لـ Homey فعله بالمرجل.",
-    "room_target_temp_control": "ضبط درجة حرارة الغرفة",
-    "room_target_temp_control_info": "يستبدل نقطة الضبط في الترموستات.",
-    "room_target_temp_control_off": "سيتوفر ضبط درجة حرارة الغرفة عندما يُظهر الترموستات أنه يدعم ذلك.",
-    "room_target_temp_min": "أدنى درجة حرارة للغرفة (°م)",
-    "room_target_temp_max": "أعلى درجة حرارة للغرفة (°م)",
+    "room_target_via": "التحكم في منظم الحرارة عبر",
+    "room_target_via_info_sat": "عندما يتحكم SAT في التدفئة، يتبع منظم الحرارة SAT.",
+    "via_off": "لا",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "أدنى درجة حرارة مستهدفة (°C)",
+    "room_target_temp_max": "أعلى درجة حرارة مستهدفة (°C)",
     "room_target_temp_step": "خطوة درجة الحرارة (°م)",
     "room_target_temp_step_info": "خطوة درجة الحرارة المستهدفة في Homey.",
     "class_thermostat": "عرض كترموستات",
     "class_thermostat_info": "يتعامل Homey مع OTGW كترموستات. عندما يتحكم SAT، يضبط هدف SAT.",
-    "sat_control": "استخدام SAT",
-    "sat_control_info": "يعرض SAT في Homey. عندها تضبط درجة الحرارة المستهدفة هدف SAT.",
     "dhw_target_temp_control": "ضبط درجة حرارة الماء الساخن",
     "dhw_target_temp_control_info": "دون 60 °م هناك خطر الليجيونيلا.",
     "dhw_target_temp_control_off": "المرجل لا يدعم ضبط درجة حرارة الماء الساخن.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "لا تدعم كل المراجل ذلك.",
     "boiler_target_temp_control": "ضبط أقصى درجة حرارة للمرجل",
     "boiler_target_temp_control_info": "أعلى درجة حرارة للماء يسخنها المرجل.",
-    "boiler_target_temp_control_sat_info": "المرجل لا يقبل ذلك. عندها يحدّ من SAT فقط.",
+    "boiler_target_temp_control_sat": "أقصى درجة حرارة للماء لـ SAT",
+    "boiler_target_temp_control_sat_info": "الغلاية لا تقبل ذلك. ينطبق على SAT فقط.",
     "boiler_target_temp_control_off": "المرجل لا يدعم ضبط أقصى درجة حرارة.",
     "boiler_target_temp_min": "أدنى قيمة لأقصى حرارة المرجل (°م)",
     "boiler_target_temp_max": "أعلى قيمة لأقصى حرارة المرجل (°م)"
@@ -131,22 +132,21 @@
     "fallback_active": "تولى SAT التحكم بسبب فقدان MQTT."
   },
   "warning": {
-    "commandDropped": "لم يتم تنفيذ الأمر: __command__"
+    "commandDropped": "لم يتم تنفيذ الأمر: __command__",
+    "thermostatLink": "لم يقبل منظم الحرارة في Homey الهدف."
   },
   "room": {
     "apiNotReady": "لا يزال Homey قيد التشغيل. حاول مرة أخرى بعد دقيقة.",
-    "noSatGateway": "أضف أولاً OTGW وشغّل SAT.",
+    "noSatGateway": "أضف أولاً OTGW مع SAT (البرنامج الثابت 2).",
     "roomsFull": "يمكن أن يحتوي كل OTGW على __max__ غرف كحد أقصى.",
     "gatewayMissing": "لم يتم العثور على OTGW",
     "linkMissing": "منظم الحرارة أو الصمام غير متاح",
     "notUsed": "لا يستخدم SAT هذه الغرفة الآن."
   },
   "sensors": {
-    "title": "مستشعرات الغرفة",
     "roomTemp": "حرارة الغرفة",
     "roomTempText": "يستخدم SAT متوسط المستشعرات المختارة.",
-    "thermostat": "تضمين منظم الحرارة",
-    "humidity": "الرطوبة",
+    "thermostat": "منظم الحرارة المتصل بـ OTGW",
     "windows": "النوافذ والأبواب",
     "outdoor": "الحرارة الخارجية",
     "weather": "طقس Homey",
@@ -155,6 +155,9 @@
     "none": "لا شيء",
     "noDevices": "لم يتم العثور على أجهزة",
     "tooMany": "اختر __max__ مستشعرات كحد أقصى.",
-    "pvLoad": "استهلاك المضخة الحرارية"
+    "pvLoad": "استهلاك المضخة الحرارية",
+    "satText": "SAT هو منظم حرارة ذكي في OTGW. يتحكم في غلايتك بدلاً من منظم الحرارة الخاص بك، وغالباً بكفاءة أكبر.",
+    "useSat": "استخدام SAT",
+    "pageOutside": "الخارج والشمس"
   }
 }

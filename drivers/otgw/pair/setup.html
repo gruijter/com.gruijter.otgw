@@ -34,6 +34,25 @@
 		let backView = 'list_devices';
 
 		const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+		// A text with a SAT variant follows the SAT checkbox on this screen, else the saved setting.
+		let satSaved = false;
+		const satOn = () => {
+			const field = input('sat_control');
+			return field ? field.checked : satSaved;
+		};
+		const satText = (text, textSat) => {
+			const p = el('p', { className: 'homey-subtitle' });
+			p.dataset.text = text || '';
+			p.dataset.textSat = textSat || text || '';
+			return p;
+		};
+		const updateSatTexts = () => {
+			root.querySelectorAll('p[data-text-sat]').forEach((p) => {
+				p.textContent = satOn() ? p.dataset.textSat : p.dataset.text;
+				p.style.display = p.textContent ? '' : 'none';
+			});
+		};
 		const body = (stepId) => root.querySelector(`[data-step-body="${stepId}"]`);
 
 		// One setting in its step: a checkbox, a number, or a note for an option that is not available.
@@ -52,12 +71,20 @@
 				label.appendChild(el('span', { className: 'homey-form-checkbox-checkmark' }));
 				label.appendChild(el('span', { className: 'homey-form-checkbox-text', textContent: s.label }));
 				set.appendChild(label);
-				if (s.info) set.appendChild(el('p', { className: 'homey-subtitle', textContent: s.info }));
+				set.appendChild(satText(s.info, s.infoSat));
 				box.appendChild(set);
 				return;
 			}
 			const group = el('div', { className: 'homey-form-group', id: `grp_${s.id}` });
 			group.appendChild(el('label', { className: 'homey-form-label', htmlFor: `set_${s.id}`, textContent: s.label }));
+			if (s.type === 'select') {
+				const select = el('select', { className: 'homey-form-select', id: `set_${s.id}` });
+				(s.options || []).forEach((o) => select.appendChild(el('option', { value: o.id, textContent: o.label, selected: o.id === s.value })));
+				group.appendChild(select);
+				group.appendChild(satText(s.info, s.infoSat));
+				box.appendChild(group);
+				return;
+			}
 			const field = el('input', {
 				className: 'homey-form-input', type: 'number', id: `set_${s.id}`, value: s.value,
 			});
@@ -65,7 +92,7 @@
 			if (typeof s.min === 'number') field.min = s.min;
 			if (typeof s.max === 'number') field.max = s.max;
 			group.appendChild(field);
-			if (s.info) group.appendChild(el('p', { className: 'homey-subtitle', textContent: s.info }));
+			group.appendChild(satText(s.info, s.infoSat));
 			box.appendChild(group);
 		};
 
@@ -102,7 +129,7 @@
 		const paginate = () => {
 			// Not while typing: hiding the field for a moment closes the keyboard.
 			const active = document.activeElement;
-			if (active && root.contains(active) && active.type !== 'checkbox') return;
+			if (active && root.contains(active) && active.type !== 'checkbox' && active.tagName !== 'SELECT') return;
 			const anchor = pages[page] && (pages[page].list[0] || pages[page].step);
 			pages = [];
 			steps.forEach((st) => {
@@ -143,12 +170,13 @@
 			try {
 				const data = await Homey.emit(`${VIEW}_get`);
 				settingDefs = data.settings || [];
+				satSaved = data.sat === true;
 				steps = data.steps || [];
 				if (data.back) backView = data.back;
 				steps.forEach((st) => {
 					const box = el('div', { className: 'homey-form-group' });
 					box.dataset.step = st.id;
-					if (st.text) box.appendChild(el('p', { className: 'homey-subtitle', textContent: st.text }));
+					box.appendChild(satText(st.text, st.textSat));
 					const inner = el('div');
 					inner.dataset.stepBody = st.id;
 					box.appendChild(inner);
@@ -156,8 +184,9 @@
 				});
 				settingDefs.forEach(settingField);
 				showDependent();
-				root.querySelectorAll('input').forEach((field) => {
-					field.addEventListener('change', () => { showDependent(); paginate(); });
+				updateSatTexts();
+				root.querySelectorAll('input, select').forEach((field) => {
+					field.addEventListener('change', () => { showDependent(); updateSatTexts(); paginate(); });
 				});
 			} catch (error) {
 				Homey.alert(error.message || error, 'error');

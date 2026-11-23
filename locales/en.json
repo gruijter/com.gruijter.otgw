@@ -23,6 +23,7 @@
     "start_gateway": "MQTT broker or gateway",
     "nav_next": "Next",
     "nav_previous": "Previous",
+    "nav_done": "Done",
     "nav_close": "Close"
   },
   "migrating": "Device is migrating. Please wait!",
@@ -35,7 +36,7 @@
     "outOfRange": "Value is outside the min/max settings",
     "notConnected": "MQTT is not connected",
     "gatewayOffline": "OTGW is offline",
-    "satDisabled": "Switch SAT on via Repair",
+    "satDisabled": "Your OTGW has no SAT (firmware 2 needed)",
     "thermostatInControl": "Heating control is set to Thermostat",
     "boilerNotSupported": "Your boiler does not support this",
     "invalidNumber": "__label__: enter a value from __min__ to __max__",
@@ -44,7 +45,9 @@
     "externalTempOn": "MQTT/REST indoor temp source is enabled in OTGW",
     "bleRoomTemp": "A BLE sensor supplies the room temperature in OTGW",
     "multiAreaOn": "Multi-area mode is enabled in OTGW",
-    "satDhwOn": "Standalone DHW control is enabled in OTGW"
+    "satDhwOn": "Standalone DHW control is enabled in OTGW",
+    "thermostatLink": "Thermostat in Homey not available",
+    "thermostatRefuses": "Your thermostat does not accept this via the OTGW"
   },
   "status": {
     "brokerOffline": "MQTT broker is offline",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "No connection with the boiler"
   },
   "setup": {
-    "step_room": "Room temperature",
-    "step_room_text": "What Homey may do with the room temperature.",
+    "step_room": "Target temperature",
     "step_sat": "SAT",
-    "step_sat_text": "SAT is the smart thermostat in the OTGW. When on, it controls the boiler instead of your thermostat.",
     "step_dhw": "Hot water",
     "step_dhw_text": "What Homey may do with the hot water.",
     "step_boiler": "Boiler",
     "step_boiler_text": "What Homey may do with the boiler.",
-    "room_target_temp_control": "Set the room temperature",
-    "room_target_temp_control_info": "Overrides the setpoint of your thermostat.",
-    "room_target_temp_control_off": "Setting the room temperature is offered once your thermostat shows it supports this.",
-    "room_target_temp_min": "Lowest room temperature (°C)",
-    "room_target_temp_max": "Highest room temperature (°C)",
+    "room_target_via": "Control thermostat via",
+    "room_target_via_info_sat": "When SAT controls the heating, your thermostat follows SAT.",
+    "via_off": "None",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "Lowest target temperature (°C)",
+    "room_target_temp_max": "Highest target temperature (°C)",
     "room_target_temp_step": "Temperature step (°C)",
     "room_target_temp_step_info": "Step of the target temperature in Homey.",
     "class_thermostat": "Show as thermostat",
     "class_thermostat_info": "Homey treats the OTGW as a thermostat. With SAT in control it sets the SAT target.",
-    "sat_control": "Use SAT",
-    "sat_control_info": "Shows SAT in Homey. The target temperature then sets the SAT target.",
     "dhw_target_temp_control": "Set the hot water temperature",
     "dhw_target_temp_control_info": "Below 60 °C there is a risk of legionella.",
     "dhw_target_temp_control_off": "Your boiler does not support setting the hot water temperature.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "Not every boiler supports this.",
     "boiler_target_temp_control": "Set the max boiler temperature",
     "boiler_target_temp_control_info": "The highest water temperature the boiler heats to.",
-    "boiler_target_temp_control_sat_info": "Your boiler does not accept this. It then only limits SAT.",
+    "boiler_target_temp_control_sat": "Max water temperature for SAT",
+    "boiler_target_temp_control_sat_info": "Your boiler does not accept this. It only applies to SAT.",
     "boiler_target_temp_control_off": "Your boiler does not support setting the max temperature.",
     "boiler_target_temp_min": "Lowest max boiler temperature (°C)",
     "boiler_target_temp_max": "Highest max boiler temperature (°C)"
@@ -131,22 +132,21 @@
     "fallback_active": "SAT took over because MQTT was lost."
   },
   "warning": {
-    "commandDropped": "Command not carried out: __command__"
+    "commandDropped": "Command not carried out: __command__",
+    "thermostatLink": "The thermostat in Homey did not take the target."
   },
   "room": {
     "apiNotReady": "Homey is still starting. Try again in a minute.",
-    "noSatGateway": "First add an OTGW and switch SAT on.",
+    "noSatGateway": "First add an OTGW with SAT (firmware 2).",
     "roomsFull": "Each OTGW can have up to __max__ rooms.",
     "gatewayMissing": "OTGW not found",
     "linkMissing": "Thermostat or valve not available",
     "notUsed": "SAT does not use this room right now."
   },
   "sensors": {
-    "title": "Room sensors",
     "roomTemp": "Room temperature",
     "roomTempText": "SAT uses the average of the chosen sensors.",
-    "thermostat": "Include the thermostat",
-    "humidity": "Humidity",
+    "thermostat": "Thermostat connected to the OTGW",
     "windows": "Windows and doors",
     "outdoor": "Outdoor temperature",
     "weather": "Homey weather",
@@ -155,6 +155,9 @@
     "none": "None",
     "noDevices": "No devices found",
     "tooMany": "Choose up to __max__ sensors.",
-    "pvLoad": "Heat pump power use"
+    "pvLoad": "Heat pump power use",
+    "satText": "SAT is a smart thermostat in the OTGW. It controls your boiler instead of your own thermostat, often more efficiently.",
+    "useSat": "Use SAT",
+    "pageOutside": "Outside and sun"
   }
 }

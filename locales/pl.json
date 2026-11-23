@@ -23,6 +23,7 @@
     "start_gateway": "Broker MQTT lub bramka",
     "nav_next": "Dalej",
     "nav_previous": "Wstecz",
+    "nav_done": "Gotowe",
     "nav_close": "Zamknij"
   },
   "migrating": "Trwa migracja urządzenia. Proszę czekać!",
@@ -35,7 +36,7 @@
     "outOfRange": "Wartość jest poza ustawieniami min/maks",
     "notConnected": "MQTT nie jest połączony",
     "gatewayOffline": "OTGW jest offline",
-    "satDisabled": "Włącz SAT przez Napraw",
+    "satDisabled": "Twój OTGW nie ma SAT (wymagany firmware 2)",
     "thermostatInControl": "Sterowanie ogrzewaniem ustawiono na Termostat",
     "boilerNotSupported": "Twój kocioł tego nie obsługuje",
     "invalidNumber": "__label__: podaj wartość od __min__ do __max__",
@@ -44,7 +45,9 @@
     "externalTempOn": "MQTT/REST jako źródło temperatury wewnętrznej jest włączone w OTGW",
     "bleRoomTemp": "Czujnik BLE dostarcza temperaturę pokoju w OTGW",
     "multiAreaOn": "Multi-area jest włączony w OTGW",
-    "satDhwOn": "Standalone DHW control jest włączony w OTGW"
+    "satDhwOn": "Standalone DHW control jest włączony w OTGW",
+    "thermostatLink": "Termostat w Homey niedostępny",
+    "thermostatRefuses": "Termostat nie przyjmuje tego przez OTGW"
   },
   "status": {
     "brokerOffline": "Broker MQTT jest offline",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "Brak połączenia z kotłem"
   },
   "setup": {
-    "step_room": "Temperatura pokojowa",
-    "step_room_text": "Co Homey może robić z temperaturą pokojową.",
+    "step_room": "Temperatura docelowa",
     "step_sat": "SAT",
-    "step_sat_text": "SAT to inteligentny termostat w OTGW. Gdy jest włączony, steruje kotłem zamiast twojego termostatu.",
     "step_dhw": "Ciepła woda",
     "step_dhw_text": "Co Homey może robić z ciepłą wodą.",
     "step_boiler": "Kocioł",
     "step_boiler_text": "Co Homey może robić z kotłem.",
-    "room_target_temp_control": "Ustawiaj temperaturę pokojową",
-    "room_target_temp_control_info": "Zastępuje nastawę twojego termostatu.",
-    "room_target_temp_control_off": "Ustawianie temperatury pokojowej będzie dostępne, gdy termostat pokaże, że to obsługuje.",
-    "room_target_temp_min": "Najniższa temperatura pokojowa (°C)",
-    "room_target_temp_max": "Najwyższa temperatura pokojowa (°C)",
+    "room_target_via": "Steruj termostatem przez",
+    "room_target_via_info_sat": "Gdy SAT steruje ogrzewaniem, termostat podąża za SAT.",
+    "via_off": "Nie",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "Najniższa temperatura docelowa (°C)",
+    "room_target_temp_max": "Najwyższa temperatura docelowa (°C)",
     "room_target_temp_step": "Krok temperatury (°C)",
     "room_target_temp_step_info": "Krok temperatury docelowej w Homey.",
     "class_thermostat": "Pokaż jako termostat",
     "class_thermostat_info": "Homey traktuje OTGW jako termostat. Gdy steruje SAT, ustawia cel SAT.",
-    "sat_control": "Używaj SAT",
-    "sat_control_info": "Pokazuje SAT w Homey. Temperatura docelowa ustawia wtedy cel SAT.",
     "dhw_target_temp_control": "Ustawiaj temperaturę ciepłej wody",
     "dhw_target_temp_control_info": "Poniżej 60 °C istnieje ryzyko legionelli.",
     "dhw_target_temp_control_off": "Twój kocioł nie obsługuje ustawiania temperatury ciepłej wody.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "Nie każdy kocioł to obsługuje.",
     "boiler_target_temp_control": "Ustawiaj maks. temperaturę kotła",
     "boiler_target_temp_control_info": "Najwyższa temperatura wody, do której grzeje kocioł.",
-    "boiler_target_temp_control_sat_info": "Twój kocioł tego nie przyjmuje. Ogranicza wtedy tylko SAT.",
+    "boiler_target_temp_control_sat": "Maks. temperatura wody dla SAT",
+    "boiler_target_temp_control_sat_info": "Twój kocioł tego nie przyjmuje. Dotyczy tylko SAT.",
     "boiler_target_temp_control_off": "Twój kocioł nie obsługuje ustawiania maks. temperatury.",
     "boiler_target_temp_min": "Najniższa maks. temperatura kotła (°C)",
     "boiler_target_temp_max": "Najwyższa maks. temperatura kotła (°C)"
@@ -131,22 +132,21 @@
     "fallback_active": "SAT przejął sterowanie, bo utracono MQTT."
   },
   "warning": {
-    "commandDropped": "Polecenie niewykonane: __command__"
+    "commandDropped": "Polecenie niewykonane: __command__",
+    "thermostatLink": "Termostat w Homey nie przyjął celu."
   },
   "room": {
     "apiNotReady": "Homey wciąż się uruchamia. Spróbuj ponownie za minutę.",
-    "noSatGateway": "Najpierw dodaj OTGW i włącz SAT.",
+    "noSatGateway": "Najpierw dodaj OTGW z SAT (firmware 2).",
     "roomsFull": "Każdy OTGW może mieć maksymalnie __max__ pokoje.",
     "gatewayMissing": "Nie znaleziono OTGW",
     "linkMissing": "Termostat lub zawór niedostępny",
     "notUsed": "SAT obecnie nie używa tego pokoju."
   },
   "sensors": {
-    "title": "Czujniki pokoju",
     "roomTemp": "Temperatura pokoju",
     "roomTempText": "SAT używa średniej z wybranych czujników.",
-    "thermostat": "Uwzględnij termostat",
-    "humidity": "Wilgotność",
+    "thermostat": "Termostat podłączony do OTGW",
     "windows": "Okna i drzwi",
     "outdoor": "Temperatura zewnętrzna",
     "weather": "Pogoda Homey",
@@ -155,6 +155,9 @@
     "none": "Brak",
     "noDevices": "Nie znaleziono urządzeń",
     "tooMany": "Wybierz maksymalnie __max__ czujniki.",
-    "pvLoad": "Zużycie pompy ciepła"
+    "pvLoad": "Zużycie pompy ciepła",
+    "satText": "SAT to inteligentny termostat w OTGW. Steruje kotłem zamiast twojego termostatu, często oszczędniej.",
+    "useSat": "Używaj SAT",
+    "pageOutside": "Na zewnątrz i słońce"
   }
 }

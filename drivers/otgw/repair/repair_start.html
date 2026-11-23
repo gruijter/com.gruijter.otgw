@@ -7,7 +7,7 @@
 	<div class="otgw-nav-space"></div>
 	<div class="otgw-nav">
 		<button class="homey-button-transparent otgw-prev" id="startClose"></button>
-		<button class="homey-button-primary otgw-next" id="startNext"><span id="startNextText"></span><span class="homey-icon-arrow-right"></span></button>
+		<button class="homey-button-primary otgw-next" id="startNext"><span id="startNextText"></span><span class="homey-icon-arrow-right" id="startNextIcon"></span></button>
 	</div>
 </form>
 <style>
@@ -32,6 +32,11 @@
 		root.querySelector('#startClose').addEventListener('click', () => Homey.done());
 		const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
 		const set = root.querySelector('#choice');
+		const chosen = () => root.querySelector('input[name="choice"]:checked');
+		const updateNext = () => {
+			root.querySelector('#startNextText').textContent = Homey.__(chosen() ? 'repair.nav_next' : 'repair.nav_done');
+			root.querySelector('#startNextIcon').style.display = chosen() ? '' : 'none';
+		};
 		// The choices from the driver: broker or gateway, and each setup step.
 		Homey.emit('start_get').then(({ choices, saved }) => {
 			if (saved) {
@@ -39,21 +44,28 @@
 				note.textContent = Homey.__('repair.start_saved');
 				note.style.display = '';
 			}
+			// after a save nothing is chosen: the main button then closes the repair
 			choices.forEach((c, i) => {
 				const label = el('label', { className: 'homey-form-radio' });
-				label.appendChild(el('input', {
-					className: 'homey-form-radio-input', type: 'radio', name: 'choice', value: c.id, checked: i === 0,
-				}));
+				const input = el('input', {
+					className: 'homey-form-radio-input', type: 'radio', name: 'choice', value: c.id, checked: !saved && i === 0,
+				});
+				input.addEventListener('change', updateNext);
+				label.appendChild(input);
 				label.appendChild(el('span', { className: 'homey-form-radio-checkmark' }));
 				label.appendChild(el('span', { className: 'homey-form-radio-text', textContent: c.label }));
 				set.appendChild(label);
 			});
+			updateNext();
 		}).catch((error) => Homey.alert(error.message || error, 'error'))
 			.finally(() => Homey.hideLoadingOverlay());
 
 		root.querySelector('#startNext').addEventListener('click', () => {
-			const checked = root.querySelector('input[name="choice"]:checked');
-			if (!checked) return;
+			const checked = chosen();
+			if (!checked) {
+				Homey.done();
+				return;
+			}
 			Homey.emit('start_set', checked.value).then((view) => Homey.showView(view))
 				.catch((error) => Homey.alert(error.message || error, 'error'));
 		});

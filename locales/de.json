@@ -23,6 +23,7 @@
     "start_gateway": "MQTT-Broker oder Gateway",
     "nav_next": "Weiter",
     "nav_previous": "Zurück",
+    "nav_done": "Fertig",
     "nav_close": "Schließen"
   },
   "migrating": "Gerät wird migriert. Bitte warten!",
@@ -35,7 +36,7 @@
     "outOfRange": "Wert liegt außerhalb der Min/Max-Einstellungen",
     "notConnected": "MQTT ist nicht verbunden",
     "gatewayOffline": "OTGW ist offline",
-    "satDisabled": "Schalte SAT über Reparieren ein",
+    "satDisabled": "Dein OTGW hat kein SAT (Firmware 2 nötig)",
     "thermostatInControl": "Heizungsregelung steht auf Thermostat",
     "boilerNotSupported": "Dein Kessel unterstützt das nicht",
     "invalidNumber": "__label__: gib einen Wert von __min__ bis __max__ ein",
@@ -44,7 +45,9 @@
     "externalTempOn": "MQTT/REST als Innentemperaturquelle ist im OTGW eingeschaltet",
     "bleRoomTemp": "Ein BLE-Sensor liefert im OTGW die Raumtemperatur",
     "multiAreaOn": "Multi-area ist im OTGW eingeschaltet",
-    "satDhwOn": "Standalone DHW control ist im OTGW eingeschaltet"
+    "satDhwOn": "Standalone DHW control ist im OTGW eingeschaltet",
+    "thermostatLink": "Thermostat in Homey nicht verfügbar",
+    "thermostatRefuses": "Dein Thermostat nimmt dies über OTGW nicht an"
   },
   "status": {
     "brokerOffline": "MQTT-Broker ist offline",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "Keine Verbindung zum Kessel"
   },
   "setup": {
-    "step_room": "Raumtemperatur",
-    "step_room_text": "Was Homey mit der Raumtemperatur tun darf.",
+    "step_room": "Zieltemperatur",
     "step_sat": "SAT",
-    "step_sat_text": "SAT ist das smarte Thermostat im OTGW. Wenn es an ist, regelt es den Kessel statt deines Thermostats.",
     "step_dhw": "Warmwasser",
     "step_dhw_text": "Was Homey mit dem Warmwasser tun darf.",
     "step_boiler": "Kessel",
     "step_boiler_text": "Was Homey mit dem Kessel tun darf.",
-    "room_target_temp_control": "Raumtemperatur einstellen",
-    "room_target_temp_control_info": "Überschreibt den Sollwert deines Thermostats.",
-    "room_target_temp_control_off": "Raumtemperatur einstellen wird angeboten, sobald dein Thermostat zeigt, dass es das unterstützt.",
-    "room_target_temp_min": "Niedrigste Raumtemperatur (°C)",
-    "room_target_temp_max": "Höchste Raumtemperatur (°C)",
+    "room_target_via": "Thermostat bedienen über",
+    "room_target_via_info_sat": "Wenn SAT die Heizung regelt, folgt dein Thermostat SAT.",
+    "via_off": "Nicht",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "Niedrigste Zieltemperatur (°C)",
+    "room_target_temp_max": "Höchste Zieltemperatur (°C)",
     "room_target_temp_step": "Temperaturschritt (°C)",
     "room_target_temp_step_info": "Schritt der Zieltemperatur in Homey.",
     "class_thermostat": "Als Thermostat anzeigen",
     "class_thermostat_info": "Homey behandelt den OTGW als Thermostat. Wenn SAT regelt, stellt es das SAT-Ziel ein.",
-    "sat_control": "SAT verwenden",
-    "sat_control_info": "Zeigt SAT in Homey. Die Zieltemperatur stellt dann das SAT-Ziel ein.",
     "dhw_target_temp_control": "Warmwassertemperatur einstellen",
     "dhw_target_temp_control_info": "Unter 60 °C besteht Legionellengefahr.",
     "dhw_target_temp_control_off": "Dein Kessel unterstützt das Einstellen der Warmwassertemperatur nicht.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "Nicht jeder Kessel unterstützt das.",
     "boiler_target_temp_control": "Max. Kesseltemperatur einstellen",
     "boiler_target_temp_control_info": "Die höchste Wassertemperatur, auf die der Kessel heizt.",
-    "boiler_target_temp_control_sat_info": "Dein Kessel akzeptiert das nicht. Es begrenzt dann nur SAT.",
+    "boiler_target_temp_control_sat": "Max. Wassertemperatur für SAT",
+    "boiler_target_temp_control_sat_info": "Dein Heizkessel nimmt dies nicht an. Es gilt nur für SAT.",
     "boiler_target_temp_control_off": "Dein Kessel unterstützt das Einstellen der Max.-Temperatur nicht.",
     "boiler_target_temp_min": "Niedrigste Max.-Kesseltemperatur (°C)",
     "boiler_target_temp_max": "Höchste Max.-Kesseltemperatur (°C)"
@@ -131,22 +132,21 @@
     "fallback_active": "SAT hat übernommen, weil MQTT ausgefallen ist."
   },
   "warning": {
-    "commandDropped": "Befehl nicht ausgeführt: __command__"
+    "commandDropped": "Befehl nicht ausgeführt: __command__",
+    "thermostatLink": "Das Thermostat in Homey hat das Ziel nicht übernommen."
   },
   "room": {
     "apiNotReady": "Homey startet noch. Versuche es in einer Minute erneut.",
-    "noSatGateway": "Füge zuerst ein OTGW hinzu und schalte SAT ein.",
+    "noSatGateway": "Füge zuerst ein OTGW mit SAT hinzu (Firmware 2).",
     "roomsFull": "Jedes OTGW kann bis zu __max__ Räume haben.",
     "gatewayMissing": "OTGW nicht gefunden",
     "linkMissing": "Thermostat oder Ventil nicht verfügbar",
     "notUsed": "SAT nutzt diesen Raum gerade nicht."
   },
   "sensors": {
-    "title": "Raumsensoren",
     "roomTemp": "Raumtemperatur",
     "roomTempText": "SAT nutzt den Durchschnitt der gewählten Sensoren.",
-    "thermostat": "Thermostat einbeziehen",
-    "humidity": "Luftfeuchtigkeit",
+    "thermostat": "Am OTGW angeschlossenes Thermostat",
     "windows": "Fenster und Türen",
     "outdoor": "Außentemperatur",
     "weather": "Homey-Wetter",
@@ -155,6 +155,9 @@
     "none": "Keine",
     "noDevices": "Keine Geräte gefunden",
     "tooMany": "Wähle höchstens __max__ Sensoren.",
-    "pvLoad": "Verbrauch Wärmepumpe"
+    "pvLoad": "Verbrauch Wärmepumpe",
+    "satText": "SAT ist ein smartes Thermostat im OTGW. Es regelt deinen Kessel statt deines eigenen Thermostats, oft sparsamer.",
+    "useSat": "SAT verwenden",
+    "pageOutside": "Außen und Sonne"
   }
 }

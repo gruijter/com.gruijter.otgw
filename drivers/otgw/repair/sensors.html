@@ -1,39 +1,41 @@
 <form class="homey-form" onsubmit="return false;" data-view="sensors">
-	<fieldset class="homey-form-fieldset">
-		<legend class="homey-form-legend" data-i18n="sensors.roomTemp"></legend>
+	<div data-page="0" data-title="setup.step_sat">
+		<p class="homey-subtitle" data-i18n="sensors.satText"></p>
+		<fieldset class="homey-form-checkbox-set" data-part="useSat"></fieldset>
+	</div>
+	<div data-page="1" data-title="sensors.roomTemp">
 		<p class="homey-subtitle" data-i18n="sensors.roomTempText"></p>
 		<fieldset class="homey-form-checkbox-set" data-part="thermostat"></fieldset>
 		<fieldset class="homey-form-checkbox-set" data-part="temps"></fieldset>
-	</fieldset>
-	<fieldset class="homey-form-fieldset">
-		<legend class="homey-form-legend" data-i18n="sensors.humidity"></legend>
-		<div class="homey-form-group"><select class="homey-form-select" data-part="humidity"></select></div>
-	</fieldset>
-	<fieldset class="homey-form-fieldset">
-		<legend class="homey-form-legend" data-i18n="sensors.windows"></legend>
+	</div>
+	<div data-page="2" data-title="sensors.windows">
 		<fieldset class="homey-form-checkbox-set" data-part="windows"></fieldset>
-	</fieldset>
-	<fieldset class="homey-form-fieldset">
-		<legend class="homey-form-legend" data-i18n="sensors.outdoor"></legend>
-		<div class="homey-form-group"><select class="homey-form-select" data-part="outdoor"></select></div>
-	</fieldset>
-	<fieldset class="homey-form-fieldset">
-		<legend class="homey-form-legend" data-i18n="sensors.pv"></legend>
-		<p class="homey-subtitle" data-i18n="sensors.pvText"></p>
-		<div class="homey-form-group"><select class="homey-form-select" data-part="pv"></select></div>
-		<div class="homey-form-group">
-			<label class="homey-form-label" data-i18n="sensors.pvLoad"></label>
-			<select class="homey-form-select" data-part="pvLoad"></select>
-		</div>
-	</fieldset>
+	</div>
+	<div data-page="3" data-title="sensors.pageOutside">
+		<fieldset class="homey-form-fieldset">
+			<legend class="homey-form-legend" data-i18n="sensors.outdoor"></legend>
+			<div class="homey-form-group"><select class="homey-form-select" data-part="outdoor"></select></div>
+		</fieldset>
+		<fieldset class="homey-form-fieldset">
+			<legend class="homey-form-legend" data-i18n="sensors.pv"></legend>
+			<p class="homey-subtitle" data-i18n="sensors.pvText"></p>
+			<div class="homey-form-group"><select class="homey-form-select" data-part="pv"></select></div>
+			<div class="homey-form-group">
+				<label class="homey-form-label" data-i18n="sensors.pvLoad"></label>
+				<select class="homey-form-select" data-part="pvLoad"></select>
+			</div>
+		</fieldset>
+	</div>
 	<div class="otgw-nav-space"></div>
 	<div class="otgw-nav">
 		<button class="homey-button-transparent otgw-prev" data-part="back"><span class="homey-icon-arrow-left"></span><span data-part="backText"></span></button>
-		<button class="homey-button-primary otgw-next" data-part="save"></button>
+		<button class="homey-button-primary otgw-next" data-part="next"><span data-part="nextText"></span><span class="homey-icon-arrow-right" data-part="nextIcon"></span></button>
 	</div>
 </form>
 <style>
-	/* Previous and Save fixed at the bottom, like Homey's own views (no Homey class for it). */
+	/* Pages of this view. No Homey class hides with priority over its display. */
+	.sensors-page-off { display: none !important; }
+	/* Previous and Next fixed at the bottom, like Homey's own views (no Homey class for it). */
 	.otgw-nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: var(--homey-su-2); background: var(--homey-color-white); }
 	.otgw-prev { padding-left: 0; color: var(--homey-color-mono-60); }
 	.otgw-next { width: 50%; }
@@ -41,26 +43,27 @@
 </style>
 
 <script>
-	// Homey devices that feed SAT for the OTGW's own room (lib/MainRoom.js).
+	// SAT on or off (sat/enabled), then the Homey devices that feed SAT for the OTGW's own room (lib/MainRoom.js),
+	// one screen per group. With SAT off it saves right away.
 	// Own scope and its own form: the views of a repair session share one document.
 	(() => {
 		const forms = document.querySelectorAll('form[data-view="sensors"]');
 		const root = forms[forms.length - 1];
 		const part = (name) => root.querySelector(`[data-part="${name}"]`);
 		const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
-		Homey.setTitle(Homey.__('sensors.title'));
 		root.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = Homey.__(e.dataset.i18n); });
 		part('backText').textContent = Homey.__('repair.nav_previous');
-		part('save').textContent = Homey.__('repair.save');
 
 		const checkbox = (box, name, value, text, checked) => {
 			const label = el('label', { className: 'homey-form-checkbox' });
-			label.appendChild(el('input', {
+			const input = el('input', {
 				className: 'homey-form-checkbox-input', type: 'checkbox', name, value, checked,
-			}));
+			});
+			label.appendChild(input);
 			label.appendChild(el('span', { className: 'homey-form-checkbox-checkmark' }));
 			label.appendChild(el('span', { className: 'homey-form-checkbox-text', textContent: text }));
 			box.appendChild(label);
+			return input;
 		};
 		const checkboxes = (box, devices, chosen) => {
 			if (!devices.length) box.appendChild(el('p', { className: 'homey-subtitle', textContent: Homey.__('sensors.noDevices') }));
@@ -73,34 +76,63 @@
 		const idOf = (link) => (link && link.id) || link || '';
 		const checked = (name) => [...root.querySelectorAll(`input[name="${name}"]:checked`)].map((i) => i.value);
 
+		const pages = [...root.querySelectorAll('[data-page]')];
+		let page = 0;
+		let useSat = null;
+		const last = () => page === pages.length - 1 || !useSat.checked;
+		const showPage = () => {
+			pages.forEach((p, i) => p.classList.toggle('sensors-page-off', i !== page));
+			Homey.setTitle(Homey.__(pages[page].dataset.title));
+			part('nextText').textContent = Homey.__(last() ? 'repair.save' : 'repair.nav_next');
+			part('nextIcon').style.display = last() ? 'none' : '';
+			window.scrollTo(0, 0);
+		};
+
 		Homey.emit('sensors_get').then(({
-			config, temps, humidity, windows, meters, loads,
+			satEnabled, config, temps, windows, meters, loads,
 		}) => {
+			useSat = checkbox(part('useSat'), 'useSat', 'on', Homey.__('sensors.useSat'), satEnabled === true);
+			useSat.addEventListener('change', showPage);
 			checkbox(part('thermostat'), 'thermostat', 'on', Homey.__('sensors.thermostat'), config.thermostat !== false);
 			checkboxes(part('temps'), temps, config.temps || []);
-			select(part('humidity'), [none, ...humidity], idOf(config.humidity));
 			checkboxes(part('windows'), windows, config.windows || []);
 			select(part('outdoor'), [none, { id: 'weather', name: Homey.__('sensors.weather') }, ...temps], idOf(config.outdoor));
 			select(part('pv'), [none, ...meters], idOf(config.pv));
 			select(part('pvLoad'), [none, ...loads], idOf(config.pvLoad));
+			showPage();
 		}).catch((error) => Homey.alert(error.message || error, 'error'))
 			.finally(() => Homey.hideLoadingOverlay());
 
-		part('back').addEventListener('click', () => Homey.showView('repair_start'));
-		part('save').addEventListener('click', async () => {
-			const button = part('save');
+		part('back').addEventListener('click', () => {
+			if (page === 0) {
+				Homey.showView('repair_start');
+				return;
+			}
+			page -= 1;
+			showPage();
+		});
+
+		part('next').addEventListener('click', async () => {
+			if (!useSat) return;
+			if (!last()) {
+				page += 1;
+				showPage();
+				return;
+			}
+			const button = part('next');
 			if (button.classList.contains('is-loading')) return;
 			button.classList.add('is-loading');
 			try {
-				await Homey.emit('sensors_set', {
+				// with SAT off only that is saved; the chosen devices stay for when SAT is on again
+				await Homey.emit('sensors_set', useSat.checked ? {
+					satEnabled: true,
 					thermostat: checked('thermostat').length > 0,
 					temps: checked('temps'),
-					humidity: part('humidity').value || null,
 					windows: checked('windows'),
 					outdoor: part('outdoor').value || null,
 					pv: part('pv').value || null,
 					pvLoad: part('pvLoad').value || null,
-				});
+				} : { satEnabled: false });
 				Homey.showView('repair_start');
 			} catch (error) {
 				button.classList.remove('is-loading');

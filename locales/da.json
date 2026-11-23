@@ -23,6 +23,7 @@
     "start_gateway": "MQTT-broker eller gateway",
     "nav_next": "Næste",
     "nav_previous": "Forrige",
+    "nav_done": "Færdig",
     "nav_close": "Luk"
   },
   "migrating": "Enheden migreres. Vent venligst!",
@@ -35,7 +36,7 @@
     "outOfRange": "Værdien er uden for min/maks-indstillingerne",
     "notConnected": "MQTT er ikke forbundet",
     "gatewayOffline": "OTGW er offline",
-    "satDisabled": "Slå SAT til via Reparer",
+    "satDisabled": "Din OTGW har ikke SAT (firmware 2 kræves)",
     "thermostatInControl": "Varmestyring er indstillet til Termostat",
     "boilerNotSupported": "Din kedel understøtter ikke dette",
     "invalidNumber": "__label__: angiv en værdi fra __min__ til __max__",
@@ -44,7 +45,9 @@
     "externalTempOn": "MQTT/REST som indetemperaturkilde er slået til i OTGW",
     "bleRoomTemp": "En BLE-sensor leverer rumtemperaturen i OTGW",
     "multiAreaOn": "Multi-area er slået til i OTGW",
-    "satDhwOn": "Standalone DHW control er slået til i OTGW"
+    "satDhwOn": "Standalone DHW control er slået til i OTGW",
+    "thermostatLink": "Termostat i Homey ikke tilgængelig",
+    "thermostatRefuses": "Din termostat accepterer ikke dette via OTGW"
   },
   "status": {
     "brokerOffline": "MQTT-broker er offline",
@@ -52,25 +55,22 @@
     "boilerLinkLost": "Ingen forbindelse med kedlen"
   },
   "setup": {
-    "step_room": "Rumtemperatur",
-    "step_room_text": "Hvad Homey må gøre med rumtemperaturen.",
+    "step_room": "Måltemperatur",
     "step_sat": "SAT",
-    "step_sat_text": "SAT er den smarte termostat i OTGW. Når den er tændt, styrer den kedlen i stedet for din termostat.",
     "step_dhw": "Varmt vand",
     "step_dhw_text": "Hvad Homey må gøre med det varme vand.",
     "step_boiler": "Kedel",
     "step_boiler_text": "Hvad Homey må gøre med kedlen.",
-    "room_target_temp_control": "Indstil rumtemperaturen",
-    "room_target_temp_control_info": "Overskriver din termostats setpunkt.",
-    "room_target_temp_control_off": "Indstilling af rumtemperaturen tilbydes, når din termostat viser, at den understøtter det.",
-    "room_target_temp_min": "Laveste rumtemperatur (°C)",
-    "room_target_temp_max": "Højeste rumtemperatur (°C)",
+    "room_target_via": "Betjen termostat via",
+    "room_target_via_info_sat": "Når SAT styrer varmen, følger din termostat SAT.",
+    "via_off": "Ikke",
+    "via_otgw": "OTGW",
+    "room_target_temp_min": "Laveste måltemperatur (°C)",
+    "room_target_temp_max": "Højeste måltemperatur (°C)",
     "room_target_temp_step": "Temperaturtrin (°C)",
     "room_target_temp_step_info": "Trin for måltemperaturen i Homey.",
     "class_thermostat": "Vis som termostat",
     "class_thermostat_info": "Homey behandler OTGW som en termostat. Når SAT styrer, indstiller den SAT-målet.",
-    "sat_control": "Brug SAT",
-    "sat_control_info": "Viser SAT i Homey. Måltemperaturen indstiller så SAT-målet.",
     "dhw_target_temp_control": "Indstil varmtvandstemperaturen",
     "dhw_target_temp_control_info": "Under 60 °C er der risiko for legionella.",
     "dhw_target_temp_control_off": "Din kedel understøtter ikke indstilling af varmtvandstemperaturen.",
@@ -80,7 +80,8 @@
     "dhw_block_control_info": "Ikke alle kedler understøtter dette.",
     "boiler_target_temp_control": "Indstil maks. kedeltemperatur",
     "boiler_target_temp_control_info": "Den højeste vandtemperatur, kedlen varmer op til.",
-    "boiler_target_temp_control_sat_info": "Din kedel accepterer ikke dette. Det begrænser så kun SAT.",
+    "boiler_target_temp_control_sat": "Maks. vandtemperatur for SAT",
+    "boiler_target_temp_control_sat_info": "Din kedel accepterer ikke dette. Det gælder kun for SAT.",
     "boiler_target_temp_control_off": "Din kedel understøtter ikke indstilling af maks. temperatur.",
     "boiler_target_temp_min": "Laveste maks. kedeltemperatur (°C)",
     "boiler_target_temp_max": "Højeste maks. kedeltemperatur (°C)"
@@ -131,22 +132,21 @@
     "fallback_active": "SAT har overtaget, fordi MQTT faldt ud."
   },
   "warning": {
-    "commandDropped": "Kommando ikke udført: __command__"
+    "commandDropped": "Kommando ikke udført: __command__",
+    "thermostatLink": "Termostaten i Homey tog ikke målet."
   },
   "room": {
     "apiNotReady": "Homey starter stadig. Prøv igen om et minut.",
-    "noSatGateway": "Tilføj først en OTGW og slå SAT til.",
+    "noSatGateway": "Tilføj først en OTGW med SAT (firmware 2).",
     "roomsFull": "Hver OTGW kan have op til __max__ rum.",
     "gatewayMissing": "OTGW ikke fundet",
     "linkMissing": "Termostat eller ventil ikke tilgængelig",
     "notUsed": "SAT bruger ikke dette rum lige nu."
   },
   "sensors": {
-    "title": "Rumsensorer",
     "roomTemp": "Rumtemperatur",
     "roomTempText": "SAT bruger gennemsnittet af de valgte sensorer.",
-    "thermostat": "Medtag termostaten",
-    "humidity": "Luftfugtighed",
+    "thermostat": "Termostat tilsluttet OTGW",
     "windows": "Vinduer og døre",
     "outdoor": "Udetemperatur",
     "weather": "Homey-vejr",
@@ -155,6 +155,9 @@
     "none": "Ingen",
     "noDevices": "Ingen enheder fundet",
     "tooMany": "Vælg højst __max__ sensorer.",
-    "pvLoad": "Varmepumpens forbrug"
+    "pvLoad": "Varmepumpens forbrug",
+    "satText": "SAT er en smart termostat i OTGW. Den styrer din kedel i stedet for din egen termostat, ofte mere økonomisk.",
+    "useSat": "Brug SAT",
+    "pageOutside": "Ude og sol"
   }
 }
