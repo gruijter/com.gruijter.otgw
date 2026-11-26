@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey indstiller termostaten via OTGW, indtil termostatens næste skift.",
     "via_device_info": "Homey indstiller termostaten via denne enhed.",
     "step_sat_text": "SAT er en smart termostat i OTGW. Den styrer din kedel i stedet for din egen termostat, ofte mere økonomisk.",
-    "sat_enable": "Brug SAT"
+    "sat_enable": "Brug SAT",
+    "step_done": "Næsten færdig",
+    "step_done_text": "Værdier vises, så snart de ændrer sig. Det kan tage lang tid."
   },
   "settings_view": {
     "on": "Til",

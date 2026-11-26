@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey stellt dein Thermostat über OTGW ein, bis zum nächsten Schaltpunkt des Thermostats.",
     "via_device_info": "Homey stellt dein Thermostat über dieses Gerät ein.",
     "step_sat_text": "SAT ist ein smartes Thermostat im OTGW. Es regelt deinen Kessel statt deines eigenen Thermostats, oft sparsamer.",
-    "sat_enable": "SAT verwenden"
+    "sat_enable": "SAT verwenden",
+    "step_done": "Fast fertig",
+    "step_done_text": "Werte erscheinen, sobald sie sich ändern. Das kann lange dauern."
   },
   "settings_view": {
     "on": "An",

@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey règle votre thermostat via l'OTGW, jusqu'au prochain changement programmé du thermostat.",
     "via_device_info": "Homey règle votre thermostat via cet appareil.",
     "step_sat_text": "SAT est un thermostat intelligent dans l'OTGW. Il pilote votre chaudière à la place de votre thermostat, souvent plus économiquement.",
-    "sat_enable": "Utiliser SAT"
+    "sat_enable": "Utiliser SAT",
+    "step_done": "Presque terminé",
+    "step_done_text": "Les valeurs apparaissent dès qu'elles changent. Cela peut prendre longtemps."
   },
   "settings_view": {
     "on": "Activé",

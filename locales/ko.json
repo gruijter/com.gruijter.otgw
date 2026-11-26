@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey가 OTGW를 통해 온도조절기를 설정하며, 다음 예약 변경까지 유지됩니다.",
     "via_device_info": "Homey가 이 기기를 통해 온도조절기를 설정합니다.",
     "step_sat_text": "SAT는 OTGW의 스마트 온도조절기입니다. 기존 온도조절기 대신 보일러를 제어하며, 대개 더 효율적입니다.",
-    "sat_enable": "SAT 사용"
+    "sat_enable": "SAT 사용",
+    "step_done": "거의 완료",
+    "step_done_text": "값은 변경되는 즉시 표시됩니다. 오래 걸릴 수 있습니다."
   },
   "settings_view": {
     "on": "켜짐",

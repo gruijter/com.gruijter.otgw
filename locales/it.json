@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey imposta il termostato via OTGW, fino al prossimo cambio programmato del termostato.",
     "via_device_info": "Homey imposta il termostato tramite questo dispositivo.",
     "step_sat_text": "SAT è un termostato intelligente nell'OTGW. Regola la caldaia al posto del tuo termostato, spesso in modo più efficiente.",
-    "sat_enable": "Usa SAT"
+    "sat_enable": "Usa SAT",
+    "step_done": "Quasi fatto",
+    "step_done_text": "I valori compaiono appena cambiano. Può richiedere molto tempo."
   },
   "settings_view": {
     "on": "Attivo",

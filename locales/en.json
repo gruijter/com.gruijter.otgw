@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey sets your thermostat via the OTGW, until its next scheduled change.",
     "via_device_info": "Homey sets your thermostat via this device.",
     "step_sat_text": "SAT is a smart thermostat in the OTGW. It controls your boiler instead of your own thermostat, often more efficiently.",
-    "sat_enable": "Use SAT"
+    "sat_enable": "Use SAT",
+    "step_done": "Almost done",
+    "step_done_text": "Values appear as soon as they change. This can take a long time."
   },
   "settings_view": {
     "on": "On",

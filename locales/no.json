@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey stiller termostaten via OTGW, til termostatens neste skift.",
     "via_device_info": "Homey stiller termostaten via denne enheten.",
     "step_sat_text": "SAT er en smart termostat i OTGW. Den styrer kjelen i stedet for termostaten din, ofte mer økonomisk.",
-    "sat_enable": "Bruk SAT"
+    "sat_enable": "Bruk SAT",
+    "step_done": "Nesten ferdig",
+    "step_done_text": "Verdier vises så snart de endres. Dette kan ta lang tid."
   },
   "settings_view": {
     "on": "På",

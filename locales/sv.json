@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey ställer in termostaten via OTGW, till termostatens nästa schemalagda ändring.",
     "via_device_info": "Homey ställer in termostaten via den här enheten.",
     "step_sat_text": "SAT är en smart termostat i OTGW. Den styr din panna i stället för din egen termostat, ofta snålare.",
-    "sat_enable": "Använd SAT"
+    "sat_enable": "Använd SAT",
+    "step_done": "Nästan klart",
+    "step_done_text": "Värden visas så fort de ändras. Det kan ta lång tid."
   },
   "settings_view": {
     "on": "På",

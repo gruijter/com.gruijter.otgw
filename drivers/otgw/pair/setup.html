@@ -143,7 +143,10 @@
 			pages = [];
 			steps.forEach((st) => {
 				const all = blocks(st);
-				if (!all.length) return;
+				if (!all.length) {
+					if (st.text) pages.push({ step: st, list: [] }); // a step with only its text
+					return;
+				}
 				let i = 0;
 				while (i < all.length) {
 					const list = [all[i]];

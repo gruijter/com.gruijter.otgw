@@ -88,7 +88,9 @@
     "via_otgw_info": "Homey zet je thermostaat via de OTGW, tot het volgende schakelmoment van je thermostaat.",
     "via_device_info": "Homey zet je thermostaat via dit apparaat.",
     "step_sat_text": "SAT is een slimme thermostaat in de OTGW. Hij regelt je ketel in plaats van je eigen thermostaat, en vaak zuiniger.",
-    "sat_enable": "SAT gebruiken"
+    "sat_enable": "SAT gebruiken",
+    "step_done": "Bijna klaar",
+    "step_done_text": "Waarden verschijnen zodra ze veranderen. Dit kan lang duren."
   },
   "settings_view": {
     "on": "Aan",
