@@ -144,8 +144,7 @@
   },
   "room": {
     "introTitle": "Dodatkowa strefa SAT",
-    "introText": "Dodatkowa strefa dodaje pomieszczenie z własnym termostatem lub zaworem grzejnika. Jest zimniejsze niż cel? Wtedy SAT podgrzewa mocniej wodę w kotle i grzeje, aż pomieszczenie będzie ciepłe.",
-    "introNext": "Wybierz termostat lub zawór na następnym ekranie. Każdy OTGW może mieć do 4 stref.",
+    "introText": "Dodaj pokój z własnym termostatem lub zaworem. SAT grzeje wtedy, aż ten pokój też będzie ciepły.",
     "introNoSat": "Strefy wymagają SAT, który jest w oprogramowaniu OTGW 2.",
     "satOff": "SAT jest teraz wyłączony. Strefy działają tylko, gdy Sterowanie ogrzewaniem jest ustawione na SAT.",
     "apiNotReady": "Homey wciąż się uruchamia. Spróbuj ponownie za minutę.",
@@ -153,7 +152,14 @@
     "roomsFull": "Każdy OTGW może mieć do __max__ stref.",
     "gatewayMissing": "Nie znaleziono OTGW",
     "linkMissing": "Termostat lub zawór niedostępny",
-    "notUsed": "SAT nie używa teraz tej strefy."
+    "notUsed": "SAT nie używa teraz tej strefy.",
+    "clash": "Inne źródło wysyła inne wartości do tej strefy.",
+    "zonesTitle": "Wybierz strefę",
+    "zoneFree": "wolna",
+    "followName": "Strefa __zone__ (inne źródło)",
+    "otherSource": "Inne źródło",
+    "sourceMissing": "Inne źródło nie wysyła danych do tej strefy.",
+    "zoneLabel": "Strefa __zone__"
   },
   "sensors": {
     "roomTemp": "Temperatura pokoju",

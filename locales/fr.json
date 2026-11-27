@@ -144,8 +144,7 @@
   },
   "room": {
     "introTitle": "Zone SAT supplémentaire",
-    "introText": "Une zone supplémentaire ajoute une pièce avec son propre thermostat ou sa vanne de radiateur. La pièce est plus froide que la consigne ? SAT chauffe alors davantage l'eau de la chaudière et continue jusqu'à ce que la pièce soit chaude.",
-    "introNext": "Choisissez le thermostat ou la vanne à l'écran suivant. Chaque OTGW peut avoir jusqu'à 4 zones.",
+    "introText": "Ajoute une pièce avec son propre thermostat ou sa vanne. SAT chauffe alors jusqu'à ce que cette pièce soit chaude aussi.",
     "introNoSat": "Les zones nécessitent SAT, fourni avec le firmware 2 de l'OTGW.",
     "satOff": "SAT est désactivé. Les zones ne fonctionnent que si Régulation du chauffage est sur SAT.",
     "apiNotReady": "Homey démarre encore. Réessayez dans une minute.",
@@ -153,7 +152,14 @@
     "roomsFull": "Chaque OTGW peut avoir jusqu'à __max__ zones.",
     "gatewayMissing": "OTGW introuvable",
     "linkMissing": "Thermostat ou vanne indisponible",
-    "notUsed": "SAT n'utilise pas cette zone pour le moment."
+    "notUsed": "SAT n'utilise pas cette zone pour le moment.",
+    "clash": "Une autre source envoie d'autres valeurs à cette zone.",
+    "zonesTitle": "Choisir une zone",
+    "zoneFree": "libre",
+    "followName": "Zone __zone__ (autre source)",
+    "otherSource": "Autre source",
+    "sourceMissing": "L'autre source n'envoie pas de données à cette zone.",
+    "zoneLabel": "Zone __zone__"
   },
   "sensors": {
     "roomTemp": "Température de la pièce",

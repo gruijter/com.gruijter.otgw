@@ -144,8 +144,7 @@
   },
   "room": {
     "introTitle": "Zona SAT extra",
-    "introText": "Una zona extra añade una habitación con su propio termostato o válvula de radiador. ¿Está más fría que su objetivo? Entonces SAT calienta más el agua de la caldera y sigue calentando hasta que la habitación esté caliente.",
-    "introNext": "Elige el termostato o la válvula en la siguiente pantalla. Cada OTGW puede tener hasta 4 zonas.",
+    "introText": "Añade una habitación con su propio termostato o válvula. SAT calienta hasta que esa habitación también esté caliente.",
     "introNoSat": "Las zonas necesitan SAT, que viene con el firmware 2 del OTGW.",
     "satOff": "SAT está apagado ahora. Las zonas solo funcionan cuando Control de calefacción está en SAT.",
     "apiNotReady": "Homey aún se está iniciando. Inténtalo de nuevo en un minuto.",
@@ -153,7 +152,14 @@
     "roomsFull": "Cada OTGW puede tener hasta __max__ zonas.",
     "gatewayMissing": "OTGW no encontrado",
     "linkMissing": "Termostato o válvula no disponible",
-    "notUsed": "SAT no usa esta zona ahora."
+    "notUsed": "SAT no usa esta zona ahora.",
+    "clash": "Otra fuente envía otros valores a esta zona.",
+    "zonesTitle": "Elige una zona",
+    "zoneFree": "libre",
+    "followName": "Zona __zone__ (otra fuente)",
+    "otherSource": "Otra fuente",
+    "sourceMissing": "La otra fuente no envía datos a esta zona.",
+    "zoneLabel": "Zona __zone__"
   },
   "sensors": {
     "roomTemp": "Temperatura ambiente",

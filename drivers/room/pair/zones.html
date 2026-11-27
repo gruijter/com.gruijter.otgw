@@ -1,0 +1,93 @@
+<form class="homey-form" onsubmit="return false;" data-view="zones">
+	<p class="homey-subtitle" data-part="intro"></p>
+	<p class="homey-subtitle" data-part="note"></p>
+	<div data-part="gateways"></div>
+	<div class="zones-nav-space"></div>
+	<div class="zones-nav">
+		<button class="homey-button-primary zones-next is-loading is-disabled" data-part="next" disabled><span data-part="nextText"></span><span class="homey-icon-arrow-right"></span></button>
+	</div>
+</form>
+<style>
+	/* Next fixed at the bottom, as in the OTGW pairing (no Homey class for it). */
+	.zones-nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: flex-end; padding: var(--homey-su-2); background: var(--homey-color-white); }
+	.zones-next { width: 50%; }
+	.zones-nav-space { height: 88px; }
+	.zones-state { color: var(--homey-color-mono-60); }
+</style>
+
+<script>
+	// Own scope and parts looked up in its own form: the views of a pairing session share one document.
+	(() => {
+		const forms = document.querySelectorAll('form[data-view="zones"]');
+		const root = forms[forms.length - 1];
+		const part = (name) => root.querySelector(`[data-part="${name}"]`);
+		const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+		const next = part('next');
+		Homey.setTitle(Homey.__('room.introTitle'));
+		part('intro').textContent = Homey.__('room.introText');
+		part('nextText').textContent = Homey.__('repair.nav_next');
+
+		const stateText = (z) => {
+			if (z.state === 'own') return z.room;
+			if (z.state === 'foreign') return Homey.__('room.otherSource');
+			return Homey.__('room.zoneFree');
+		};
+
+		const enable = () => {
+			next.disabled = false;
+			next.classList.remove('is-disabled');
+		};
+
+		(async () => {
+			// noSat: nothing to pair, the button closes; satOff: pairing can go on, with a note
+			const status = await Homey.emit('status').catch(() => 'ok');
+			const note = { noSat: 'room.introNoSat', satOff: 'room.satOff' }[status];
+			part('note').textContent = note ? Homey.__(note) : '';
+			part('note').style.display = note ? '' : 'none';
+			if (status === 'noSat') {
+				part('nextText').textContent = Homey.__('repair.nav_close');
+				next.onclick = () => Homey.done();
+				enable();
+			} else {
+				const gateways = await Homey.emit('zones').catch(() => []);
+				gateways.forEach((gw) => {
+					const set = el('fieldset', { className: 'homey-form-radio-set' });
+					set.appendChild(el('legend', {
+						className: 'homey-form-radio-set-title',
+						textContent: gateways.length > 1 ? gw.name : Homey.__('room.zonesTitle'),
+					}));
+					gw.zones.forEach((z) => {
+						const label = el('label', { className: 'homey-form-radio' });
+						const input = el('input', {
+							className: 'homey-form-radio-input',
+							type: 'radio',
+							name: 'zone',
+							value: JSON.stringify({ gatewayId: gw.id, zone: z.zone }),
+							disabled: z.state === 'own',
+						});
+						input.addEventListener('change', enable);
+						const text = el('span', { className: 'homey-form-radio-text' });
+						text.append(`${Homey.__('room.zoneLabel', { zone: z.zone })}  `, el('span', { className: 'zones-state', textContent: stateText(z) }));
+						label.append(input, el('span', { className: 'homey-form-radio-checkmark' }), text);
+						set.appendChild(label);
+					});
+					part('gateways').appendChild(set);
+				});
+				next.onclick = async () => {
+					const checked = root.querySelector('input[name="zone"]:checked');
+					if (!checked || next.classList.contains('is-loading')) return;
+					next.classList.add('is-loading');
+					try {
+						await Homey.emit('select_zone', JSON.parse(checked.value));
+						Homey.showView('list_devices');
+					} catch (error) {
+						next.classList.remove('is-loading');
+						Homey.alert(error.message || error, 'error');
+					}
+				};
+			}
+			next.classList.remove('is-loading');
+			Homey.hideLoadingOverlay();
+		})();
+	})();
+</script>

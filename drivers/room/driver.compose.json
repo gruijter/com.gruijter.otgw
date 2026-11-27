@@ -38,13 +38,16 @@
   },
   "pair": [
     {
-      "id": "intro"
+      "id": "zones"
     },
     {
       "id": "list_devices",
       "template": "list_devices",
+      "options": {
+        "singular": true
+      },
       "navigation": {
-        "prev": "intro",
+        "prev": "zones",
         "next": "add_devices"
       }
     },

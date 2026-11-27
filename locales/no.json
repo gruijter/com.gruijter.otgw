@@ -144,8 +144,7 @@
   },
   "room": {
     "introTitle": "Ekstra SAT-sone",
-    "introText": "En ekstra sone legger til et rom med egen termostat eller radiatorventil. Er rommet kaldere enn målet? Da gjør SAT kjelevannet varmere og fortsetter å varme til rommet er varmt.",
-    "introNext": "Velg termostaten eller ventilen på neste skjerm. Hver OTGW kan ha opptil 4 soner.",
+    "introText": "Legg til et rom med egen termostat eller ventil. SAT varmer da til også det rommet er varmt.",
     "introNoSat": "Soner trenger SAT, som følger med OTGW-fastvare 2.",
     "satOff": "SAT er av nå. Soner virker bare når Varmestyring står på SAT.",
     "apiNotReady": "Homey starter fortsatt. Prøv igjen om et minutt.",
@@ -153,7 +152,14 @@
     "roomsFull": "Hver OTGW kan ha opptil __max__ soner.",
     "gatewayMissing": "OTGW ikke funnet",
     "linkMissing": "Termostat eller ventil ikke tilgjengelig",
-    "notUsed": "SAT bruker ikke denne sonen nå."
+    "notUsed": "SAT bruker ikke denne sonen nå.",
+    "clash": "En annen kilde sender andre verdier til denne sonen.",
+    "zonesTitle": "Velg en sone",
+    "zoneFree": "ledig",
+    "followName": "Sone __zone__ (annen kilde)",
+    "otherSource": "Annen kilde",
+    "sourceMissing": "Den andre kilden sender ingen data til denne sonen.",
+    "zoneLabel": "Sone __zone__"
   },
   "sensors": {
     "roomTemp": "Romtemperatur",

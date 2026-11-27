@@ -38,15 +38,16 @@ class RoomDriver extends Driver {
     return this.homey.drivers.getDriver('otgw').getDevices().filter((gw) => gw.getSettings().sat_control);
   }
 
-  // lowest zone number not used by another room of this gateway, or null when all are taken
-  freeZone(gatewayId, rooms = this.getDevices()) {
-    const used = rooms.filter((r) => r.getStoreValue('gateway') === gatewayId).map((r) => r.getStoreValue('zone'));
-    for (let zone = 1; zone <= MAX_ZONES; zone += 1) if (!used.includes(zone)) return zone;
-    return null;
+  gatewayById(gatewayId) {
+    try {
+      return this.homey.drivers.getDriver('otgw').getDevices().find((gw) => gw.getData().id === gatewayId) || null;
+    } catch {
+      return null;
+    }
   }
 
-  // the zone of a room, claimed at its start: rooms added in one pairing all bring the same free zone.
-  // Synchronous, so two rooms that start together cannot take the same zone. Null when all zones are taken.
+  // the zone of a room, claimed at its start. Synchronous, so two rooms that start together cannot take the same zone.
+  // A zone already held by another room here gives the first free one; null when all are taken.
   claimZone(room) {
     this.claims = this.claims || {};
     const gatewayId = room.getStoreValue('gateway');
@@ -54,8 +55,10 @@ class RoomDriver extends Driver {
     const { id } = room.getData();
     let zone = room.getStoreValue('zone');
     if (!zone || (held[zone] && held[zone] !== id)) {
+      const gw = this.gatewayById(gatewayId);
+      const foreign = gw ? gw.foreignZones() : [];
       zone = null;
-      for (let z = 1; z <= MAX_ZONES && !zone; z += 1) if (!held[z]) zone = z;
+      for (let z = 1; z <= MAX_ZONES && !zone; z += 1) if (!held[z] && !foreign.includes(z)) zone = z;
     }
     if (zone) held[zone] = id;
     return zone;
@@ -68,68 +71,78 @@ class RoomDriver extends Driver {
     });
   }
 
-  // after a room is deleted: a room without zone takes a free one, then the highest zones move down into the gaps
-  compactZones(gatewayId, exceptId) {
-    const rooms = this.getDevices().filter((r) => r.gatewayId === gatewayId && r.getData().id !== exceptId);
-    rooms.filter((r) => !r.zone).forEach((r) => r.retryZone(r.gateway()));
-    const held = (this.claims || {})[gatewayId] || {};
-    for (;;) {
-      let free = null;
-      for (let z = 1; z <= MAX_ZONES && !free; z += 1) if (!held[z]) free = z;
-      const top = rooms.filter((r) => r.zone).sort((a, b) => b.zone - a.zone)[0];
-      if (!free || !top || top.zone < free) return;
-      delete held[top.zone];
-      held[free] = top.getData().id;
-      top.moveZone(free);
-    }
+  // the zones of each OTGW with SAT: free, used by a room on this Homey, or filled by another source
+  zoneList() {
+    return this.satGateways().map((gw) => {
+      const gatewayId = gw.getData().id;
+      const foreign = gw.foreignZones();
+      const rooms = this.getDevices().filter((r) => r.getStoreValue('gateway') === gatewayId);
+      const zones = [];
+      for (let zone = 1; zone <= MAX_ZONES; zone += 1) {
+        const room = rooms.find((r) => r.getStoreValue('zone') === zone);
+        let state = 'free';
+        if (room) state = 'own';
+        else if (foreign.includes(zone)) state = 'foreign';
+        zones.push({ zone, state, room: room ? room.getName() : null });
+      }
+      return { id: gatewayId, name: gw.getName(), zones };
+    });
   }
 
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
   async onPair(session) {
+    let choice = null;
     // noSat: no OTGW with SAT (fw 2); satOff: SAT is there, but the thermostat controls the heating now
     session.setHandler('status', async () => {
       const gateways = this.satGateways();
       if (!gateways.length) return 'noSat';
       return gateways.some((gw) => gw.satInControl()) ? 'ok' : 'satOff';
     });
-    session.setHandler('list_devices', () => this.onPairListDevices());
+    session.setHandler('zones', async () => this.zoneList());
+    session.setHandler('select_zone', async (selected) => {
+      choice = selected;
+    });
+    session.setHandler('list_devices', () => this.onPairListDevices(choice));
   }
 
-  async onPairListDevices() {
+  // the thermostats and valves for the chosen zone; a zone filled by another source can also just follow that source
+  async onPairListDevices(choice) {
     const { api } = this.homey.app;
     if (!api) throw Error(this.homey.__('room.apiNotReady'));
-    const gateways = this.satGateways();
-    if (!gateways.length) throw Error(this.homey.__('room.noSatGateway'));
-    const free = gateways.map((gw) => ({ gw, zone: this.freeZone(gw.getData().id) })).filter((g) => g.zone);
-    if (!free.length) throw Error(this.homey.__('room.roomsFull', { max: MAX_ZONES }));
+    const gw = choice && this.gatewayById(choice.gatewayId);
+    if (!gw) throw Error(this.homey.__('room.noSatGateway'));
+    const gatewayId = gw.getData().id;
+    const { zone } = choice;
+    const settings = { view_gateway: gw.getName(), view_zone: String(zone) };
 
-    const linked = this.getDevices().map((r) => `${r.getStoreValue('gateway')}/${r.getStoreValue('linked')}`);
-    const devices = Object.values(await api.devices.getDevices({ $timeout: 15000 }))
-      .filter((d) => !String(d.driverId).includes(this.homey.manifest.id))
-      .map((d) => ({
-        device: d, tempCap: DeviceLink.pick(d.capabilities, 'measure_temperature'), targetCap: DeviceLink.pick(d.capabilities, 'target_temperature'),
+    const linked = this.getDevices().filter((r) => r.getStoreValue('gateway') === gatewayId).map((r) => r.getStoreValue('linked'));
+    const list = Object.values(await api.devices.getDevices({ $timeout: 15000 }))
+      .filter((d) => !String(d.driverId).includes(this.homey.manifest.id) && !linked.includes(d.id))
+      .map((device) => ({
+        device, tempCap: DeviceLink.pick(device.capabilities, 'measure_temperature'), targetCap: DeviceLink.pick(device.capabilities, 'target_temperature'),
       }))
-      .filter((d) => d.tempCap && d.targetCap);
-
-    const list = [];
-    free.forEach(({ gw, zone }) => {
-      const gatewayId = gw.getData().id;
-      devices
-        .filter(({ device }) => !linked.includes(`${gatewayId}/${device.id}`))
-        .forEach(({ device, tempCap, targetCap }) => list.push({
-          heating: HEATING_CLASSES.includes(device.class),
-          name: gateways.length > 1 ? `${device.name} (${gw.getName()})` : device.name,
-          data: { id: `${gatewayId}-${device.id}` },
-          store: {
-            gateway: gatewayId, linked: device.id, zone, tempCap, targetCap,
-          },
-          settings: { view_source: device.name, view_gateway: gw.getName(), view_zone: String(zone) },
-        }));
-    });
-    // thermostats and valves first
-    return list
+      .filter((d) => d.tempCap && d.targetCap)
+      .map(({ device, tempCap, targetCap }) => ({
+        heating: HEATING_CLASSES.includes(device.class),
+        name: device.name,
+        data: { id: `${gatewayId}-${device.id}` },
+        store: {
+          gateway: gatewayId, linked: device.id, zone, tempCap, targetCap,
+        },
+        settings: { ...settings, view_source: device.name },
+      }))
+      // thermostats and valves first
       .sort((a, b) => (b.heating - a.heating) || a.name.localeCompare(b.name))
       .map(({ heating, ...device }) => device);
+    if (gw.foreignZones().includes(zone)) {
+      list.unshift({
+        name: this.homey.__('room.followName', { zone }),
+        data: { id: `${gatewayId}-zone${zone}` },
+        store: { gateway: gatewayId, linked: null, zone },
+        settings: { ...settings, view_source: this.homey.__('room.otherSource') },
+      });
+    }
+    return list;
   }
 
 }

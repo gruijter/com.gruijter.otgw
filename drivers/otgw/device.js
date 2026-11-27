@@ -46,6 +46,9 @@ const SAT_ECHOES = ['/sat/thermal_comfort', '/sat/external_temp_enable', '/sat/m
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 const OVERRIDE_CHECK_MS = 5 * 60 * 1000; // as SAT's push_refused test (fw 2.0.0 satPushRefusedDecide)
 const LOCATION_FAR_KM = 10;
+const FOREIGN_MS = 10 * 60 * 1000; // a zone source writes at least every SAT zone_timeout_s (default 300 s)
+const OWN_ECHO_MS = 10 * 1000;
+const CLASH_C = 0.25;
 
 // great-circle distance in km
 const distanceKm = (lat1, lon1, lat2, lon2) => {
@@ -423,6 +426,34 @@ class MyDevice extends Device {
     if (!this.client || !this.client.connected) throw Error(this.homey.__('errors.notConnected'));
     if (this.getCapabilityValue('alarm_offline')) throw Error(this.homey.__('errors.gatewayOffline'));
     await this.client.publishAsync(`${this.gwSetTopic}/${subTopic}`, payload);
+    if (subTopic.startsWith('sat/zone/')) this.sentZone[subTopic] = { payload, at: Date.now() };
+  }
+
+  // a write to sat/zone/<n>/<input> by anyone on the broker: one this Homey did not send comes from another source
+  // (another Homey, Home Assistant). A value that differs from this Homey's own for that zone is a clash.
+  onZoneWrite(subTopic, payload) {
+    const match = subTopic.match(/^sat\/zone\/(\d)\/(room_temp|setpoint)$/);
+    if (!match) return;
+    const own = this.sentZone[subTopic];
+    if (own && own.payload === payload && Date.now() - own.at < OWN_ECHO_MS) return;
+    const zone = Number(match[1]);
+    const value = Number(payload);
+    const isNew = !this.foreignZones().includes(zone);
+    this.foreignSeen[zone] = Date.now();
+    this.rooms().filter((r) => r.zone === zone).forEach((room) => {
+      if (own && Math.abs(value - Number(own.payload)) > CLASH_C) room.noteClash(match[2], payload);
+      if (Number.isFinite(value)) room.onZoneValue(match[2], value);
+    });
+    if (isNew) {
+      this.log(`another source writes to SAT zone ${zone}`);
+      this.updateZoneCount();
+    }
+  }
+
+  // zones another source wrote to in the last 10 minutes
+  foreignZones() {
+    const seen = this.foreignSeen || {};
+    return Object.keys(seen).filter((zone) => Date.now() - seen[zone] < FOREIGN_MS).map(Number);
   }
 
   // the gateway gives no ack: a command counts as carried out when no command_dropped follows within a minute
@@ -658,10 +689,11 @@ class MyDevice extends Device {
 
   // SAT only runs extra rooms 1 to zone_count (fw 2.0.0 satZonePidAdvanceAll). Sent on every connect: older firmware has no
   // retained sat/zone_count (fw 2.0.0-beta.474+). Without rooms the count is left alone, unless the last room was deleted.
+  // Zones another source fills count too.
   updateZoneCount(exceptId) {
     const zones = this.rooms(exceptId).map((room) => room.zone).filter(Boolean);
-    if ((!zones.length && !exceptId) || !this.settings.sat_control || !this.client || !this.client.connected) return;
-    const count = Math.max(0, ...zones);
+    if ((!zones.length && !exceptId) || !this.settings || !this.settings.sat_control || !this.client || !this.client.connected) return;
+    const count = Math.max(0, ...zones, ...this.foreignZones());
     if (count === this.zoneCount) return;
     this.publishSet('sat/zone_count', String(count))
       .then(() => {
@@ -808,6 +840,8 @@ class MyDevice extends Device {
     this.zoneCount = undefined;
     this.satRoomSource = undefined;
     this.satLocation = {};
+    this.sentZone = {};
+    this.foreignSeen = {};
     this.locationWarning = null;
     this.fwOverrideVerdict = false;
     // the shown value stays until a source reports, for at most 1 h (sat/outside_temp is not retained)
@@ -815,6 +849,10 @@ class MyDevice extends Device {
 
     const handleMessage = (topic, message, packet) => {
       try {
+        if (topic.startsWith(`${this.gwSetTopic}/sat/zone/`)) {
+          this.onZoneWrite(topic.slice(this.gwSetTopic.length + 1), message.toString());
+          return;
+        }
         if (!topic.includes(this.gwValueTopic)) throw Error(`Unexpected topic ${topic}`);
 
         let short = topic.replace(this.gwValueTopic, '');
@@ -961,7 +999,7 @@ class MyDevice extends Device {
       try {
         this.log(`Subscribing to ${this.gwValueTopic}/#`);
         this.zoneCount = undefined; // before subscribing: the retained sat/zone_count can arrive before the suback
-        await this.client.subscribeAsync([`${this.gwValueTopic}/#`]);
+        await this.client.subscribeAsync([`${this.gwValueTopic}/#`, `${this.gwSetTopic}/sat/zone/+/+`]);
         this.updateZoneCount();
         if (this.mainRoom) this.mainRoom.scheduleConfigure();
         if (!this.initializing) await this.markAvailable();

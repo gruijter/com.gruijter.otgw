@@ -144,8 +144,7 @@
   },
   "room": {
     "introTitle": "Extra SAT zone",
-    "introText": "An extra zone adds a room with its own thermostat or radiator valve. Is that room colder than its target? Then SAT makes the boiler water warmer and keeps heating until the room is warm.",
-    "introNext": "Choose the thermostat or valve on the next screen. Each OTGW can have up to 4 zones.",
+    "introText": "Add a room with its own thermostat or valve. SAT then heats until that room is warm too.",
     "introNoSat": "Zones need SAT, which comes with OTGW firmware 2.",
     "satOff": "SAT is off now. Zones only work when Heating control is set to SAT.",
     "apiNotReady": "Homey is still starting. Try again in a minute.",
@@ -153,7 +152,14 @@
     "roomsFull": "Each OTGW can have up to __max__ zones.",
     "gatewayMissing": "OTGW not found",
     "linkMissing": "Thermostat or valve not available",
-    "notUsed": "SAT does not use this zone right now."
+    "notUsed": "SAT does not use this zone right now.",
+    "clash": "Another source sends other values to this zone.",
+    "zonesTitle": "Choose a zone",
+    "zoneFree": "free",
+    "followName": "Zone __zone__ (other source)",
+    "otherSource": "Other source",
+    "sourceMissing": "The other source sends no data to this zone.",
+    "zoneLabel": "Zone __zone__"
   },
   "sensors": {
     "roomTemp": "Room temperature",
