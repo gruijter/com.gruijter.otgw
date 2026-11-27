@@ -101,6 +101,7 @@ class RoomDevice extends Device {
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
   async onDeleted() {
     this.stop();
+    this.driver.compactZones(this.gatewayId, this.getData().id);
     const gw = this.gateway();
     if (gw) gw.updateZoneCount(this.getData().id);
     this.log('Room deleted', this.getName());
@@ -154,6 +155,17 @@ class RoomDevice extends Device {
       .then(() => this.tempLink && this.showSource(gw))
       .catch((error) => this.error(error));
     if (gw) gw.updateZoneCount();
+  }
+
+  // a lower zone came free (room driver compactZones); SAT gets this room's values there at once
+  moveZone(zone) {
+    this.log(`moved from zone ${this.zone} to ${zone}`);
+    this.zone = zone;
+    this.setStoreValue('zone', zone)
+      .then(() => this.tempLink && this.showSource(this.gateway()))
+      .catch((error) => this.error(error));
+    if (this.tempLink && this.tempLink.value !== null) this.onRoomTemp(this.tempLink.value).catch((error) => this.error(error));
+    if (this.targetLink && this.targetLink.value !== null) this.onTarget(this.targetLink.value).catch((error) => this.error(error));
   }
 
   async onRoomTemp(value) {

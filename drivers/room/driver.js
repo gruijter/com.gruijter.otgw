@@ -68,6 +68,22 @@ class RoomDriver extends Driver {
     });
   }
 
+  // after a room is deleted: a room without zone takes a free one, then the highest zones move down into the gaps
+  compactZones(gatewayId, exceptId) {
+    const rooms = this.getDevices().filter((r) => r.gatewayId === gatewayId && r.getData().id !== exceptId);
+    rooms.filter((r) => !r.zone).forEach((r) => r.retryZone(r.gateway()));
+    const held = (this.claims || {})[gatewayId] || {};
+    for (;;) {
+      let free = null;
+      for (let z = 1; z <= MAX_ZONES && !free; z += 1) if (!held[z]) free = z;
+      const top = rooms.filter((r) => r.zone).sort((a, b) => b.zone - a.zone)[0];
+      if (!free || !top || top.zone < free) return;
+      delete held[top.zone];
+      held[free] = top.getData().id;
+      top.moveZone(free);
+    }
+  }
+
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
   async onPair(session) {
     // noSat: no OTGW with SAT (fw 2); satOff: SAT is there, but the thermostat controls the heating now
