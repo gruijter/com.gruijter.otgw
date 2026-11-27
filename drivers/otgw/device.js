@@ -858,8 +858,7 @@ class MyDevice extends Device {
           return;
         }
         if (short === '/sat/zone_count') {
-          this.zoneCount = Number(message.toString());
-          this.updateZoneCount();
+          this.zoneCount = Number(message.toString()); // not answered: two Homeys on one OTGW would keep overwriting each other
           this.rooms().forEach((room) => room.updateState());
           return;
         }
