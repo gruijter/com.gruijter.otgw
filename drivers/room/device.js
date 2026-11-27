@@ -23,6 +23,7 @@ const { Device } = require('homey');
 const DeviceLink = require('../../lib/DeviceLink');
 
 const RETRY_MS = 60 * 1000;
+const MAX_ZONES = 4; // SAT_MAX_ZONES (fw 2.0.0)
 const STATE_MS = 60 * 1000;
 // what SAT accepts for a zone (fw 2.0.0 satHandleZoneRoomTemp, satHandleZoneSetpoint)
 const ROOM_TEMP = { min: -10, max: 50 };
@@ -38,7 +39,8 @@ class RoomDevice extends Device {
   async onInit() {
     this.gatewayId = this.getStoreValue('gateway');
     this.linkedId = this.getStoreValue('linked');
-    this.zone = this.getStoreValue('zone');
+    this.zone = this.driver.claimZone(this);
+    if (this.zone && this.zone !== this.getStoreValue('zone')) await this.setStoreValue('zone', this.zone);
     this.tempCap = this.getStoreValue('tempCap') || 'measure_temperature';
     this.targetCap = this.getStoreValue('targetCap') || 'target_temperature';
     // not a thermostat, so Homey Climate does not show the linked valve twice
@@ -86,6 +88,7 @@ class RoomDevice extends Device {
   }
 
   stop() {
+    this.driver.releaseZone(this);
     this.homey.clearTimeout(this.retryTimer);
     this.homey.clearInterval(this.stateTimer);
     this.stopLinks();
@@ -105,7 +108,7 @@ class RoomDevice extends Device {
 
   // read-only settings: the linked device, its OTGW and the zone number
   async showSource(gw) {
-    const view = { view_source: this.tempLink.name || '', view_gateway: gw ? gw.getName() : '', view_zone: String(this.zone) };
+    const view = { view_source: this.tempLink.name || '', view_gateway: gw ? gw.getName() : '', view_zone: this.zone ? String(this.zone) : '' };
     const now = this.getSettings();
     if (Object.keys(view).some((key) => now[key] !== view[key])) await this.setSettings(view).catch((error) => this.error(error));
   }
@@ -122,9 +125,11 @@ class RoomDevice extends Device {
   updateState() {
     if (this.starting) return; // start() checks when done
     const gw = this.gateway();
+    if (!this.zone) this.retryZone(gw);
     let reason = null;
-    if (!gw) reason = this.homey.__('room.gatewayMissing');
-    else if (!gw.getSettings().sat_control) reason = this.homey.__('errors.satDisabled');
+    if (!this.zone) reason = this.homey.__('room.roomsFull', { max: MAX_ZONES });
+    else if (!gw) reason = this.homey.__('room.gatewayMissing');
+    else if (!(gw.getSettings() || {}).sat_control) reason = this.homey.__('errors.satDisabled');
     else if (!gw.satInControl()) reason = this.homey.__('room.satOff');
     else if (!this.started || this.tempLink.value === null) reason = this.homey.__('room.linkMissing');
     if (reason !== this.unavailableReason) {
@@ -138,6 +143,17 @@ class RoomDevice extends Device {
       this.notUsed = notUsed;
       (notUsed ? this.setWarning(this.homey.__('room.notUsed')) : this.unsetWarning()).catch((error) => this.error(error));
     }
+  }
+
+  // a room added while all zones were taken gets the first one that comes free
+  retryZone(gw) {
+    this.zone = this.driver.claimZone(this);
+    if (!this.zone) return;
+    this.log(`claimed zone ${this.zone}`);
+    this.setStoreValue('zone', this.zone)
+      .then(() => this.tempLink && this.showSource(gw))
+      .catch((error) => this.error(error));
+    if (gw) gw.updateZoneCount();
   }
 
   async onRoomTemp(value) {
@@ -161,7 +177,7 @@ class RoomDevice extends Device {
   async publish(input, value) {
     this.updateState();
     const gw = this.gateway();
-    if (!gw || !gw.getSettings().sat_control) return;
+    if (!gw || !(gw.getSettings() || {}).sat_control || !this.zone) return;
     await gw.publishSet(`sat/zone/${this.zone}/${input}`, String(value)).catch(() => {});
   }
 

@@ -45,6 +45,29 @@ class RoomDriver extends Driver {
     return null;
   }
 
+  // the zone of a room, claimed at its start: rooms added in one pairing all bring the same free zone.
+  // Synchronous, so two rooms that start together cannot take the same zone. Null when all zones are taken.
+  claimZone(room) {
+    this.claims = this.claims || {};
+    const gatewayId = room.getStoreValue('gateway');
+    const held = this.claims[gatewayId] || (this.claims[gatewayId] = {});
+    const { id } = room.getData();
+    let zone = room.getStoreValue('zone');
+    if (!zone || (held[zone] && held[zone] !== id)) {
+      zone = null;
+      for (let z = 1; z <= MAX_ZONES && !zone; z += 1) if (!held[z]) zone = z;
+    }
+    if (zone) held[zone] = id;
+    return zone;
+  }
+
+  releaseZone(room) {
+    const held = (this.claims || {})[room.getStoreValue('gateway')] || {};
+    Object.keys(held).forEach((zone) => {
+      if (held[zone] === room.getData().id) delete held[zone];
+    });
+  }
+
   // eslint-disable-next-line @typescript-eslint/no-misused-promises
   async onPair(session) {
     // noSat: no OTGW with SAT (fw 2); satOff: SAT is there, but the thermostat controls the heating now

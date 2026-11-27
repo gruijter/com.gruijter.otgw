@@ -659,7 +659,7 @@ class MyDevice extends Device {
   // SAT only runs extra rooms 1 to zone_count (fw 2.0.0 satZonePidAdvanceAll). Sent on every connect: older firmware has no
   // retained sat/zone_count (fw 2.0.0-beta.474+). Without rooms the count is left alone, unless the last room was deleted.
   updateZoneCount(exceptId) {
-    const zones = this.rooms(exceptId).map((room) => room.getStoreValue('zone'));
+    const zones = this.rooms(exceptId).map((room) => room.zone).filter(Boolean);
     if ((!zones.length && !exceptId) || !this.settings.sat_control || !this.client || !this.client.connected) return;
     const count = Math.max(0, ...zones);
     if (count === this.zoneCount) return;
@@ -960,8 +960,8 @@ class MyDevice extends Device {
     const subscribeTopics = async () => {
       try {
         this.log(`Subscribing to ${this.gwValueTopic}/#`);
+        this.zoneCount = undefined; // before subscribing: the retained sat/zone_count can arrive before the suback
         await this.client.subscribeAsync([`${this.gwValueTopic}/#`]);
-        this.zoneCount = undefined;
         this.updateZoneCount();
         if (this.mainRoom) this.mainRoom.scheduleConfigure();
         if (!this.initializing) await this.markAvailable();
