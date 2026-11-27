@@ -132,8 +132,8 @@ class RoomDevice extends Device {
       this.log(reason ? `unavailable: ${reason}` : 'available');
       (reason ? this.setUnavailable(reason) : this.setAvailable()).catch((error) => this.error(error));
     }
-    // sat/zone/<n>/active only comes with zone count > 1 (fw 2.0.0 satControlLoop)
-    const notUsed = !reason && gw.zoneCount > 1 && (gw.zoneActive || {})[this.zone] === false;
+    // sat/zone/<n>/active comes for zones 1 to zone_count (fw 2.0.0-beta.474+; before only with zone count > 1)
+    const notUsed = !reason && gw.zoneCount >= this.zone && (gw.zoneActive || {})[this.zone] === false;
     if (notUsed !== this.notUsed) {
       this.notUsed = notUsed;
       (notUsed ? this.setWarning(this.homey.__('room.notUsed')) : this.unsetWarning()).catch((error) => this.error(error));

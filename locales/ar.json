@@ -139,7 +139,8 @@
   },
   "warning": {
     "commandDropped": "لم يتم تنفيذ الأمر: __command__",
-    "thermostatLink": "لم يقبل منظم الحرارة في Homey الهدف."
+    "thermostatLink": "لم يقبل منظم الحرارة في Homey الهدف.",
+    "locationFar": "الموقع في OTGW يبعد أكثر من 10 كم عن Homey."
   },
   "room": {
     "introTitle": "منطقة SAT إضافية",

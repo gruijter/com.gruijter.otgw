@@ -139,7 +139,8 @@
   },
   "warning": {
     "commandDropped": "Команда не выполнена: __command__",
-    "thermostatLink": "Термостат в Homey не принял цель."
+    "thermostatLink": "Термостат в Homey не принял цель.",
+    "locationFar": "Местоположение в OTGW находится более чем в 10 км от Homey."
   },
   "room": {
     "introTitle": "Доп. зона SAT",

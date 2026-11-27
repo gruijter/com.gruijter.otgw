@@ -45,6 +45,15 @@ const RETURN_STEP_MS = 30 * 1000;
 const SAT_ECHOES = ['/sat/thermal_comfort', '/sat/external_temp_enable', '/sat/multi_area_enable', '/sat/ble_temp_valid', '/sat/dhw_enabled'];
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 const OVERRIDE_CHECK_MS = 5 * 60 * 1000; // as SAT's push_refused test (fw 2.0.0 satPushRefusedDecide)
+const LOCATION_FAR_KM = 10;
+
+// great-circle distance in km
+const distanceKm = (lat1, lon1, lat2, lon2) => {
+  const rad = (deg) => (deg * Math.PI) / 180;
+  const a = Math.sin(rad(lat2 - lat1) / 2) ** 2
+    + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+};
 
 // trigger cards of renamed capabilities, kept for existing flows: the card and its token
 const LEGACY_TRIGGERS = {
@@ -474,9 +483,11 @@ class MyDevice extends Device {
     return true;
   }
 
-  // a thermostat that reads MsgID 9 can still ignore it: its own setpoint (MsgID 16) must follow within 5 minutes
+  // a thermostat that reads MsgID 9 can still ignore it: its own setpoint (MsgID 16) must follow within 5 minutes.
+  // Firmware with thermostat/override_refused (fw 2.0.0-beta.474+) judges this itself.
   checkOverride(temp) {
     this.homey.clearTimeout(this.overrideTimer);
+    if (this.fwOverrideVerdict) return;
     this.overrideTimer = this.homey.setTimeout(() => {
       const own = this.thermostatSetpoint;
       if (typeof own !== 'number' || Math.abs(own - temp) <= 0.25) return;
@@ -485,8 +496,8 @@ class MyDevice extends Device {
     }, OVERRIDE_CHECK_MS);
   }
 
-  overrideRefused() {
-    if (!this.support.setOverrideRefused(true)) return;
+  overrideRefused(refused = true) {
+    if (!this.support.setOverrideRefused(refused)) return;
     this.supportChanged(true);
     DeviceMigrator.syncCapabilityOptions(this, this.targetOptions()).catch((error) => this.error(error));
   }
@@ -645,11 +656,12 @@ class MyDevice extends Device {
     }
   }
 
-  // SAT only runs zones 1 to zone_count (fw 2.0.0 satZonePidAdvanceAll). The count is not published back, so it is sent on every connect.
+  // SAT only runs extra rooms 1 to zone_count (fw 2.0.0 satZonePidAdvanceAll). Sent on every connect: older firmware has no
+  // retained sat/zone_count (fw 2.0.0-beta.474+). Without rooms the count is left alone, unless the last room was deleted.
   updateZoneCount(exceptId) {
     const zones = this.rooms(exceptId).map((room) => room.getStoreValue('zone'));
-    if (!zones.length || !this.settings.sat_control || !this.client || !this.client.connected) return;
-    const count = Math.max(...zones);
+    if ((!zones.length && !exceptId) || !this.settings.sat_control || !this.client || !this.client.connected) return;
+    const count = Math.max(0, ...zones);
     if (count === this.zoneCount) return;
     this.publishSet('sat/zone_count', String(count))
       .then(() => {
@@ -725,9 +737,38 @@ class MyDevice extends Device {
     this.updateWarning();
   }
 
+  // SAT's weather location (fw 2.0.0-beta.474+, retained, 0/0 = not set): filled from Homey, a warning when it is far from Homey
+  checkSatLocation() {
+    const { lat, lon } = this.satLocation;
+    const homeyLat = this.homey.geolocation.getLatitude();
+    const homeyLon = this.homey.geolocation.getLongitude();
+    if (lat === undefined || lon === undefined || typeof homeyLat !== 'number' || typeof homeyLon !== 'number'
+      || !this.settings.sat_control) return;
+    let warning = null;
+    if (lat === 0 && lon === 0) {
+      if (!this.locationSent) {
+        this.locationSent = true;
+        Promise.all([
+          this.publishSet('sat/weather_lat', homeyLat.toFixed(4)),
+          this.publishSet('sat/weather_lon', homeyLon.toFixed(4)),
+        ])
+          .then(() => this.log('SAT location set from Homey'))
+          .catch((error) => {
+            this.locationSent = false;
+            this.error(error);
+          });
+      }
+    } else if (distanceKm(lat, lon, homeyLat, homeyLon) > LOCATION_FAR_KM) {
+      warning = this.homey.__('warning.locationFar');
+    }
+    if (warning === this.locationWarning) return;
+    this.locationWarning = warning;
+    this.updateWarning();
+  }
+
   // one device warning for SAT problems and a command that was not carried out
   updateWarning() {
-    const warning = [this.satWarning, this.commandWarning, this.linkWarning].filter(Boolean).join(' ') || null;
+    const warning = [this.satWarning, this.commandWarning, this.linkWarning, this.locationWarning].filter(Boolean).join(' ') || null;
     if (warning === this.warningText) return;
     this.warningText = warning;
     (warning ? this.setWarning(warning) : this.unsetWarning()).catch((error) => this.error(error));
@@ -766,6 +807,9 @@ class MyDevice extends Device {
     this.zoneActive = {};
     this.zoneCount = undefined;
     this.satRoomSource = undefined;
+    this.satLocation = {};
+    this.locationWarning = null;
+    this.fwOverrideVerdict = false;
     // the shown value stays until a source reports, for at most 1 h (sat/outside_temp is not retained)
     this.outsideSeed = { value: this.getCapabilityValue('measure_temperature.outside'), at: Date.now() };
 
@@ -811,6 +855,23 @@ class MyDevice extends Device {
         }
         if (short === '/sat/window_detection_enable') {
           this.satWindowDetection = message.toString() === 'true';
+          return;
+        }
+        if (short === '/sat/zone_count') {
+          this.zoneCount = Number(message.toString());
+          this.updateZoneCount();
+          this.rooms().forEach((room) => room.updateState());
+          return;
+        }
+        if (short === '/sat/weather_lat' || short === '/sat/weather_lon') {
+          this.satLocation[short === '/sat/weather_lat' ? 'lat' : 'lon'] = Number(message.toString());
+          this.checkSatLocation();
+          return;
+        }
+        if (short === '/otgw-firmware/thermostat/override_refused') {
+          this.fwOverrideVerdict = true;
+          this.homey.clearTimeout(this.overrideTimer);
+          this.overrideRefused(message.toString() === 'true');
           return;
         }
         const zone = short.match(/^\/sat\/zone\/(\d)\/active$/);

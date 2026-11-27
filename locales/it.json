@@ -139,7 +139,8 @@
   },
   "warning": {
     "commandDropped": "Comando non eseguito: __command__",
-    "thermostatLink": "Il termostato in Homey non ha preso l'obiettivo."
+    "thermostatLink": "Il termostato in Homey non ha preso l'obiettivo.",
+    "locationFar": "La posizione nell'OTGW dista più di 10 km da Homey."
   },
   "room": {
     "introTitle": "Zona SAT extra",

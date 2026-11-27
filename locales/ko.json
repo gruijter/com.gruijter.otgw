@@ -139,7 +139,8 @@
   },
   "warning": {
     "commandDropped": "명령이 실행되지 않음: __command__",
-    "thermostatLink": "Homey의 온도조절기가 목표를 받지 않았습니다."
+    "thermostatLink": "Homey의 온도조절기가 목표를 받지 않았습니다.",
+    "locationFar": "OTGW의 위치가 Homey에서 10km 이상 떨어져 있습니다."
   },
   "room": {
     "introTitle": "추가 SAT 구역",
