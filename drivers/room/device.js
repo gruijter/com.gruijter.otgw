@@ -70,19 +70,23 @@ class RoomDevice extends Device {
         await this.showSource(gw);
         return;
       }
-      this.tempLink = new DeviceLink(this, {
+      const tempLink = new DeviceLink(this, {
         deviceId: this.linkedId, capability: this.tempCap, onValue: (value) => this.onRoomTemp(value),
       });
-      this.targetLink = new DeviceLink(this, {
+      const targetLink = new DeviceLink(this, {
         deviceId: this.linkedId, capability: this.targetCap, onValue: (value) => this.onTarget(value),
       });
-      await this.tempLink.start();
-      await this.targetLink.start();
+      this.tempLink = tempLink;
+      this.targetLink = targetLink;
+      await tempLink.start();
+      await targetLink.start();
+      if (this.stopped) return;
       this.started = true;
       const gw = this.gateway();
       if (gw) gw.updateZoneCount();
       await this.showSource(gw);
     } catch (error) {
+      if (this.stopped) return;
       this.error(error.message);
       this.stopLinks();
       this.retryTimer = this.homey.setTimeout(() => {
@@ -90,7 +94,7 @@ class RoomDevice extends Device {
       }, RETRY_MS);
     } finally {
       this.starting = false;
-      this.updateState();
+      if (!this.stopped) this.updateState();
     }
   }
 
@@ -102,7 +106,9 @@ class RoomDevice extends Device {
     this.started = false;
   }
 
+  // a start() still running then ends without retry
   stop() {
+    this.stopped = true;
     this.driver.releaseZone(this);
     this.homey.clearTimeout(this.retryTimer);
     this.homey.clearInterval(this.stateTimer);

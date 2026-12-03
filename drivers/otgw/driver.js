@@ -243,11 +243,8 @@ class MyDriver extends Driver {
         device.settings = device.getSettings();
         if (device.mainRoom) device.mainRoom.start();
       }
-      if (on !== satOn()) {
-        const control = on ? 'sat' : 'thermostat';
-        await device.setHeatingControl(control, 'repair');
-        device.heatingControlSwitched(control);
-      }
+      // the gateway's echo of sat/enabled fires the trigger
+      if (on !== satOn()) await device.setHeatingControl(on ? 'sat' : 'thermostat', 'repair');
       saved = true;
       return true;
     });

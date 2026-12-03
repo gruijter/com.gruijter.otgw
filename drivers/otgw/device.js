@@ -294,7 +294,8 @@ class MyDevice extends Device {
   // SAT on: SAT's outdoor temp (Homey, weather or boiler). SAT off: the boiler's (MsgID 27) of the last hour, else null.
   updateOutsideTemp() {
     const fresh = (reading) => (reading && Date.now() - reading.at < OUTSIDE_VALID_MS ? reading.value : null);
-    let value = this.satRuns() && this.satOutside !== undefined ? this.satOutside : fresh(this.boilerOutside);
+    let value = this.satRuns() ? fresh(this.satOutside) : null;
+    if (value === null) value = fresh(this.boilerOutside);
     if (value === null) value = fresh(this.outsideSeed);
     if (this.getCapabilityValue('measure_temperature.outside') !== value) this.setCapability('measure_temperature.outside', value);
   }
@@ -314,7 +315,8 @@ class MyDevice extends Device {
   // boiler fault, or a water pressure problem seen by SAT (it only checks the pressure while it runs)
   updateFault() {
     const pressure = this.satRuns() && this.pressureProblem;
-    if (this.boilerFault === undefined && !pressure) return;
+    if (this.boilerFault === undefined && !pressure && !this.faultByPressure) return;
+    this.faultByPressure = pressure;
     this.setCapability('alarm_fault', !!this.boilerFault || pressure);
   }
 
@@ -400,12 +402,19 @@ class MyDevice extends Device {
       }
       this.setCapabilityValue(capability, value)
         .then(() => {
-          if (capability === 'heating_control') this.rooms().forEach((room) => room.updateState());
+          if (capability === 'heating_control') this.onHeatingControl();
         })
         .catch((error) => {
           this.log(error, capability, value);
         });
     }
+  }
+
+  // target_temperature shows SAT's target or the thermostat's, whichever controls now
+  onHeatingControl() {
+    this.rooms().forEach((room) => room.updateState());
+    const target = this.satInControl() ? this.satTarget : this.thermostatSetpoint;
+    if (Number.isFinite(target) && this.getCapabilityValue('target_temperature') !== target) this.setCapability('target_temperature', target);
   }
 
   setSetting(setting, value) {
@@ -425,8 +434,12 @@ class MyDevice extends Device {
   async publishSet(subTopic, payload) {
     if (!this.client || !this.client.connected) throw Error(this.homey.__('errors.notConnected'));
     if (this.getCapabilityValue('alarm_offline')) throw Error(this.homey.__('errors.gatewayOffline'));
+    // stored first: the echo can arrive before publishAsync resolves
+    if (subTopic.startsWith('sat/zone/')) {
+      const now = Date.now();
+      this.sentZone[subTopic] = (this.sentZone[subTopic] || []).filter((s) => now - s.at < OWN_ECHO_MS).concat({ payload, at: now });
+    }
     await this.client.publishAsync(`${this.gwSetTopic}/${subTopic}`, payload);
-    if (subTopic.startsWith('sat/zone/')) this.sentZone[subTopic] = { payload, at: Date.now() };
   }
 
   // a write to sat/zone/<n>/<input> by anyone on the broker: one this Homey did not send comes from another source
@@ -434,8 +447,9 @@ class MyDevice extends Device {
   onZoneWrite(subTopic, payload) {
     const match = subTopic.match(/^sat\/zone\/(\d)\/(room_temp|setpoint)$/);
     if (!match) return;
-    const own = this.sentZone[subTopic];
-    if (own && own.payload === payload && Date.now() - own.at < OWN_ECHO_MS) return;
+    const sent = this.sentZone[subTopic] || [];
+    if (sent.some((s) => s.payload === payload && Date.now() - s.at < OWN_ECHO_MS)) return;
+    const own = sent[sent.length - 1];
     const zone = Number(match[1]);
     const value = Number(payload);
     const isNew = !this.foreignZones().includes(zone);
@@ -477,7 +491,8 @@ class MyDevice extends Device {
 
   // firmware without sat/enabled leaves heating_control empty: SAT is then assumed to control
   satInControl() {
-    return !!this.settings.sat_control && this.getCapabilityValue('heating_control') !== 'thermostat';
+    // settings are missing until onInit has run; a Room can ask before that
+    return !!(this.settings && this.settings.sat_control) && this.getCapabilityValue('heating_control') !== 'thermostat';
   }
 
   // the target limits, within SAT's 5-30 °C when SAT is used (fw 2.0.0 satHandleTargetTemp)
@@ -516,12 +531,14 @@ class MyDevice extends Device {
 
   // a thermostat that reads MsgID 9 can still ignore it: its own setpoint (MsgID 16) must follow within 5 minutes.
   // Firmware with thermostat/override_refused (fw 2.0.0-beta.474+) judges this itself.
+  // A setpoint that changed to another value (e.g. the thermostat's schedule) proves nothing.
   checkOverride(temp) {
     this.homey.clearTimeout(this.overrideTimer);
     if (this.fwOverrideVerdict) return;
+    const before = this.thermostatSetpoint;
     this.overrideTimer = this.homey.setTimeout(() => {
       const own = this.thermostatSetpoint;
-      if (typeof own !== 'number' || Math.abs(own - temp) <= 0.25) return;
+      if (typeof own !== 'number' || own !== before || Math.abs(own - temp) <= 0.25) return;
       this.log(`thermostat kept ${own} after TT=${temp}: it does not take a setpoint from the OTGW`);
       this.overrideRefused();
     }, OVERRIDE_CHECK_MS);
@@ -877,7 +894,10 @@ class MyDevice extends Device {
           return;
         }
         if (short === '/TrSet') this.thermostatSetpoint = Number(message.toString());
-        if (short === '/sat/target' && this.thermostatLink) this.thermostatLink.onSatTarget(Number(message.toString()));
+        if (short === '/sat/target') {
+          this.satTarget = Number(message.toString());
+          if (this.thermostatLink) this.thermostatLink.onSatTarget(this.satTarget);
+        }
         if (short === '/sat/push_refused' && message.toString() === 'true') this.overrideRefused();
         if (short === '/sat/push_setpoint_enable') {
           this.satPushSetpoint = message.toString() === 'true';
@@ -960,7 +980,7 @@ class MyDevice extends Device {
           const value = Number(message.toString());
           if (!Number.isFinite(value)) return;
           if (short === '/Toutside') this.boilerOutside = { value, at: Date.now() };
-          else if (this.satRuns()) this.satOutside = value;
+          else if (this.satRuns()) this.satOutside = { value, at: Date.now() };
           this.updateOutsideTemp();
           return;
         }
