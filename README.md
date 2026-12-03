@@ -28,6 +28,14 @@ The firmware used to develop the Homey app was written by https://github.com/rvd
 
 ![](https://global.discourse-cdn.com/business4/uploads/athom/optimized/3X/3/a/3a8dfa24c6df1d3a5cc2f6727ba0de2020646b0c_2_225x500.jpeg)
 
+**SAT: smart thermostat in the OTGW (firmware 2.x)**
+
+With OTGW firmware 2.x the app also supports SAT. SAT controls your boiler instead of your thermostat, often more efficiently. You choose SAT when adding the device, or switch it with the Heating control tile.
+- Homey can feed SAT with extra room sensors (averaged), window sensors, the outdoor temperature and spare solar power (heat pump only). Set them in Repair.
+- A thermostat in Homey can follow SAT's target, and SAT can follow the thermostat.
+- Add up to 4 rooms with their own thermostat or valve as **Extra SAT zone**: SAT then heats until those rooms are warm too.
+- The **Boiler** widget shows the temperatures of the last 6 hours.
+
 **Shower Timer Use Case**
 
 About why I wanted to get an OTGW: I have built a fully automatic shower timer. If a family member showers longer then 8 minutes, lights start blinking. If the shower is still on after 10 minutes, lights out :rofl:
