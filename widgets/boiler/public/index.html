@@ -11,7 +11,6 @@
       --card: rgba(118, 122, 132, 0.10);
       --grid: rgba(118, 122, 132, 0.25);
       --lead: rgba(60, 64, 72, 0.35);
-      --tip-bg: #ffffff;
       --room: #e0a030;
       --outside: #7b8594;
       --target: #8a8d94;
@@ -35,7 +34,6 @@
         --card: rgba(255, 255, 255, 0.06);
         --grid: rgba(255, 255, 255, 0.10);
         --lead: rgba(255, 255, 255, 0.35);
-        --tip-bg: #33363d;
         --room: #ffc25c;
         --outside: #aab3c0;
         --target: #c9ccd2;
@@ -86,13 +84,9 @@
     .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; min-height: 15px; margin-top: 8px; font-size: 11px; color: var(--muted); }
     .legend i { display: inline-block; width: 10px; height: 2px; margin-right: 4px; vertical-align: middle; border-radius: 1px; }
     .legend i.dash { background: none !important; border-top: 2px dashed; height: 0; }
-    .plotWrap { position: relative; }
-    .tip {
-      position: absolute; top: -22px; display: none; min-width: 120px; padding: 6px 9px; z-index: 2; border-radius: 10px; pointer-events: none;
-      background: var(--tip-bg); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); font-size: 11px; line-height: 16px;
-    }
+    .tip { margin: 4px 0 6px; font-size: 11px; line-height: 16px; }
     .tip b { display: block; font-size: 12px; margin-bottom: 2px; }
-    .tip .rows { display: grid; grid-template-columns: auto auto; gap: 0 14px; }
+    .tip .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
     .tip .rows div { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
     .tip span { color: var(--muted); }
     .tip i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
@@ -115,8 +109,8 @@
     <div class="chart">
       <div class="ch"><div class="tabs" id="tabs"><button></button><button></button><button></button></div></div>
       <div class="legend" id="legend"></div>
-      <div class="plotWrap">
-        <svg class="plot" id="plot"></svg><div class="tip" id="tip"></div></div>
+      <svg class="plot" id="plot"></svg>
+      <div class="tip" id="tip"></div>
     </div>
   </div>
   <div id="empty"></div>
@@ -279,13 +273,14 @@
           span = [Math.min(list[0][0], t1 - 60 * 60 * 1000), t1];
         }
         drawPlot(plots[tab], list);
+        showTip(sel || list[list.length - 1]);
         return list;
       }
 
-      // tapped moment: all values in a card next to the cursor
+      // all values of the tapped moment, else of the last point, in a fixed space below the chart
       function showTip(p) {
         var tip = $('tip');
-        if (!p) { tip.style.display = 'none'; return; }
+        p = p || [Date.now()];
         var row = function (color, label, val) { return '<div><span><i style="background:' + color + '"></i>' + label + '</span>' + val + '</div>'; };
         tip.innerHTML = '<b>' + timeFmt.format(new Date(p[0])) + '</b><div class="rows">'
           + row('var(--room)', t('room'), deg(p[5]))
@@ -296,12 +291,6 @@
           + row('var(--outside)', t('outside'), deg(p[7]))
           + row('var(--delta)', 'ΔT', num(p[1]) && num(p[2]) ? f1.format(p[1] - p[2]) + '°' : '–')
           + row('var(--flame)', t('modulation'), num(p[3]) ? f0.format(p[3]) + ' %' : '–') + '</div>';
-        tip.style.display = 'block';
-        var pl = plots[tab];
-        var x = (pl.X(p[0]) / pl.W) * pl.svg.clientWidth;
-        var w = tip.offsetWidth;
-        var left = x + 10 + w > pl.svg.clientWidth ? x - 10 - w : x + 10;
-        tip.style.left = Math.max(0, Math.min(pl.svg.clientWidth - w, left)) + 'px';
       }
       function showLegend() {
         var item = function (color, label, dash) { return '<span><i class="' + (dash ? 'dash' : '') + '" style="background:' + color + ';border-color:' + color + '"></i>' + label + '</span>'; };
@@ -320,7 +309,6 @@
         sel = best;
         clearTimeout(selTimer);
         drawCharts();
-        showTip(sel);
       }
       var release = function () {
         if (!pressed) return;
@@ -328,7 +316,6 @@
         clearTimeout(selTimer);
         selTimer = setTimeout(function () {
           sel = null;
-          showTip(null);
           drawCharts();
         }, 5000);
       };
@@ -341,7 +328,6 @@
         if (!sel || plotEl.contains(e.target)) return;
         clearTimeout(selTimer);
         sel = null;
-        showTip(null);
         drawCharts();
       });
 
