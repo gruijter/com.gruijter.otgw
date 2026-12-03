@@ -25,5 +25,8 @@
   },
   "2.1.1": {
     "en": "Fixed blank screen during pairing. MQTT broker IP auto-discovery. Offline gateways marked during pairing. Faster gateway discovery. Error when sending commands to an offline gateway. MQTT library updated."
+  },
+  "3.0.0": {
+    "en": "Added SAT support for OTGW firmware 2.x: heating control, presets, room sensors, window sensors, outdoor temperature and solar surplus. Added Extra SAT zones for rooms with their own thermostat or valve. Added a thermostat in Homey that follows SAT. Added the Boiler widget. Added guided setup during pairing and repair. Added warnings for dropped commands and lost boiler link. Minor other fixes and improvements."
   }
 }
