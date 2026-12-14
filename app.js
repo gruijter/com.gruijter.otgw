@@ -70,9 +70,6 @@ class MyApp extends Homey.App {
     const setSatRoomTemp = this.homey.flow.getActionCard('set_sat_room_temp');
     setSatRoomTemp.registerRunListener((args) => args.device.setSatRoomTemp(args.temp, 'flow'));
 
-    const setSatHumidity = this.homey.flow.getActionCard('set_sat_humidity');
-    setSatHumidity.registerRunListener((args) => args.device.setSatHumidity(args.humidity, 'flow'));
-
     const setSatOutdoorTemp = this.homey.flow.getActionCard('set_sat_outdoor_temp');
     setSatOutdoorTemp.registerRunListener((args) => args.device.setSatOutdoorTemp(args.temp, 'flow'));
 

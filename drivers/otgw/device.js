@@ -42,7 +42,7 @@ const COMMAND_DROP_MS = 60 * 1000;
 const RETURN_AVG_MS = 24 * HOUR_MS;
 const RETURN_STEP_MS = 30 * 1000;
 // SAT settings and states the flows check (retained, except ble_temp_valid)
-const SAT_ECHOES = ['/sat/thermal_comfort', '/sat/external_temp_enable', '/sat/multi_area_enable', '/sat/ble_temp_valid', '/sat/dhw_enabled'];
+const SAT_ECHOES = ['/sat/multi_area_enable', '/sat/ble_temp_valid', '/sat/dhw_enabled'];
 const OUTSIDE_VALID_MS = HOUR_MS; // as SAT: an outdoor temp older than 1 h is not used (fw 2.0.0 satResolveOutsideTemp)
 const OVERRIDE_CHECK_MS = 5 * 60 * 1000; // as SAT's push_refused test (fw 2.0.0 satPushRefusedDecide)
 const LOCATION_FAR_KM = 10;
@@ -574,18 +574,6 @@ class MyDevice extends Device {
     }
     await this.publishSet('sat/indoor_temp', String(temp));
     this.log(`SAT Room Temperature sent by ${source}: ${temp}`);
-    return true;
-  }
-
-  // SAT drops a humidity value after 30 minutes (fw 2.0.0 satUpdateComfort).
-  // It only corrects the thermostat's room temperature with it (fw 2.0.0 satGetRoomTemp).
-  async setSatHumidity(humidity, source) {
-    this.checkSatInControl();
-    if (this.satEcho['/sat/thermal_comfort'] === false) throw Error(this.homey.__('errors.thermalComfortOff'));
-    this.checkSatRoomSource();
-    if (this.satEcho['/sat/external_temp_enable']) throw Error(this.homey.__('errors.externalTempOn'));
-    await this.publishSet('sat/humidity', String(Math.round(humidity)));
-    this.log(`SAT Room Humidity sent by ${source}: ${humidity}`);
     return true;
   }
 
