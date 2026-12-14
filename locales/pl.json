@@ -137,8 +137,7 @@
   },
   "warning": {
     "commandDropped": "Polecenie niewykonane: __command__",
-    "thermostatLink": "Termostat w Homey nie przyjął celu.",
-    "locationFar": "Lokalizacja w OTGW jest ponad 10 km od Homey."
+    "thermostatLink": "Termostat w Homey nie przyjął celu."
   },
   "room": {
     "introTitle": "Dodatkowa strefa SAT",

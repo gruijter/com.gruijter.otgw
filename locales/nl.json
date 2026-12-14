@@ -137,8 +137,7 @@
   },
   "warning": {
     "commandDropped": "Opdracht niet uitgevoerd: __command__",
-    "thermostatLink": "De thermostaat in Homey nam het doel niet over.",
-    "locationFar": "De locatie in de OTGW ligt meer dan 10 km van Homey."
+    "thermostatLink": "De thermostaat in Homey nam het doel niet over."
   },
   "room": {
     "introTitle": "Extra SAT-zone",

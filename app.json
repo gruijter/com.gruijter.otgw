@@ -162,8 +162,7 @@
   },
   "brandColor": "#0F556F",
   "permissions": [
-    "homey:manager:api",
-    "homey:manager:geolocation"
+    "homey:manager:api"
   ],
   "images": {
     "small": "/assets/images/small.jpg",
