@@ -28,5 +28,8 @@
   },
   "3.0.0": {
     "en": "Added SAT support for OTGW firmware 2.x: heating control, presets, room sensors, window sensors, outdoor temperature and solar surplus. Added Extra SAT zones for rooms with their own thermostat or valve. Added a thermostat in Homey that follows SAT. Added the Boiler widget. Added guided setup during pairing and repair. Added warnings for dropped commands and lost boiler link. Minor other fixes and improvements."
+  },
+  "3.0.1": {
+    "en": "Warning when SAT gets no boiler flow temperature. Removed the room humidity card. Homey's location is no longer sent to SAT. Minor fixes."
   }
 }
