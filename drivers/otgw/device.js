@@ -796,6 +796,8 @@ class MyDevice extends Device {
     this.climateCurrent = false;
     this.satProblems = {};
     this.satWarning = undefined;
+    this.setCapability('alarm_problem.sat', false);
+    this.updateWarning();
     this.linkLost = false;
     this.satEnabled = false;
     this.satActive = false;

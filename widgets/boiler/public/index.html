@@ -86,9 +86,9 @@
     .legend i.dash { background: none !important; border-top: 2px dashed; height: 0; }
     .tip { margin: 4px 0 6px; font-size: 11px; line-height: 16px; }
     .tip b { display: block; font-size: 12px; margin-bottom: 2px; }
-    .tip .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .tip .rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; }
     .tip .rows div { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
-    .tip span { color: var(--muted); }
+    .tip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
     .tip i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
     .plot { width: 100%; height: 100px; margin-top: 6px; touch-action: pan-y; cursor: pointer; }
     .axis { font-size: 10px; fill: var(--muted); }
@@ -280,6 +280,7 @@
       // all values of the tapped moment, else of the last point, in a fixed space below the chart
       function showTip(p) {
         var tip = $('tip');
+        tip.style.visibility = p ? '' : 'hidden'; // no data yet: keep the space, show nothing
         p = p || [Date.now()];
         var row = function (color, label, val) { return '<div><span><i style="background:' + color + '"></i>' + label + '</span>' + val + '</div>'; };
         tip.innerHTML = '<b>' + timeFmt.format(new Date(p[0])) + '</b><div class="rows">'
