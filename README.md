@@ -59,8 +59,8 @@ I don't mind this thread getting more technical, since OTGW is for the 'advanced
 5) Power the OTGW unit and make a direct WiFi connection to it
 6) Configure OTGW access to your in-house WiFi (I had to use a FireFox browser)
 7) Reconnect the OTGW unit via your in-house WiFi: http://otgw.local/
-8) Go to the OTGW settings page and enable connection to the MQTT  broker of your choice
-9) Install the Homey app and start adding OTGW as a device
+8) Go to the OTGW settings page and enable connection to the MQTT broker of your choice
+9) Install the Homey app and add a **Boiler** device. The app finds your OTGW and MQTT broker by itself.
 10) ALL DONE :slight_smile: 
 
 **Enjoy this Homey App!**
