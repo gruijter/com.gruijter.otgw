@@ -130,6 +130,7 @@
     "sh_rejected": "La chaudière n'accepte pas la température de départ maximale de SAT.",
     "room_temp_lost": "Pas de température ambiante : SAT régule uniquement selon la température extérieure.",
     "outside_temp_missing": "Pas de température extérieure : le thermostat régule.",
+    "flow_temp_missing": "Pas de température de départ de la chaudière : le thermostat régule.",
     "push_refused": "Le thermostat refuse la consigne de SAT et garde la sienne.",
     "no_ignition": "Pas d'allumage : la chaudière ne s'est pas allumée après 3 minutes.",
     "heating_failure": "La pièce chauffe à peine, alors que SAT chauffe au maximum.",

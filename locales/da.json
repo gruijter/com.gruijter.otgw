@@ -130,6 +130,7 @@
     "sh_rejected": "Kedlen accepterer ikke SAT's maksimale fremløbstemperatur.",
     "room_temp_lost": "Ingen rumtemperatur: SAT styrer kun efter udetemperaturen.",
     "outside_temp_missing": "Ingen udetemperatur: termostaten styrer.",
+    "flow_temp_missing": "Ingen fremløbstemperatur fra kedlen: termostaten styrer.",
     "push_refused": "Termostaten afviser SAT's setpunkt og beholder sit eget.",
     "no_ignition": "Ingen tænding: kedlen er ikke tændt efter 3 minutter.",
     "heating_failure": "Rummet bliver knap varmere, selvom SAT varmer maksimalt.",

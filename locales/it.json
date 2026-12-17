@@ -130,6 +130,7 @@
     "sh_rejected": "La caldaia non accetta la temperatura di mandata massima di SAT.",
     "room_temp_lost": "Nessuna temperatura ambiente: SAT regola solo in base alla temperatura esterna.",
     "outside_temp_missing": "Nessuna temperatura esterna: regola il termostato.",
+    "flow_temp_missing": "Nessuna temperatura di mandata dalla caldaia: regola il termostato.",
     "push_refused": "Il termostato rifiuta il setpoint di SAT e mantiene il proprio.",
     "no_ignition": "Nessuna accensione: la caldaia non si è accesa dopo 3 minuti.",
     "heating_failure": "La stanza si scalda appena, anche se SAT riscalda al massimo.",

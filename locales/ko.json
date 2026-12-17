@@ -130,6 +130,7 @@
     "sh_rejected": "보일러가 SAT의 최대 공급 온도를 받아들이지 않습니다.",
     "room_temp_lost": "실내 온도 없음: SAT가 외부 온도로만 제어합니다.",
     "outside_temp_missing": "외부 온도 없음: 온도조절기가 제어합니다.",
+    "flow_temp_missing": "보일러 공급 온도 없음: 온도조절기가 제어합니다.",
     "push_refused": "온도조절기가 SAT의 설정값을 거부하고 자체 값을 유지합니다.",
     "no_ignition": "점화 없음: 3분이 지나도 보일러가 점화되지 않았습니다.",
     "heating_failure": "SAT가 최대로 난방하는데도 방이 거의 따뜻해지지 않습니다.",

@@ -130,6 +130,7 @@
     "sh_rejected": "The boiler does not accept SAT's maximum flow temperature.",
     "room_temp_lost": "No room temperature: SAT controls on the outside temperature only.",
     "outside_temp_missing": "No outside temperature: the thermostat controls.",
+    "flow_temp_missing": "No boiler flow temperature: the thermostat controls.",
     "push_refused": "The thermostat refuses SAT's setpoint and keeps its own.",
     "no_ignition": "No ignition: the boiler did not light after 3 minutes.",
     "heating_failure": "The room barely warms up, although SAT heats at maximum.",

@@ -130,6 +130,7 @@
     "sh_rejected": "De ketel accepteert de maximale aanvoertemperatuur van SAT niet.",
     "room_temp_lost": "Geen kamertemperatuur: SAT regelt alleen op de buitentemperatuur.",
     "outside_temp_missing": "Geen buitentemperatuur: de thermostaat regelt.",
+    "flow_temp_missing": "Geen aanvoertemperatuur van de ketel: de thermostaat regelt.",
     "push_refused": "De thermostaat weigert het setpoint van SAT en houdt zijn eigen.",
     "no_ignition": "Geen ontsteking: de ketel brandt na 3 minuten nog niet.",
     "heating_failure": "De kamer warmt nauwelijks op, terwijl SAT maximaal stookt.",

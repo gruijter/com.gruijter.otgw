@@ -130,6 +130,7 @@
     "sh_rejected": "Kjelen godtar ikke SATs maksimale turtemperatur.",
     "room_temp_lost": "Ingen romtemperatur: SAT styrer kun etter utetemperaturen.",
     "outside_temp_missing": "Ingen utetemperatur: termostaten styrer.",
+    "flow_temp_missing": "Ingen turtemperatur fra kjelen: termostaten styrer.",
     "push_refused": "Termostaten avviser SATs settpunkt og beholder sitt eget.",
     "no_ignition": "Ingen tenning: kjelen har ikke tent etter 3 minutter.",
     "heating_failure": "Rommet blir knapt varmere, selv om SAT varmer maksimalt.",

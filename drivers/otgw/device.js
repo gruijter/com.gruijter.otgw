@@ -63,6 +63,7 @@ const SAT_PROBLEMS = {
   '/sat/sh_rejected': false, // boiler refused SAT's max flow setpoint (SH=)
   '/sat/room_temp_lost': true, // SAT heats on its heating curve only (outside temperature), still in control
   '/sat/outside_temp_missing': true, // no outdoor temp for 1 h: thermostat controls
+  '/sat/flow_temp_missing': true, // boiler flow temp invalid or stale for 60 s: thermostat controls (fw 2.0.0-beta.635+)
   '/sat/push_refused': false, // the thermostat keeps its own setpoint after SAT's TC=
   '/sat/no_ignition': false, // heat asked for 3 min, no flame
   '/sat/heating_failure': false, // 15 min at maximum, room rose < 0.5 °C

@@ -130,6 +130,7 @@
     "sh_rejected": "Pannan accepterar inte SAT:s maximala framledningstemperatur.",
     "room_temp_lost": "Ingen rumstemperatur: SAT styr bara efter utetemperaturen.",
     "outside_temp_missing": "Ingen utetemperatur: termostaten styr.",
+    "flow_temp_missing": "Ingen framledningstemperatur från pannan: termostaten styr.",
     "push_refused": "Termostaten vägrar SAT:s börvärde och behåller sitt eget.",
     "no_ignition": "Ingen tändning: pannan har inte tänt efter 3 minuter.",
     "heating_failure": "Rummet blir knappt varmare, trots att SAT värmer maximalt.",

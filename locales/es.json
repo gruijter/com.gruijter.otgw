@@ -130,6 +130,7 @@
     "sh_rejected": "La caldera no acepta la temperatura máxima de impulsión de SAT.",
     "room_temp_lost": "Sin temperatura ambiente: SAT regula solo con la temperatura exterior.",
     "outside_temp_missing": "Sin temperatura exterior: controla el termostato.",
+    "flow_temp_missing": "Sin temperatura de impulsión de la caldera: controla el termostato.",
     "push_refused": "El termostato rechaza la consigna de SAT y mantiene la suya.",
     "no_ignition": "Sin encendido: la caldera no se ha encendido tras 3 minutos.",
     "heating_failure": "La habitación apenas se calienta, aunque SAT calienta al máximo.",
